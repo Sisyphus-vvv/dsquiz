@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1115">
+<title>数据结构 · 考点与算法模板</title>
+<meta name="author" content="忧郁的薄荷">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#181a1f;--dim:#6b7280;--line:#e5e7eb;--acc:#2f6df6;
+ --code:#12161f;--codefg:#dfe6f3;--warn:#b45309;--warnbg:#fff7e6;--tip:#0f766e;--tipbg:#e8f7f5;
+ --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.05)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#171a21;--fg:#e8eaed;--dim:#98a2b3;
+ --line:#262b35;--acc:#6f9bff;--code:#0b0e13;--codefg:#d7e0f0;--warn:#f0b429;--warnbg:#241c0f;
+ --tip:#4fd1c5;--tipbg:#0f2320;--shadow:0 1px 2px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);
+ font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:700px;margin:0 auto;padding:0 14px calc(30px + env(safe-area-inset-bottom))}
+header{padding:20px 0 12px}
+h1{font-size:21px;margin:0 0 6px;letter-spacing:.2px}
+.sub{color:var(--dim);font-size:13px;margin:0}
+nav{position:sticky;top:0;z-index:9;background:var(--bg);padding:8px 0 10px;
+ display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:0 0 auto;font-size:13px;color:var(--fg);text-decoration:none;border:1px solid var(--line);
+ background:var(--card);padding:6px 11px;border-radius:999px}
+h2{font-size:17.5px;margin:30px 0 4px;display:flex;align-items:center;gap:9px}
+h2 .n{width:24px;height:24px;border-radius:8px;background:var(--acc);color:#fff;font-size:13px;
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px}
+h3{font-size:15.5px;margin:22px 0 6px}
+p{margin:8px 0}
+ul,ol{margin:8px 0;padding-left:20px}
+li{margin:3px 0}
+.card{background:var(--card);border-radius:16px;padding:14px 15px;box-shadow:var(--shadow);margin:12px 0}
+table{width:100%;border-collapse:collapse;font-size:13.2px;margin:8px 0}
+table.compact{font-size:12.7px}
+table.compact th,table.compact td{padding:7px 7px;white-space:nowrap}
+table.c3 td:first-child,table.c3 th:first-child{white-space:nowrap}
+table.c2n td:first-child,table.c2n th:first-child{white-space:nowrap}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid var(--line)}
+th,td{padding:8px 9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:rgba(127,127,127,.07);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+code.k{background:rgba(127,127,127,.14);padding:1px 5px;border-radius:5px;font-size:.92em;white-space:nowrap;
+ font-family:ui-monospace,Menlo,Consolas,monospace}
+.tip,.warn{border-radius:12px;padding:10px 12px;font-size:13.5px;margin:10px 0}
+.tip{background:var(--tipbg);border-left:3px solid var(--tip)}
+.warn{background:var(--warnbg);border-left:3px solid var(--warn)}
+details{background:var(--card);border-radius:14px;box-shadow:var(--shadow);margin:10px 0;overflow:hidden}
+details>summary{padding:13px 15px;cursor:pointer;font-weight:600;font-size:15px;list-style:none;
+ display:flex;justify-content:space-between;align-items:center;gap:10px}
+details>summary::-webkit-details-marker{display:none}
+details>summary::after{content:"+";color:var(--dim);font-weight:400;font-size:18px}
+details[open]>summary::after{content:"–"}
+details .inner{padding:0 15px 15px}
+.sum{font-weight:400;font-size:12.5px;color:var(--dim);display:block;margin-top:3px}
+pre{background:var(--code);color:var(--codefg);border-radius:12px;padding:12px 13px;overflow-x:auto;
+ font:11.6px/1.65 ui-monospace,Menlo,Consolas,"Courier New",monospace;margin:10px 0;
+ -webkit-overflow-scrolling:touch}
+.pre-h{font-size:12.5px;color:var(--dim);margin:14px 0 -4px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px}
+.kv b{font-weight:600;color:var(--dim);white-space:nowrap}
+.badge{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:6px;background:rgba(47,109,246,.12);color:var(--acc);margin-right:4px}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--dim);font-size:12.5px}
+</style>
+</head>
+<body><div class="wrap">
+<header>
+  <h1>数据结构 · 考点与算法模板</h1>
+  <p class="sub">配套《试题集》9 章 309 题 + 自编拓展 · 按题型整理 · 代码已编译验证</p>
+  <p class="sub" style="margin-top:6px">编著 · <b style="color:var(--fg)">忧郁的薄荷</b></p>
+</header>
+<nav>
+  <a href="#s1">卷面节奏</a><a href="#s2">按题型怎么考</a><a href="#s3">九章考点</a>
+  <a href="#s4">大题套路</a><a href="#s5">代码模板</a><a href="#s6">速查公式</a>
+</nav>
+
+<h2 id="s1"><span class="n">1</span>卷面与节奏</h2>
+<p>分值按常见 100 分卷估的，你按自己学校的考纲改数字即可；<b>时间是硬的，分值是可调的</b>。</p>
+<div class="tw"><table class="compact">
+<tr><th>题型</th><th>分值</th><th>题量</th><th>建议用时</th><th>底线目标</th></tr>
+<tr><td>选择</td><td>30 分</td><td>15–20</td><td>25 分钟</td><td>错 ≤ 2</td></tr>
+<tr><td>填空</td><td>15 分</td><td>10 左右</td><td>15 分钟</td><td>错 ≤ 2</td></tr>
+<tr><td>判断</td><td>10 分</td><td>10 左右</td><td>8 分钟</td><td>错 ≤ 1</td></tr>
+<tr><td>综合</td><td>30–35 分</td><td>4–5</td><td>45 分钟</td><td>每题都写步骤</td></tr>
+<tr><td>算法设计</td><td>10–15 分</td><td>1–2</td><td>20 分钟</td><td>框架写全</td></tr>
+<tr><td>检查</td><td>—</td><td>—</td><td>7 分钟</td><td>只查低级错</td></tr>
+</table></div>
+
+<div class="card">
+<b>三条铁律</b>
+<ol>
+<li><b>选择填空先吃完</b>：它们占 55 分却是纯记忆，卡住就先跳过，别在大题前耗光时间。</li>
+<li><b>大题按步骤给分</b>：结果错但过程对，通常还能拿 60–80%。空着一定 0 分。</li>
+<li><b>算法题也要动笔</b>：写不出完整代码，就把结构体、初始化、主循环、关键判断写出来，再补注释。</li>
+</ol>
+</div>
+
+<div class="warn">时间不够时的取舍顺序：选择 → 综合里最简单的两道 → 填空 → 判断 → 算法。别按题号顺序硬刚。</div>
+
+<h2 id="s2"><span class="n">2</span>按题型怎么考</h2>
+<p>同一章的知识点，放在不同题型里考法完全不同。下面是每类题的“出题惯性”和对应动作。</p>
+
+<h3>选择题 · 六种出题惯性</h3>
+<div class="tw"><table class="c3">
+<tr><th>类型</th><th>长什么样</th><th>动作</th></tr>
+<tr><td>概念辨析</td><td>逻辑结构/存储结构、线性/非线性、头指针/头结点</td><td>回到定义，抓“是否唯一”“是否连续”这类判据</td></tr>
+<tr><td>小计算</td><td>复杂度、移动次数、结点数、地址、ASL</td><td>先写公式再代数，别心算</td></tr>
+<tr><td>序列判断</td><td>出栈序列、三序互推、拓扑序列是否合法</td><td>用“栈模拟器”或“入度表”逐步推</td></tr>
+<tr><td>结构选型</td><td>“最节省时间/空间的是”</td><td>先问操作是“查第 i 个”还是“频繁插删”</td></tr>
+<tr><td>程序段分析</td><td>给几行代码问复杂度或功能</td><td>数最内层执行次数，或手跑一遍小数据</td></tr>
+<tr><td>读图读表</td><td>邻接矩阵/邻接表 → 判断图的性质</td><td>先数度、再判有向无向</td></tr>
+</table></div>
+<div class="tip"><b>四个万能技巧</b>：① 排除明显错的；② 代入具体数字/小例子；③ 取极端值（n=1、无边、空表）；④ 两个选项互斥时答案多半在其中一个。</div>
+
+<h3>填空题 · 只考“记没记住”</h3>
+<ul>
+<li><b>术语型</b>：如“数据的逻辑结构分为___”。必须用书上的原词，同义词不给分。</li>
+<li><b>结论型</b>：如“n 个结点的完全二叉树高度是___”。公式要写完整，<code class="k">⌊log₂n⌋+1</code>。</li>
+<li><b>计算型</b>：如“ASL=___”。写数值，必要时带单位或保留一位小数。</li>
+</ul>
+<p>填空题是最容易“差一点”的：<b>下标记成 1 还是 0、是否加 1、是否取整</b>，这三处每次都要停下来想一秒。</p>
+
+<h3>判断题 · 盯住绝对化表述</h3>
+<div class="tw"><table class="c2n">
+<tr><th>看到这些词</th><th>大概率</th></tr>
+<tr><td>一定、必须、唯一、都、任何、只能</td><td>错（除非是教材结论）</td></tr>
+<tr><td>可能、通常、一般、取决于</td><td>对</td></tr>
+<tr><td>“先序 + 后序可唯一确定二叉树”</td><td>错（要中序才行）</td></tr>
+<tr><td>“折半查找可用于链表”</td><td>错（必须顺序存储 + 有序）</td></tr>
+</table></div>
+
+<h3>综合题 · 分藏在步骤里</h3>
+<ul>
+<li><b>画图题</b>：树、生成树、哈夫曼树、判定树。画完标上权值/编号，别留空白节点。</li>
+<li><b>填表题</b>：Dijkstra、Prim、关键路径、哈希。表头写全（顶点/距离/前驱），一行一步。</li>
+<li><b>过程题</b>：排序每趟、ASL 计算。写“第几趟结果”，不要只给最终序列。</li>
+<li>不会做也要写出<b>第一步</b>：初始化表、标出起点，往往就有 1–2 分。</li>
+</ul>
+
+<h3>算法设计题 · 给分点在哪</h3>
+<div class="tw"><table class="c2n">
+<tr><th>给分点</th><th>做法</th></tr>
+<tr><td>结构定义</td><td>照抄课本的 <code class="k">typedef struct</code>，别自己发明</td></tr>
+<tr><td>边界处理</td><td>空表、表满、找不到、只有一个结点</td></tr>
+<tr><td>核心循环</td><td>指针怎么走、条件怎么写，这是主要分值</td></tr>
+<tr><td>收尾</td><td>释放空间、更新 length、返回状态码</td></tr>
+<tr><td>注释</td><td>每步一句中文，老师按注释给过程分</td></tr>
+</table></div>
+<div class="warn">常见扣分：只写思路不写代码（0 分）、代码里用未定义变量、忘记 <code class="k">free</code>、循环条件写成死循环。</div>
+
+<h2 id="s3"><span class="n">3</span>九章考点</h2>
+<p>每章三块：<b>必背</b>（选择填空直接考）、<b>常考</b>（大题从这出）、<b>易错</b>（丢分点）。带 ★ 的是十年九考。</p>
+
+<details open><summary>第一章 概论<span class="sum">复杂度分析 + 基本概念，10 分左右</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>数据结构 = <b>逻辑结构 + 存储结构 + 运算</b>。逻辑结构 4 类：集合、线性、树形、图状。</li>
+<li>存储结构 4 类：顺序、链式、索引、散列。</li>
+<li>ADT 三要素：数据对象、数据关系、基本操作。</li>
+<li>算法 5 特性：有穷性、确定性、可行性、输入、输出。评价 4 方面：正确性、可读性、健壮性、高效性。</li>
+<li>增长率排序 ★：<code class="k">O(1) &lt; O(log n) &lt; O(n) &lt; O(n log n) &lt; O(n²) &lt; O(n³) &lt; O(2ⁿ) &lt; O(n!)</code></li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>给一段程序问时间复杂度：数最内层语句执行次数；循环变量 <code class="k">i*=2</code> 或 <code class="k">i=i*3</code> 是 <b>log</b>；双重循环相乘；<code class="k">while(s&lt;n) s+=i</code> 这类看累加。</li>
+<li>递归算法的时间/空间复杂度 = 递归深度 × 每层代价。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>空间复杂度只算<b>辅助空间</b>，不算输入本身。</li>
+<li>“最坏情况”和“平均情况”要看清问的是哪个。</li>
+</ul>
+</div></details>
+
+<details><summary>第二章 线性表<span class="sum">指针操作 + 移动次数，选择题大户</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>顺序表：第 i 个位置插入，移动 <code class="k">n-i+1</code> 个；删除第 i 个，移动 <code class="k">n-i</code> 个；插入平均移动 <code class="k">n/2</code>，删除平均 <code class="k">(n-1)/2</code>。</li>
+<li>链表：按序号/按值查找 O(n)，已知指针的插入删除 O(1)；<b>不支持随机存取</b>。</li>
+<li>带头结点判空：<code class="k">head-&gt;next == NULL</code>；不带头结点：<code class="k">head == NULL</code>。</li>
+<li>循环单链表判空：<code class="k">L-&gt;next == L</code>；仅设尾指针 <code class="k">rear</code> 时，<code class="k">rear-&gt;next</code> 就是头结点，<b>可省头指针</b>。</li>
+<li>头结点作用：统一空表与非空表操作、统一首结点与中间结点的插删。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>指针赋值顺序：<b>先接后断</b>。在 p 后插入 s：<code class="k">s-&gt;next=p-&gt;next; p-&gt;next=s;</code>（顺序反了链表就断）。</li>
+<li>单链表就地逆置、合并两个有序表、删除重复元素、找中间结点、判断有无环。</li>
+<li>双向链表插入/删除的四个指针，考试爱考“哪一句必须先执行”。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>删除结点前先存后继，<code class="k">free</code> 之后不能再访问。</li>
+<li>“顺序存储只能存线性结构”是<b>错</b>的（完全二叉树就能顺序存）。</li>
+</ul>
+</div></details>
+
+<details><summary>第三章 栈和队列<span class="sum">出栈序列 + 循环队列，必考</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>栈 LIFO、队列 FIFO，都是<b>受限的线性结构</b>。</li>
+<li>n 个元素依次入栈，可能的出栈序列数 = 卡特兰数 <code class="k">C(2n,n)/(n+1)</code>。</li>
+<li>循环队列（牺牲一个单元）：空 <code class="k">front==rear</code>，满 <code class="k">(rear+1)%MAX==front</code>，元素个数 <code class="k">(rear-front+MAX)%MAX</code>。</li>
+<li>共享栈：两个栈顶相向增长，栈满 <code class="k">top1+1==top2</code>。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>判断某个出栈序列是否合法（用栈模拟，逐个入栈比对）。</li>
+<li>中缀转后缀 / 后缀求值 / 括号匹配（都用栈）。</li>
+<li>循环队列判空判满、队头队尾指针移动。</li>
+<li>递归与栈的关系、函数调用栈。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>判满公式里是 <b>+1 再取模</b>，方向别写反。</li>
+<li>队头指针指向队头元素还是其前一个位置，不同教材不同，答题时按课本。</li>
+</ul>
+</div></details>
+
+<details><summary>第四章 串<span class="sum">KMP 的 next 数组是唯一硬考点</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>串长 n 的串，子串个数 <code class="k">n(n+1)/2+1</code>（含空串）。</li>
+<li>BF 最坏 <code class="k">O(n×m)</code>；KMP <code class="k">O(n+m)</code>。</li>
+<li>KMP 的关键：主串指针不回溯，失配时 j 回到 <code class="k">next[j]</code>。</li>
+<li><code class="k">next[j]</code> = 前 j-1 个字符中<b>最长相等前后缀</b>的长度（不同教材差 1，看基准）。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>手算 next / nextval 数组（给 6–8 个字符的串）。</li>
+<li>模式匹配过程中 i、j 的变化次数。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>下标从 1 开始 <code class="k">next[1]=0</code>；从 0 开始 <code class="k">next[0]=-1</code>。<b>全卷统一一种</b>。</li>
+<li>nextval 是在 next 基础上，若 <code class="k">t[j]==t[next[j]]</code> 就继承。</li>
+</ul>
+</div></details>
+
+<details><summary>第五章 数组和广义表<span class="sum">地址公式 + 压缩存储，纯计算</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>二维数组（行优先，行 0..m-1，列 0..n-1）：<code class="k">LOC(i,j)=LOC(0,0)+(i×n+j)×L</code>；列优先把 i、j 换位置。</li>
+<li>对称矩阵（只存下三角，1 起）：<code class="k">k = i(i-1)/2 + j - 1</code>（i≥j）；上三角元素与 <code class="k">a[j][i]</code> 共用。</li>
+<li>稀疏矩阵三元组 <code class="k">(i, j, v)</code> 按行序存放；十字链表适合非零元动态变化。</li>
+<li>广义表：<b>长度</b>=最外层元素个数，<b>深度</b>=括号最大嵌套层数；<code class="k">head</code> 取第一个元素，<code class="k">tail</code> 取去掉第一个后的表。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>给 LOC(0,0) 和每元素字节数，求 LOC(i,j)；反过来求下标。</li>
+<li>对称/三角矩阵的元素个数 <code class="k">n(n+1)/2</code>。</li>
+<li>广义表求 head/tail、长度、深度。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>行优先还是列优先、下标从 0 还是 1 —— 这是本章全部陷阱。</li>
+<li>广义表长度 ≠ 原子个数；tail 的结果<b>一定还是表</b>。</li>
+</ul>
+</div></details>
+
+<details><summary>第六章 树<span class="sum">分值最高的一章，性质和哈夫曼必考</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>二叉树 5 条性质 ★：第 i 层最多 <code class="k">2^(i-1)</code>；深度 k 最多 <code class="k">2^k - 1</code>；<code class="k">n0 = n2 + 1</code>；n 个结点的完全二叉树高度 <code class="k">⌊log₂n⌋ + 1</code>；完全二叉树中 i 的左孩子 <code class="k">2i</code>、右孩子 <code class="k">2i+1</code>、双亲 <code class="k">⌊i/2⌋</code>。</li>
+<li>遍历：先序“根左右”、中序“左根右”、后序“左右根”；层次遍历用<b>队列</b>。</li>
+<li><b>先序 + 中序</b> 或 <b>后序 + 中序</b> 可唯一确定二叉树；先序 + 后序<b>不能</b>。</li>
+<li>线索二叉树：<code class="k">ltag=1</code> 表示 lchild 指向前驱，<code class="k">rtag=1</code> 指向后继。</li>
+<li>哈夫曼：每次取两个<b>最小</b>权值合并；<code class="k">WPL = Σ(权值 × 路径长度) = 所有非叶结点权值之和</code>；哈夫曼编码是前缀码。</li>
+<li>树/森林转二叉树：<b>左孩子右兄弟</b>；树的先根遍历 = 对应二叉树先序，树的后根遍历 = 对应二叉树中序。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>给两种序列推第三种、画出二叉树。</li>
+<li>哈夫曼树构造 + WPL + 编码（大题必有一道）。</li>
+<li>完全二叉树的结点数/叶子数/高度互算。</li>
+<li>非递归遍历（用栈）、层次遍历（用队列）。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>高度公式别漏 +1；<code class="k">n0=n2+1</code> 只适用于二叉树。</li>
+<li>哈夫曼 WPL 是“权×路径长”，不是权和。</li>
+<li>后序非递归最难，考到就写“三叉链表/双栈”思路。</li>
+</ul>
+</div></details>
+
+<details><summary>第七章 图<span class="sum">题量最大（61 题），综合题主力</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>n 个顶点：无向图边数 <code class="k">0 ~ n(n-1)/2</code>，有向图 <code class="k">0 ~ n(n-1)</code>。</li>
+<li>无向图度数和 <code class="k">= 2e</code>；有向图入度和 = 出度和 <code class="k">= e</code>。</li>
+<li>生成树有 <code class="k">n-1</code> 条边；连通分量是<b>极大</b>连通子图。</li>
+<li>Prim <code class="k">O(n²)</code> 适合稠密图；Kruskal <code class="k">O(e log e)</code> 适合稀疏图；Dijkstra <code class="k">O(n²)</code>，<b>不能有负权</b>；Floyd <code class="k">O(n³)</code>。</li>
+<li>邻接表弧结点数：有向图 <code class="k">e</code>，无向图 <code class="k">2e</code>；邻接矩阵大小只与顶点数有关。</li>
+<li>关键路径 = 从源点到汇点的<b>最长</b>路径；AOE 网边有权，AOV 网顶点表示活动。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>邻接矩阵 ↔ 邻接表互转，数度、数边。</li>
+<li>DFS/BFS 序列（按字母序走）、生成树画法。</li>
+<li>Prim/Kruskal 每步选边（大题必考，要写表格）。</li>
+<li>Dijkstra 逐轮更新 dist 表。</li>
+<li>拓扑排序序列（可能几种）、判环。</li>
+<li>关键路径 ve/vl/e/l 计算。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>“连通分量是极小连通子图”是<b>错</b>的，应为极大。</li>
+<li>DFS/BFS 序列不唯一，除非题目规定按字母/编号顺序。</li>
+<li>Dijkstra 表中“已确定”的顶点不再更新。</li>
+</ul>
+</div></details>
+
+<details><summary>第九章 查找<span class="sum">ASL 是核心，公式要背准</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>顺序查找：成功 <code class="k">(n+1)/2</code>，失败 <code class="k">n</code>（或 n+1，看有无哨兵）。</li>
+<li>折半查找：只适用于<b>有序 + 顺序存储</b>；判定树高度 <code class="k">⌈log₂(n+1)⌉</code>；成功 ASL 约 <code class="k">log₂(n+1) - 1</code>。</li>
+<li>BST：中序遍历有序；查找长度取决于树形；插入总在叶子。</li>
+<li>AVL：平衡因子 ∈ {-1, 0, 1}；四种旋转 LL、RR、LR、RL。</li>
+<li>m 阶 B 树：每个结点最多 m 棵子树、m-1 个关键字；非根结点至少 <code class="k">⌈m/2⌉</code> 棵子树；根至少 2 棵。</li>
+<li>哈希：<code class="k">H(key)=key mod p</code>，p 取 ≤ 表长的<b>最大质数</b>；装填因子 <code class="k">α=n/m</code>；ASL 只与 α 有关，与表长无关。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>画折半查找判定树、算成功/失败 ASL。</li>
+<li>构造 BST、算 ASL；AVL 插入后判断旋转类型。</li>
+<li>哈希表构造（线性探测/链地址）+ 成功 ASL + 失败 ASL。</li>
+<li>B 树结点关键字个数范围。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>失败 ASL 的分母是 <b>p</b>（散列函数取值个数），不是 n。</li>
+<li>折半查找失败的分支要算到外部结点。</li>
+<li>线性探测会产生“堆积”，链地址不会。</li>
+</ul>
+</div></details>
+
+<details><summary>第十章 内部排序<span class="sum">过程 + 稳定性 + 复杂度，三件套</span></summary><div class="inner">
+<p><b>必背</b></p>
+<ul>
+<li>稳定：<b>插入、冒泡、归并、基数</b>；不稳定：<b>选择、快排、希尔、堆</b>。</li>
+<li>时间复杂度：插入/冒泡/选择 <code class="k">O(n²)</code>（插入、冒泡最好 <code class="k">O(n)</code>）；快排平均 <code class="k">O(n log n)</code>、最坏 <code class="k">O(n²)</code>；归并/堆 <code class="k">O(n log n)</code>。</li>
+<li>空间：快排 <code class="k">O(log n)</code>（递归栈）、归并 <code class="k">O(n)</code>、堆 <code class="k">O(1)</code>。</li>
+<li>快排最坏：<b>基本有序/逆序</b>且取首元素为枢轴；建堆 <code class="k">O(n)</code>。</li>
+<li>一趟排序后能确定一个元素最终位置的：<b>冒泡、快排、选择、堆</b>。</li>
+</ul>
+<p><b>常考</b></p>
+<ul>
+<li>写出每趟排序结果（插入、希尔、冒泡、快排、堆、归并）。</li>
+<li>判断稳定性、比较次数、适用场景（n 小用插入，n 大且要稳定用归并）。</li>
+<li>堆的建立与调整过程。</li>
+</ul>
+<p><b>易错</b></p>
+<ul>
+<li>希尔排序的“一趟”是按增量分组后各组分别插入，不是整体插入。</li>
+<li>快排划分后枢轴归位，但左右子序列还没排好。</li>
+</ul>
+</div></details>
+
+<h2 id="s4"><span class="n">4</span>大题套路</h2>
+<p>大题的共同点：<b>阅卷按步骤给分</b>。下面每种题型都有一套固定动作，照着做就不会空卷。</p>
+
+<details open><summary>① 三序互推<span class="sum">先序+中序 → 后序（最高频）</span></summary><div class="inner">
+<ol>
+<li>先序第一个 = 根；在中序里找到它，左边是左子树、右边是右子树。</li>
+<li>按左子树结点个数，把先序也切成两段。</li>
+<li>对左右子树递归重复，边推边画树。</li>
+<li>画完树再写后序，别跳步。</li>
+</ol>
+<div class="tip">例：先序 <code class="k">ABDECF</code>，中序 <code class="k">DBEACF</code> → 根 A，左 {D,B,E} 右 {C,F} → 树为 A(B(D,E),C(,F)) → 后序 <b>DEBFCA</b>。</div>
+<div class="warn">先序 + 后序不能唯一确定二叉树；若题目只给这两个，答案写“不能确定，需中序”。</div>
+</div></details>
+
+<details><summary>② 哈夫曼树 + WPL + 编码<span class="sum">几乎年年有</span></summary><div class="inner">
+<ol>
+<li>把所有权值写成叶子集合，每次取<b>最小的两个</b>合并成新结点（新权=两者之和），放回集合。</li>
+<li>重复 n-1 次，得到根；左小右大（或按题目约定）。</li>
+<li><code class="k">WPL = Σ(叶权 × 路径长度)</code>；验算：等于所有非叶结点权值之和。</li>
+<li>编码：从根到叶子，左 0 右 1。</li>
+</ol>
+<div class="tip">例：{4,5,6,7,8} → 4+5=9，6+7=13，8+9=17，13+17=30 → WPL = 9+13+17+30 = <b>69</b>。</div>
+</div></details>
+
+<details><summary>③ 图的遍历序列 + 生成树<span class="sum">DFS/BFS 不唯一，按规则走</span></summary><div class="inner">
+<ol>
+<li>题目没规定顺序时，<b>按顶点编号/字母从小到大</b>访问，并写明这条假设。</li>
+<li>DFS：一路深入，走不通再回退；BFS：用队列一层层扩。</li>
+<li>把“访问顺序”和“生成树/生成森林的边”分开写：边写成 <code class="k">(u,v)</code>。</li>
+</ol>
+<div class="warn">“BFS 生成树唯一”是<b>错</b>的；只有规定了邻接点顺序才唯一。</div>
+</div></details>
+
+<details><summary>④ Prim / Kruskal 每步表<span class="sum">要能看出每步选了哪条边</span></summary><div class="inner">
+<p><b>Prim</b>（适合稠密图）：</p>
+<ol>
+<li>画表：行是“第几步”，列是各顶点到当前树的<b>最小边权</b>（lowcost）和该边连到谁（closest）。</li>
+<li>每步从 lowcost 中选<b>最小且不在树里</b>的顶点加入，更新其余点的 lowcost。</li>
+<li>n 个顶点做 n-1 步，最后一行写出总权值。</li>
+</ol>
+<p><b>Kruskal</b>（适合稀疏图）：把边按权值排序，从小到大取，<b>成环就跳过</b>，取够 n-1 条为止。</p>
+<div class="warn">只写“最小生成树”图不给过程分；每步必须标出选中的边和当前权值。</div>
+</div></details>
+
+<details><summary>⑤ Dijkstra 逐轮表<span class="sum">表头写全，一行一轮</span></summary><div class="inner">
+<ol>
+<li>表头：顶点、dist（当前最短）、前驱、是否已确定。</li>
+<li>初始：源点 dist=0，其余为直接边权（无穷大记 ∞）。</li>
+<li>每轮：在未确定点里选 dist 最小者标“已确定”，用它<b>松弛</b>邻居。</li>
+<li>最后一行读出各点最短距离，前驱链回溯出路径。</li>
+</ol>
+<div class="warn">已确定的顶点不再改动；有负权边时 Dijkstra 失效，题目若给负权要用 Bellman-Ford/Floyd。</div>
+</div></details>
+
+<details><summary>⑥ 拓扑排序<span class="sum">入度表 + 队列</span></summary><div class="inner">
+<ol>
+<li>算每个顶点入度，入度为 0 的进队列。</li>
+<li>出队一个、输出，把它所有后继入度减 1，减到 0 的入队。</li>
+<li>输出个数 &lt; 顶点数 ⇒ 图中有环。</li>
+</ol>
+<div class="warn">题目问“全部可能的拓扑序列”时，要列出所有分支，不是只写一个。</div>
+</div></details>
+
+<details><summary>⑦ 关键路径<span class="sum">ve / vl / e / l 四张表</span></summary><div class="inner">
+<ol>
+<li><b>ve</b>（最早发生）从源点正向推：<code class="k">ve[j] = max(ve[i] + w)</code>。</li>
+<li><b>vl</b>（最迟发生）从汇点逆向推：<code class="k">vl[i] = min(vl[j] - w)</code>。</li>
+<li>活动最早开始 <code class="k">e = ve[i]</code>；最迟开始 <code class="k">l = vl[j] - w</code>。</li>
+<li><code class="k">e == l</code> 的活动是关键活动，连起来就是关键路径（可能多条）。</li>
+</ol>
+<div class="warn">关键路径是<b>最长</b>路径，不是最短；缩短关键活动才能缩短工期。</div>
+</div></details>
+
+<details><summary>⑧ 哈希表 + ASL<span class="sum">构造、探测、两个 ASL</span></summary><div class="inner">
+<ol>
+<li>按 H(key) 求地址，冲突就用线性探测（往后找空位）或链地址（挂链表）。</li>
+<li>记录每个元素的<b>探测次数</b>（比较次数）。</li>
+<li>成功 ASL = 探测次数之和 ÷ 元素个数 n。</li>
+<li>失败 ASL = 从每个可能的 H 值出发探测到空位的次数之和 ÷ p。</li>
+</ol>
+<div class="tip">例：m=13，p=13，H=k mod 13，依次插入 13,16,6,34,32,98,73,1,27（线性探测）：探测次数 1,1,1,1,2,3,3,1,2，成功 ASL = 15/9 ≈ <b>1.67</b>。</div>
+</div></details>
+
+<details><summary>⑨ 排序每趟结果<span class="sum">按题目的“一趟”定义写</span></summary><div class="inner">
+<ul>
+<li><b>直接插入</b>：第 i 趟把第 i+1 个元素插入前面有序区。</li>
+<li><b>希尔</b>：按增量 d 分组，各组内部插入排序；写清 d 的取值。</li>
+<li><b>冒泡</b>：每趟把最大的沉到末尾，可能提前结束。</li>
+<li><b>快排</b>：每趟以枢轴划分，枢轴归位，写出划分后的序列。</li>
+<li><b>堆排序</b>：先建大根堆，再反复“堆顶与末尾交换 + 向下调整”。</li>
+<li><b>归并</b>：两两合并，写出每轮合并后的分组。</li>
+</ul>
+</div></details>
+
+<details><summary>⑩ 算法设计题框架<span class="sum">写不全也要拿步骤分</span></summary><div class="inner">
+<p><b>链表类</b>（删除/逆置/合并/找中间）：</p>
+<pre>Status Func(LinkList L, ...) {
+    // 1 边界：空表直接返回
+    if (!L || !L-&gt;next) return ERROR;
+    // 2 指针初始化
+    LNode *p = L-&gt;next, *q;
+    while (p) {          // 3 主循环
+        q = p-&gt;next;     // 先存后继
+        ...              // 处理 p
+        p = q;
+    }
+    return OK;           // 4 收尾
+}</pre>
+<p><b>二叉树类</b>（求深度/叶子/结点数）：递归三行——空返回、递归左右、合并结果。</p>
+<p><b>图类</b>：先写结构，再写 visited 数组初始化，然后 DFS/BFS 主体。</p>
+<div class="warn">评分点顺序：结构定义 → 边界 → 循环 → 关键操作 → 返回。哪怕循环写错，前两项也有分。</div>
+</div></details>
+
+<h2 id="s5"><span class="n">5</span>代码模板</h2>
+<p>下面每段都能直接编译（gcc 13 / C99 通过）。<b>背的时候别背全文</b>，记“结构 + 循环 + 收尾”三段的骨架，其余考场现推。</p>
+
+<details><summary>顺序表</summary><div class="inner">
+<div class="tip">插入从<b>后往前</b>移，删除从<b>前往后</b>移；考“移动多少个”比考代码多。</div>
+<pre>typedef struct { int data[MAXSIZE]; int length; } SqList;
+
+/* 在第 i 个位置(1..length+1)插入 x，成功返回 1 */
+int SqInsert(SqList *L, int i, int x){
+    if (i &lt; 1 || i &gt; L-&gt;length + 1) return 0;      /* 位置非法 */
+    if (L-&gt;length &gt;= MAXSIZE) return 0;            /* 表满 */
+    for (int j = L-&gt;length; j &gt;= i; j--)           /* 从后往前后移 */
+        L-&gt;data[j] = L-&gt;data[j-1];
+    L-&gt;data[i-1] = x;
+    L-&gt;length++;
+    return 1;
+}
+/* 删除第 i 个元素，用 e 带回，成功返回 1 */
+int SqDelete(SqList *L, int i, int *e){
+    if (i &lt; 1 || i &gt; L-&gt;length) return 0;
+    *e = L-&gt;data[i-1];
+    for (int j = i; j &lt; L-&gt;length; j++)            /* 从前往前移 */
+        L-&gt;data[j-1] = L-&gt;data[j];
+    L-&gt;length--;
+    return 1;
+}</pre>
+</div></details>
+<details><summary>单链表（带头结点）</summary><div class="inner">
+<div class="tip">插入记住“<b>先接后断</b>”；逆置就是头插法重建；合并时复用 A 的头结点。</div>
+<pre>typedef struct LNode { int data; struct LNode *next; } LNode, *LinkList;
+
+LinkList LinkCreate(int a[], int n){               /* 尾插法建表，保持原序 */
+    LinkList L = (LinkList)malloc(sizeof(LNode));
+    L-&gt;next = NULL;
+    LNode *r = L;                                  /* r 始终指向尾结点 */
+    for (int i = 0; i &lt; n; i++){
+        LNode *s = (LNode*)malloc(sizeof(LNode));
+        s-&gt;data = a[i]; s-&gt;next = NULL;
+        r-&gt;next = s; r = s;
+    }
+    return L;
+}
+LNode *LocateValue(LinkList L, int x){             /* 按值查找 */
+    LNode *p = L-&gt;next;
+    while (p &amp;&amp; p-&gt;data != x) p = p-&gt;next;
+    return p;
+}
+int LinkInsert(LinkList L, int i, int x){          /* 在第 i 个位置插入 */
+    LNode *p = L; int j = 0;
+    while (p &amp;&amp; j &lt; i-1){ p = p-&gt;next; j++; }
+    if (!p) return 0;
+    LNode *s = (LNode*)malloc(sizeof(LNode));
+    s-&gt;data = x; s-&gt;next = p-&gt;next; p-&gt;next = s;
+    return 1;
+}
+int LinkDelete(LinkList L, int i, int *e){
+    LNode *p = L; int j = 0;
+    while (p-&gt;next &amp;&amp; j &lt; i-1){ p = p-&gt;next; j++; }
+    if (!p-&gt;next) return 0;
+    LNode *q = p-&gt;next; *e = q-&gt;data;
+    p-&gt;next = q-&gt;next; free(q);
+    return 1;
+}
+void LinkReverse(LinkList L){                      /* 就地逆置：头插法重建 */
+    LNode *p = L-&gt;next, *q;
+    L-&gt;next = NULL;
+    while (p){ q = p-&gt;next; p-&gt;next = L-&gt;next; L-&gt;next = p; p = q; }
+}
+LinkList LinkMerge(LinkList A, LinkList B){        /* 合并两个递增有序表 */
+    LNode *pa = A-&gt;next, *pb = B-&gt;next, *r;
+    LinkList C = A; r = C;                         /* 复用 A 的头结点 */
+    while (pa &amp;&amp; pb){
+        if (pa-&gt;data &lt;= pb-&gt;data){ r-&gt;next = pa; pa = pa-&gt;next; }
+        else { r-&gt;next = pb; pb = pb-&gt;next; }
+        r = r-&gt;next;
+    }
+    r-&gt;next = pa ? pa : pb;
+    free(B);
+    return C;
+}</pre>
+</div></details>
+<details><summary>栈<span class="sum">栈（顺序栈）</span></summary><div class="inner">
+<div class="tip">top 指向栈顶元素，空栈 top=-1；入栈先 ++ 再存。</div>
+<pre>typedef struct { int data[MAXSIZE]; int top; } SqStack;   /* top 指向栈顶元素，空栈 top=-1 */
+void InitStack(SqStack *S){ S-&gt;top = -1; }
+int Push(SqStack *S, int x){
+    if (S-&gt;top == MAXSIZE-1) return 0;
+    S-&gt;data[++S-&gt;top] = x; return 1;
+}
+int Pop(SqStack *S, int *x){
+    if (S-&gt;top == -1) return 0;
+    *x = S-&gt;data[S-&gt;top--]; return 1;
+}
+int StackEmpty(SqStack *S){ return S-&gt;top == -1; }</pre>
+</div></details>
+<details><summary>循环队列</summary><div class="inner">
+<div class="tip">牺牲一个单元：满 <code class="k">(rear+1)%MAX==front</code>，空 <code class="k">front==rear</code>。</div>
+<pre>typedef struct { int data[MAXSIZE]; int front, rear; } SqQueue; /* 牺牲一个单元 */
+void InitQueue(SqQueue *Q){ Q-&gt;front = Q-&gt;rear = 0; }
+int QueueEmpty(SqQueue *Q){ return Q-&gt;front == Q-&gt;rear; }
+int QueueFull(SqQueue *Q){ return (Q-&gt;rear+1) % MAXSIZE == Q-&gt;front; }
+int EnQueue(SqQueue *Q, int x){
+    if (QueueFull(Q)) return 0;
+    Q-&gt;data[Q-&gt;rear] = x;
+    Q-&gt;rear = (Q-&gt;rear+1) % MAXSIZE;
+    return 1;
+}
+int DeQueue(SqQueue *Q, int *x){
+    if (QueueEmpty(Q)) return 0;
+    *x = Q-&gt;data[Q-&gt;front];
+    Q-&gt;front = (Q-&gt;front+1) % MAXSIZE;
+    return 1;
+}</pre>
+</div></details>
+<details><summary>串<span class="sum">串：next 与 KMP</span></summary><div class="inner">
+<div class="tip">这是 next[0]=-1 版本；若课本是 next[1]=0，把所有值 +1。</div>
+<pre>void GetNext(char *t, int next[]){                 /* next[0]=-1，j 失配时回退 */
+    int i = 0, j = -1, n = (int)strlen(t);
+    next[0] = -1;
+    while (i &lt; n-1){
+        if (j == -1 || t[i] == t[j]){ i++; j++; next[i] = j; }
+        else j = next[j];
+    }
+}
+int KMP(char *s, char *t){                         /* 返回首次出现下标，无则 -1 */
+    int n = (int)strlen(s), m = (int)strlen(t);
+    int *next = (int*)malloc(sizeof(int)*m);
+    GetNext(t, next);
+    int i = 0, j = 0;
+    while (i &lt; n &amp;&amp; j &lt; m){
+        if (j == -1 || s[i] == t[j]){ i++; j++; }
+        else j = next[j];
+    }
+    free(next);
+    return j == m ? i - m : -1;
+}</pre>
+</div></details>
+<details><summary>二叉树</summary><div class="inner">
+<div class="tip">递归三行：判空 → 递归左右 → 处理根；层次遍历用队列。</div>
+<pre>typedef struct BiTNode { int data; struct BiTNode *lchild, *rchild; } BiTNode, *BiTree;
+#define MAXQ 100
+
+BiTNode *NewNode(int x){
+    BiTNode *p = (BiTNode*)malloc(sizeof(BiTNode));
+    p-&gt;data = x; p-&gt;lchild = p-&gt;rchild = NULL; return p;
+}
+void PreOrder(BiTree T, void (*visit)(int)){
+    if (!T) return;
+    visit(T-&gt;data); PreOrder(T-&gt;lchild, visit); PreOrder(T-&gt;rchild, visit);
+}
+void InOrder(BiTree T, void (*visit)(int)){
+    if (!T) return;
+    InOrder(T-&gt;lchild, visit); visit(T-&gt;data); InOrder(T-&gt;rchild, visit);
+}
+void PostOrder(BiTree T, void (*visit)(int)){
+    if (!T) return;
+    PostOrder(T-&gt;lchild, visit); PostOrder(T-&gt;rchild, visit); visit(T-&gt;data);
+}
+/* 中序非递归：一路向左入栈，出栈访问，再转向右子树 */
+void InOrder2(BiTree T, void (*visit)(int)){
+    BiTree st[MAXQ]; int top = -1, done = 0;
+    BiTree p = T;
+    while (!done || p){
+        if (p){ st[++top] = p; p = p-&gt;lchild; }
+        else if (top &gt; -1){ p = st[top--]; visit(p-&gt;data); p = p-&gt;rchild; }
+        else done = 1;
+    }
+}
+/* 层次遍历：用队列 */
+void LevelOrder(BiTree T, void (*visit)(int)){
+    if (!T) return;
+    BiTree q[MAXQ]; int front = 0, rear = 0;
+    q[rear++] = T;
+    while (front &lt; rear){
+        BiTree p = q[front++];
+        visit(p-&gt;data);
+        if (p-&gt;lchild) q[rear++] = p-&gt;lchild;
+        if (p-&gt;rchild) q[rear++] = p-&gt;rchild;
+    }
+}
+int TreeDepth(BiTree T){
+    if (!T) return 0;
+    int l = TreeDepth(T-&gt;lchild), r = TreeDepth(T-&gt;rchild);
+    return (l &gt; r ? l : r) + 1;
+}
+int CountNode(BiTree T){ return T ? CountNode(T-&gt;lchild) + CountNode(T-&gt;rchild) + 1 : 0; }
+int CountLeaf(BiTree T){
+    if (!T) return 0;
+    if (!T-&gt;lchild &amp;&amp; !T-&gt;rchild) return 1;
+    return CountLeaf(T-&gt;lchild) + CountLeaf(T-&gt;rchild);
+}</pre>
+</div></details>
+<details><summary>哈夫曼树</summary><div class="inner">
+<div class="tip">每次取两个最小合并；WPL 用“非叶结点权值之和”验算最快。</div>
+<pre>#define HN 8
+typedef struct { int weight; int parent, lchild, rchild; } HTNode;
+/* 在 1..m 中找 parent==0 且 weight 最小的两个，用 s1、s2 带回（s1 最小） */
+void SelectTwo(HTNode ht[], int m, int *s1, int *s2){
+    *s1 = *s2 = 0;
+    for (int i = 1; i &lt;= m; i++){
+        if (ht[i].parent) continue;
+        if (*s1 == 0 || ht[i].weight &lt; ht[*s1].weight){
+            *s2 = *s1; *s1 = i;
+        } else if (*s2 == 0 || ht[i].weight &lt; ht[*s2].weight){
+            *s2 = i;
+        }
+    }
+}
+/* w[0..n-1] 为权值，ht 长度至少 2n；返回根下标 m=2n-1，WPL=非叶结点权值之和 */
+int Huffman(HTNode ht[], int w[], int n){
+    int m = 2*n - 1;
+    for (int i = 1; i &lt;= m; i++){
+        ht[i].weight = (i &lt;= n) ? w[i-1] : 0;
+        ht[i].parent = ht[i].lchild = ht[i].rchild = 0;
+    }
+    for (int i = n+1; i &lt;= m; i++){
+        int s1, s2;
+        SelectTwo(ht, i-1, &amp;s1, &amp;s2);
+        ht[i].lchild = s1; ht[i].rchild = s2;
+        ht[s1].parent = ht[s2].parent = i;
+        ht[i].weight = ht[s1].weight + ht[s2].weight;
+    }
+    return m;                                   /* 根为 m，WPL=所有非叶权重之和 */
+}</pre>
+</div></details>
+<details><summary>图：存储与遍历</summary><div class="inner">
+<div class="tip">邻接矩阵适合稠密图；DFS 一条路走到底，BFS 用队列。</div>
+<pre>#define MAXV 20
+#define INF 0x3f3f3f3f
+typedef struct { int vexs[MAXV]; int arcs[MAXV][MAXV]; int vexnum, arcnum; } MGraph;
+
+/* 用邻接矩阵时，DFS/BFS 都是双重 for 扫列 */
+int visited[MAXV];
+void DFS(MGraph *G, int v){
+    visited[v] = 1; printf(&quot;%d &quot;, G-&gt;vexs[v]);
+    for (int w = 0; w &lt; G-&gt;vexnum; w++)
+        if (G-&gt;arcs[v][w] &amp;&amp; !visited[w]) DFS(G, w);
+}
+void BFS(MGraph *G, int v){
+    int q[MAXV], front = 0, rear = 0;
+    printf(&quot;%d &quot;, G-&gt;vexs[v]); visited[v] = 1; q[rear++] = v;
+    while (front &lt; rear){
+        int u = q[front++];
+        for (int w = 0; w &lt; G-&gt;vexnum; w++)
+            if (G-&gt;arcs[u][w] &amp;&amp; !visited[w]){
+                printf(&quot;%d &quot;, G-&gt;vexs[w]); visited[w] = 1; q[rear++] = w;
+            }
+    }
+}</pre>
+</div></details>
+<details><summary>最小生成树与最短路</summary><div class="inner">
+<div class="tip">Prim 适合稠密；Dijkstra 不能有负权；dist 初始为直接边权。</div>
+<pre>/* Prim：从 u0 出发，lowcost 记录各点到树的最小边权 */
+void Prim(MGraph *G, int u0){
+    int lowcost[MAXV], closest[MAXV], i, j, k, min;
+    for (i = 0; i &lt; G-&gt;vexnum; i++){
+        lowcost[i] = G-&gt;arcs[u0][i]; closest[i] = u0;
+    }
+    lowcost[u0] = 0;
+    for (i = 1; i &lt; G-&gt;vexnum; i++){
+        min = INF; k = -1;
+        for (j = 0; j &lt; G-&gt;vexnum; j++)
+            if (lowcost[j] &amp;&amp; lowcost[j] &lt; min){ min = lowcost[j]; k = j; }
+        if (k == -1) return;                    /* 不连通 */
+        printf(&quot;边(%d,%d) 权=%d\n&quot;, G-&gt;vexs[closest[k]], G-&gt;vexs[k], min);
+        lowcost[k] = 0;
+        for (j = 0; j &lt; G-&gt;vexnum; j++)
+            if (G-&gt;arcs[k][j] &lt; lowcost[j]){ lowcost[j] = G-&gt;arcs[k][j]; closest[j] = k; }
+    }
+}
+/* Dijkstra：从源点 v0 到各点的最短距离 */
+void Dijkstra(MGraph *G, int v0, int dist[]){
+    int done[MAXV] = {0};
+    for (int i = 0; i &lt; G-&gt;vexnum; i++) dist[i] = G-&gt;arcs[v0][i];
+    dist[v0] = 0; done[v0] = 1;
+    for (int i = 1; i &lt; G-&gt;vexnum; i++){
+        int min = INF, u = -1;
+        for (int j = 0; j &lt; G-&gt;vexnum; j++)
+            if (!done[j] &amp;&amp; dist[j] &lt; min){ min = dist[j]; u = j; }
+        if (u == -1) return;
+        done[u] = 1;
+        for (int j = 0; j &lt; G-&gt;vexnum; j++)
+            if (!done[j] &amp;&amp; G-&gt;arcs[u][j] &lt; INF &amp;&amp; dist[u] + G-&gt;arcs[u][j] &lt; dist[j])
+                dist[j] = dist[u] + G-&gt;arcs[u][j];
+    }
+}</pre>
+</div></details>
+<details><summary>拓扑排序</summary><div class="inner">
+<div class="tip">入度为 0 进队；输出个数 &lt; 顶点数 ⇒ 有环。</div>
+<pre>/* 拓扑排序：count 为入度，返回 1 表示无环 */
+int TopoSort(MGraph *G, int order[]){
+    int indeg[MAXV] = {0}, q[MAXV], front = 0, rear = 0, cnt = 0;
+    for (int i = 0; i &lt; G-&gt;vexnum; i++)
+        for (int j = 0; j &lt; G-&gt;vexnum; j++)
+            if (G-&gt;arcs[i][j]) indeg[j]++;
+    for (int i = 0; i &lt; G-&gt;vexnum; i++) if (!indeg[i]) q[rear++] = i;
+    while (front &lt; rear){
+        int u = q[front++]; order[cnt++] = u;
+        for (int w = 0; w &lt; G-&gt;vexnum; w++)
+            if (G-&gt;arcs[u][w] &amp;&amp; --indeg[w] == 0) q[rear++] = w;
+    }
+    return cnt == G-&gt;vexnum;
+}</pre>
+</div></details>
+<details><summary>查找</summary><div class="inner">
+<div class="tip">折半查找必须“有序 + 顺序存储”；BST 插入一定发生在叶子。</div>
+<pre>int BinSearch(int a[], int n, int key){            /* 有序表，返回下标或 -1 */
+    int low = 0, high = n-1, mid;
+    while (low &lt;= high){
+        mid = (low + high) / 2;
+        if (a[mid] == key) return mid;
+        else if (a[mid] &lt; key) low = mid + 1;
+        else high = mid - 1;
+    }
+    return -1;
+}
+typedef struct BSTNode { int key; struct BSTNode *lchild, *rchild; } BSTNode, *BSTree;
+BSTNode *BSTSearch(BSTree T, int key){
+    while (T &amp;&amp; T-&gt;key != key) T = key &lt; T-&gt;key ? T-&gt;lchild : T-&gt;rchild;
+    return T;
+}
+int BSTInsert(BSTree *T, int key){                 /* 递归插入，重复则不插 */
+    if (!*T){
+        BSTNode *s = (BSTNode*)malloc(sizeof(BSTNode));
+        s-&gt;key = key; s-&gt;lchild = s-&gt;rchild = NULL; *T = s; return 1;
+    }
+    if (key == (*T)-&gt;key) return 0;
+    return BSTInsert(key &lt; (*T)-&gt;key ? &amp;(*T)-&gt;lchild : &amp;(*T)-&gt;rchild, key);
+}
+/* 哈希表：线性探测，表长 m，H(key)=key%p；查找成功 ASL=(Σ 探测次数)/元素个数 */
+int HashInsert(int ht[], int m, int p, int key){
+    int h = key % p;
+    for (int i = 0; i &lt; m; i++){
+        int idx = (h + i) % m;
+        if (ht[idx] == -1){ ht[idx] = key; return idx; }
+    }
+    return -1;
+}
+int HashSearch(int ht[], int m, int p, int key, int *times){
+    int h = key % p;
+    *times = 0;
+    for (int i = 0; i &lt; m; i++){
+        int idx = (h + i) % m;
+        (*times)++;
+        if (ht[idx] == key) return idx;
+        if (ht[idx] == -1) return -1;
+    }
+    return -1;
+}</pre>
+</div></details>
+<details><summary>排序</summary><div class="inner">
+<div class="tip">六个排序的差别只在“怎么选下一个元素”和“怎么放”。</div>
+<pre>void InsertSort(int a[], int n){
+    for (int i = 1; i &lt; n; i++){
+        int t = a[i], j = i - 1;
+        while (j &gt;= 0 &amp;&amp; a[j] &gt; t){ a[j+1] = a[j]; j--; }
+        a[j+1] = t;
+    }
+}
+void ShellSort(int a[], int n){
+    for (int d = n/2; d &gt;= 1; d /= 2)
+        for (int i = d; i &lt; n; i++){
+            int t = a[i], j = i - d;
+            while (j &gt;= 0 &amp;&amp; a[j] &gt; t){ a[j+d] = a[j]; j -= d; }
+            a[j+d] = t;
+        }
+}
+void BubbleSort(int a[], int n){
+    for (int i = 0; i &lt; n-1; i++){
+        int flag = 0;
+        for (int j = n-1; j &gt; i; j--)
+            if (a[j-1] &gt; a[j]){ int t=a[j]; a[j]=a[j-1]; a[j-1]=t; flag = 1; }
+        if (!flag) return;
+    }
+}
+int Partition(int a[], int low, int high){
+    int pivot = a[low];
+    while (low &lt; high){
+        while (low &lt; high &amp;&amp; a[high] &gt;= pivot) high--;
+        a[low] = a[high];
+        while (low &lt; high &amp;&amp; a[low] &lt;= pivot) low++;
+        a[high] = a[low];
+    }
+    a[low] = pivot;
+    return low;
+}
+void QuickSort(int a[], int low, int high){
+    if (low &lt; high){
+        int p = Partition(a, low, high);
+        QuickSort(a, low, p-1);
+        QuickSort(a, p+1, high);
+    }
+}
+void SelectSort(int a[], int n){
+    for (int i = 0; i &lt; n-1; i++){
+        int k = i;
+        for (int j = i+1; j &lt; n; j++) if (a[j] &lt; a[k]) k = j;
+        if (k != i){ int t=a[i]; a[i]=a[k]; a[k]=t; }
+    }
+}
+/* 调整以 k 为根的子树为大根堆，范围 a[k..n]（下标从 0 开始） */
+void SiftDown(int a[], int k, int n){
+    int t = a[k];
+    for (int i = 2*k + 1; i &lt;= n; i = 2*i + 1){
+        if (i &lt; n &amp;&amp; a[i] &lt; a[i+1]) i++;           /* 取较大孩子 */
+        if (t &gt;= a[i]) break;
+        a[k] = a[i]; k = i;
+    }
+    a[k] = t;
+}
+void HeapSort(int a[], int n){
+    for (int i = n/2 - 1; i &gt;= 0; i--) SiftDown(a, i, n-1);   /* 建堆 */
+    for (int i = n-1; i &gt; 0; i--){
+        int t = a[0]; a[0] = a[i]; a[i] = t;                  /* 堆顶与末尾交换 */
+        SiftDown(a, 0, i-1);
+    }
+}
+void Merge(int a[], int tmp[], int l, int m, int r){
+    int i = l, j = m+1, k = l;
+    while (i &lt;= m &amp;&amp; j &lt;= r) tmp[k++] = a[i] &lt;= a[j] ? a[i++] : a[j++];
+    while (i &lt;= m) tmp[k++] = a[i++];
+    while (j &lt;= r) tmp[k++] = a[j++];
+    for (int t = l; t &lt;= r; t++) a[t] = tmp[t];
+}
+void MergeSort(int a[], int tmp[], int l, int r){
+    if (l &gt;= r) return;
+    int m = (l + r) / 2;
+    MergeSort(a, tmp, l, m);
+    MergeSort(a, tmp, m+1, r);
+    Merge(a, tmp, l, m, r);
+}</pre>
+</div></details>
+<h2 id="s6"><span class="n">6</span>速查公式</h2>
+
+<h3>数量关系</h3>
+<div class="tw"><table class="c2n">
+<tr><th>对象</th><th>结论</th></tr>
+<tr><td>二叉树</td><td><code class="k">n0 = n2 + 1</code>；<code class="k">n = n0 + n1 + n2</code></td></tr>
+<tr><td>完全二叉树高度</td><td><code class="k">⌊log₂n⌋ + 1</code></td></tr>
+<tr><td>深度 k 的二叉树</td><td>最多 <code class="k">2^k - 1</code> 个结点，第 i 层最多 <code class="k">2^(i-1)</code></td></tr>
+<tr><td>完全二叉树编号</td><td>左 <code class="k">2i</code>，右 <code class="k">2i+1</code>，父 <code class="k">⌊i/2⌋</code></td></tr>
+<tr><td>n 个结点二叉树形态数</td><td>卡特兰数 <code class="k">C(2n,n)/(n+1)</code></td></tr>
+<tr><td>无向图边数</td><td><code class="k">0 ~ n(n-1)/2</code>，度数和 <code class="k">= 2e</code></td></tr>
+<tr><td>有向图边数</td><td><code class="k">0 ~ n(n-1)</code>，入度和 = 出度和 <code class="k">= e</code></td></tr>
+<tr><td>生成树</td><td><code class="k">n-1</code> 条边</td></tr>
+<tr><td>串的子串数</td><td><code class="k">n(n+1)/2 + 1</code></td></tr>
+<tr><td>对称矩阵压缩</td><td>存 <code class="k">n(n+1)/2</code> 个元素，<code class="k">k=i(i-1)/2+j-1</code></td></tr>
+</table></div>
+
+<h3>排序复杂度与稳定性</h3>
+<div class="tw"><table class="compact">
+<tr><th>算法</th><th>平均</th><th>最坏</th><th>最好</th><th>空间</th><th>稳定</th></tr>
+<tr><td>直接插入</td><td>n²</td><td>n²</td><td>n</td><td>1</td><td>是</td></tr>
+<tr><td>希尔</td><td>n^1.3</td><td>n²</td><td>n</td><td>1</td><td>否</td></tr>
+<tr><td>冒泡</td><td>n²</td><td>n²</td><td>n</td><td>1</td><td>是</td></tr>
+<tr><td>快速</td><td>n log n</td><td>n²</td><td>n log n</td><td>log n</td><td>否</td></tr>
+<tr><td>简单选择</td><td>n²</td><td>n²</td><td>n²</td><td>1</td><td>否</td></tr>
+<tr><td>堆</td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td><td>否</td></tr>
+<tr><td>归并</td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td><td>是</td></tr>
+<tr><td>基数</td><td>d(n+r)</td><td>d(n+r)</td><td>d(n+r)</td><td>n+r</td><td>是</td></tr>
+</table></div>
+
+<h3>查找与哈希</h3>
+<div class="tw"><table class="c2n">
+<tr><th>项目</th><th>公式</th></tr>
+<tr><td>顺序查找成功 ASL</td><td><code class="k">(n+1)/2</code></td></tr>
+<tr><td>折半查找判定树高度</td><td><code class="k">⌈log₂(n+1)⌉</code></td></tr>
+<tr><td>折半成功 ASL（近似）</td><td><code class="k">log₂(n+1) - 1</code></td></tr>
+<tr><td>哈希装填因子</td><td><code class="k">α = n / m</code></td></tr>
+<tr><td>成功 ASL</td><td>Σ探测次数 ÷ n</td></tr>
+<tr><td>失败 ASL</td><td>Σ探测次数 ÷ p</td></tr>
+<tr><td>m 阶 B 树结点关键字</td><td>非根 <code class="k">⌈m/2⌉-1 ~ m-1</code>，根 <code class="k">1 ~ m-1</code></td></tr>
+</table></div>
+
+<h3>顺序表操作移动次数</h3>
+<div class="tw"><table class="compact">
+<tr><th>操作</th><th>移动个数</th><th>平均</th></tr>
+<tr><td>第 i 位插入</td><td><code class="k">n-i+1</code></td><td><code class="k">n/2</code></td></tr>
+<tr><td>删除第 i 个</td><td><code class="k">n-i</code></td><td><code class="k">(n-1)/2</code></td></tr>
+</table></div>
+
+<footer>
+编著：<b>忧郁的薄荷</b>　·　© 2026　保留所有权利<br>
+基于《数据结构试题集（含答案）》整理：9 章 309 题 → 自测题库 404 道（选择 287 · 判断 38 · 填空 32 · 大题 47，均带解析或参考答案）；算法模板 12 段，gcc 13.3 编译并跑通自测（全部 PASS）。<br>
+题库中有 6 道答案与教材不符，已按教材订正并在对应解析中注明（q037、q038、q074、q077、q120、q144）。<br>
+自测页面：<code class="k">数据结构自测.html</code> · 本页：<code class="k">数据结构考点与算法模板.html</code>
+</footer>
+</div></body></html>
