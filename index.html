@@ -465,6 +465,7 @@ const BANK = [{"id":"q001","ch":"第一章 概论","stem":"研究数据结构就
     const s=getSeen();
     s[q.id]={ok:!!right, t:Date.now(), n:((s[q.id]&&s[q.id].n)||0)+1};
     store.set('dsq_seen', s);
+    try{ refreshHome(); }catch(e){}
   }
   function refreshHome(){
     const s=getSeen(), done=Object.keys(s).length;
@@ -831,7 +832,7 @@ const BANK = [{"id":"q001","ch":"第一章 概论","stem":"研究数据结构就
     $('#skip').style.display='none'; $('#next').disabled=false;
     $('#fill').style.width=((idx+1)/list.length*100)+'%';
   };
-  $('#quit').onclick=()=>{if(confirm('退出本轮？进度不保存。\n\n有些遍历，走到一半就该回头。')){clearInterval(timer);show('s-start')}};
+  $('#quit').onclick=()=>{if(confirm('退出本轮？进度不保存。\n\n有些遍历，走到一半就该回头。')){clearInterval(timer);show('s-start');refreshHome();}};
   $('#home').onclick=()=>{show('s-start');refreshHome();refreshWrongBtn();};
   $('#again').onclick=start;
   $('#redoWrong').onclick=()=>{const l=roundWrong.map(x=>x.q); if(l.length) begin(l)};
