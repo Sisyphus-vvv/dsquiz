@@ -103,6 +103,31 @@ h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;lett
 .srcnote{font-size:11px;color:#a18a6e;line-height:1.9;text-align:center;margin:18px 8px 0;opacity:.9}
 .linkbtn{display:block;margin:18px auto 0;border:0;background:none;color:#9a8062;font-size:11.5px;
   text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ptitle{flex:1;font-family:var(--serif);font-size:16px;letter-spacing:1px;color:#3a2f21}
+.paper{background:var(--card);border:1px solid rgba(115,88,52,.13);border-radius:18px;padding:18px 16px;
+  box-shadow:var(--shadow);margin-bottom:14px;backdrop-filter:blur(6px)}
+.paper h2{font-family:var(--serif);font-size:17px;font-weight:600;color:#4a3c2c;margin:24px 0 10px;
+  padding-bottom:7px;border-bottom:1px solid var(--line);letter-spacing:1px;scroll-margin-top:74px}
+.paper h2:first-child{margin-top:0}
+.paper h3{font-size:14px;color:#6f5a42;margin:18px 0 7px}
+.paper p{font-size:13.5px;line-height:1.9;margin:8px 0;color:#6b5a44}
+.paper ul,.paper ol{margin:8px 0;padding-left:22px;font-size:13.5px;line-height:1.9;color:#6b5a44}
+.paper li{margin:4px 0}
+.paper b{color:#4a3c2c}
+.paper code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#5a4024;
+  background:rgba(115,88,52,.08);padding:1px 4px;border-radius:4px}
+.f{font-family:var(--serif);font-size:14px;line-height:1.9;color:#4a3c2c;background:rgba(196,154,93,.12);
+  border-left:3px solid #c49a65;border-radius:0 10px 10px 0;padding:10px 12px;margin:10px 0;
+  white-space:pre-wrap;word-break:break-word}
+.tip{font-size:12.5px;line-height:1.85;color:#7c6b56;background:rgba(79,122,85,.07);
+  border:1px solid rgba(79,122,85,.12);border-radius:10px;padding:10px 12px;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.toc a{font-size:12px;color:#8a5a2f;text-decoration:none;border:1px solid rgba(115,88,52,.16);
+  background:rgba(255,250,240,.7);padding:4px 10px;border-radius:999px}
+.paper table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0;color:#6b5a44}
+.paper th,.paper td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+.paper th{color:#8a5a2f;font-weight:600}
+.methods-intro{font-size:13px;line-height:1.9;color:#7c6b56;margin:0 0 6px}
 #splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 95% at 50% 0%,#121c28 0%,#080d14 52%,#020304 100%);
   display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease}
 #splash.out{opacity:0;pointer-events:none}
@@ -201,6 +226,7 @@ h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;lett
   </div>
 
   <button class="btn" id="go">开始背题</button>
+  <button class="btn ghost" id="methods">计算方法与技巧 · 公式速查</button>
   <p class="hint">答案与解析默认展开；进入后可点「遮住答案」自测，再点「背会了 ✓」记录进度。只背没背过的，标记后下一轮不再出现。</p>
   <p class="meta" id="homeStats"></p>
   <div class="byline">编著 · 忧郁的薄荷</div>
@@ -232,6 +258,124 @@ h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;lett
     <button class="btn small" id="next">下一题</button>
   </div>
   <div class="meta center" id="studyMeta">答案已展开，滚一滚、背一背；键盘 ← → 也能翻。</div>
+</section>
+
+<section id="s-methods" class="screen">
+  <div class="bar">
+    <div class="ptitle">计算方法与技巧</div>
+    <button class="chip small" id="methodsBack">返回背题</button>
+  </div>
+  <div class="paper">
+    <p class="methods-intro">题库里的「计算题」只有 10 道，全部是已知 IP 和子网掩码求网络地址。下面是整份资料里出现的计算方法、公式和易错点。</p>
+    <div class="toc">
+      <a href="#m-subnet">子网</a>
+      <a href="#m-delay">时延/吞吐</a>
+      <a href="#m-phy">物理层</a>
+      <a href="#m-link">CRC/CSMA</a>
+      <a href="#m-tcp">TCP/应用</a>
+      <a href="#m-tips">易错点</a>
+    </div>
+
+    <h2 id="m-subnet">一、子网网络地址</h2>
+    <div class="f">网络地址 = IP 地址 AND 子网掩码（逐位与）</div>
+    <p>例：第三字节 <code>72 = 0100 1000</code></p>
+    <ul>
+      <li><code>255.255.192.0</code>：第三字节 <code>192 = 1100 0000</code>，<code>72 &amp; 192 = 64</code></li>
+      <li><code>255.255.224.0</code>：第三字节 <code>224 = 1110 0000</code>，<code>72 &amp; 224 = 64</code></li>
+    </ul>
+    <p>所以这 10 道题的网络地址第三字节都是 <code>64</code>，第四字节是 <code>0</code>，前两个字节照抄。</p>
+    <table>
+      <thead><tr><th>掩码</th><th>前缀</th><th>第三字节块大小</th><th>主机位</th></tr></thead>
+      <tbody>
+        <tr><td>255.255.192.0</td><td>/18</td><td>64</td><td>14</td></tr>
+        <tr><td>255.255.224.0</td><td>/19</td><td>32</td><td>13</td></tr>
+      </tbody>
+    </table>
+    <h3>这 10 道题的结果</h3>
+    <p><code>/18</code>：141.54.64.0、192.54.64.0、200.168.64.0、181.54.64.0、222.168.64.0</p>
+    <p><code>/19</code>：141.14.64.0、192.168.64.0、202.14.64.0、191.124.64.0、211.114.64.0</p>
+    <h3>技巧</h3>
+    <ol>
+      <li>掩码为 255 的字节照抄，为 0 的字节写 0，中间那个字节做与运算。</li>
+      <li>块大小 = <code>256 − 掩码字节</code>：/18 是 64，/19 是 32；72 落在 64 这一块。</li>
+      <li>网络地址主机位全 0；广播地址主机位全 1；常规子网可用主机数 = <code>2^主机位 − 2</code>。</li>
+      <li>检查：网络地址 ≤ IP ≤ 广播地址。</li>
+    </ol>
+    <div class="tip">注意：<code>192.x.x.x</code> 默认是 C 类、默认掩码 /24；但这 10 道题给的是 /18 或 /19。按题目给定的掩码算，不要自行改回 /24。</div>
+
+    <h2 id="m-delay">二、时延、带宽、吞吐量</h2>
+    <div class="f">发送时延 = 数据长度（bit）÷ 发送速率（bit/s）
+传播时延 = 链路长度（m）÷ 传播速度（m/s）
+总时延 = 发送时延 + 传播时延 + 处理时延 + 排队时延
+时延带宽积 = 传播时延 × 带宽（bit）
+RTT ≈ 2 × 传播时延（只考虑传播时）</div>
+    <ul>
+      <li>发送时延看“帧长、速率”，传播时延看“距离、速度”。</li>
+      <li>吞吐量 ≤ 带宽；一条路径通常受最小带宽链路（瓶颈）限制。</li>
+      <li>利用率 U = 吞吐量 ÷ 带宽；教材关系 <code>D = D0 / (1 − U)</code>。</li>
+      <li>单位：1 字节 = 8 bit；k = 10³、M = 10⁶、G = 10⁹；注意 ms、μs。</li>
+    </ul>
+    <p>例：1 000 km、传播速度 2×10⁸ m/s，传播时延 = 5 ms；10⁷ bit 数据、100 kb/s 速率，发送时延 = 100 s。</p>
+    <div class="tip">交换时延（课后题）：电路交换 <code>T = s + x/b + kd</code>；分组交换（无首部）<code>T = kd + x/b + (k−1)p/b</code>；分组更快的条件 <code>s &gt; (k−1)p/b</code>。有首部 h 时：<code>T = kd + (x/p)((p+h)/b) + (k−1)(p+h)/b</code>。</div>
+
+    <h2 id="m-phy">三、物理层：奈氏与香农</h2>
+    <div class="f">奈氏（无噪声）：C = 2W log2 V
+香农（有噪声）：C = W log2(1 + S/N)
+分贝：dB = 10 log10(S/N)  ⇔  S/N = 10^(dB/10)</div>
+    <ul>
+      <li>码元速率（波特）≠ 数据率（bit/s）：<code>数据率 = 码元速率 × log2 V</code>。</li>
+      <li>例：20 000 波特、16 个电平：<code>20000 × log2 16 = 80 000 b/s</code>。</li>
+      <li>例：3 kHz、64 kb/s：<code>S/N ≈ 2.6×10⁶ ≈ 64.2 dB</code>。</li>
+      <li>奈氏用于无噪声信道，香农用于有噪声信道；香农给出的是上限，不是保证一定能达到。</li>
+    </ul>
+    <div class="tip">CDMA：接收码片序列与某个站的码片逐位相乘求和，再除以码片长度；结果为 +1 表示发送 1，−1 表示发送 0，0 表示未发送。</div>
+
+    <h2 id="m-link">四、CRC 与 CSMA/CD</h2>
+    <h3>CRC</h3>
+    <ul>
+      <li>生成多项式最高次幂是 r，数据末尾补 r 个 0。</li>
+      <li>用模 2 除法（异或，不借位）除以生成多项式；余数就是 CRC 校验码。</li>
+      <li>例：<code>G = X⁴ + X + 1</code> → <code>10011</code>；数据 <code>1101011011</code> 补 4 个 0，余数 <code>1110</code>。</li>
+      <li>CRC 只检错，不纠错；PPP 用 CRC，但不做重传。</li>
+    </ul>
+    <h3>CSMA/CD</h3>
+    <div class="f">最短帧长 = 2τ × 数据率</div>
+    <ul>
+      <li>τ 是单程传播时延，2τ 是争用期。</li>
+      <li>例：1 km、v = 2×10⁸ m/s，τ = 5 μs，2τ = 10 μs；1 Gb/s 下最短帧 = 10 000 bit。</li>
+      <li>10 Mb/s 以太网争用期 51.2 μs；退避时间 = r × 争用期，r ∈ [0, 2^k−1]，k = min(i, 10)。</li>
+      <li>10 Mb/s 以太网使用曼彻斯特编码，波特率 20 MBaud。</li>
+    </ul>
+
+    <h2 id="m-tcp">五、TCP 窗口与吞吐量</h2>
+    <div class="f">最大吞吐量 ≈ 窗口 W（bit）÷ RTT
+带宽时延积 BDP = 带宽 × RTT
+窗口 W ≥ BDP 才能跑满带宽</div>
+    <ul>
+      <li>W 按字节给：先乘 8 再除以 RTT。</li>
+      <li>例：W = 65535 字节、RTT = 20 ms：<code>65535×8÷0.02 ≈ 26.2 Mb/s</code>。</li>
+      <li>TCP 数据部分最大：<code>65535 − 20(IP) − 20(TCP) = 65495 字节</code>（固定首部）。</li>
+      <li>首部：TCP 20～60 字节，UDP 8 字节，IP 20 字节。</li>
+      <li>拥塞控制：慢开始每个 RTT 近似翻倍；拥塞避免每个 RTT 加 1 个 MSS；超时后 ssthresh 减半、cwnd 从 1 开始；3 个重复 ACK 触发快重传/快恢复。</li>
+    </ul>
+    <h3>DNS / HTTP 时间</h3>
+    <ul>
+      <li>DNS 每向上一级查询约 1 个 RTT；缓存可以减少查询次数。</li>
+      <li>非持续 HTTP 每个对象约 2 个 RTT（建 TCP 连接 + 请求/响应）；持续连接、流水线能减少等待。</li>
+    </ul>
+
+    <h2 id="m-tips">六、做题顺序与易错点</h2>
+    <ol>
+      <li>先写公式，再代入数字。</li>
+      <li>单位统一：bit、s、m；1 字节 = 8 bit。</li>
+      <li>先分清考点：发送时延还是传播时延、时延还是吞吐量、网络地址还是广播地址。</li>
+      <li>掩码题先转二进制，或用块大小法；题目给什么掩码就用什么掩码。</li>
+      <li>网络地址主机位全 0，广播地址主机位全 1，别写反。</li>
+      <li>大数据 + 低速率看发送时延；短数据 + 高速率看传播时延。</li>
+      <li>计算题把公式、代入、单位都写出来，步骤分比答案分更重要。</li>
+    </ol>
+  </div>
+  <button class="btn ghost small" id="methodsBack2">返回背题</button>
 </section>
 
 </div>
@@ -554,6 +698,9 @@ const BANK = [{"id":"cn1_2","src":"1-2","ch":1,"chn":"概述","chName":"第1章 
   }
 
   $('#go').onclick=start;
+  $('#methods').onclick=()=>show('s-methods');
+  $('#methodsBack').onclick=()=>{show('s-start'); refreshHome();};
+  $('#methodsBack2').onclick=()=>{show('s-start'); refreshHome();};
   $('#prev').onclick=()=>go(idx-1);
   $('#next').onclick=()=>go(idx+1);
   $('#filterBtn').onclick=()=>{show('s-start'); refreshHome();};
