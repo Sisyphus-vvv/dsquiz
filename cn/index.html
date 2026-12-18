@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#06090d">
+<meta name="author" content="忧郁的薄荷">
+<meta property="og:title" content="计算机网络 · 忧郁背题">
+<meta property="og:description" content="雨夜、信号、无人应答。151 道计算机网络期末题，逐题带参考答案与解析">
+<meta property="og:type" content="website">
+<title>计算机网络 · 忧郁背题</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#06090d; --bg2:#0b1119;
+  --card:rgba(14,19,27,.82);
+  --fg:#cfd6df; --dim:#7c8796; --line:rgba(145,170,200,.13);
+  --acc:#7d94b1; --acc-strong:#617a98; --good:#6f9b83; --goodbg:rgba(111,155,131,.12); --bad:#a56767; --badbg:rgba(165,103,103,.12);
+  --chip:rgba(18,24,33,.78);
+  --shadow:0 18px 50px rgba(0,0,0,.32), 0 2px 8px rgba(0,0,0,.22);
+  --ansbg:rgba(117,139,166,.065);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--fg);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100dvh;background:
+  radial-gradient(120% 70% at 50% -10%, #101924 0%, transparent 55%),
+  radial-gradient(70% 50% at 90% 115%, #0d1620 0%, transparent 60%),
+  #06090d;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(103deg,transparent 0 28px,rgba(140,165,195,.022) 28px 29px);
+  opacity:.75;}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 28%,transparent 34%,rgba(0,0,0,.46) 100%);}
+#app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .28s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;letter-spacing:5px;
+  text-align:center;margin:20px 0 6px;color:#e0e6ee;text-shadow:0 0 30px rgba(120,150,190,.14)}
+.brandsub{font-family:var(--serif);text-align:center;font-size:12px;letter-spacing:7px;text-indent:7px;
+  color:#6d7d92;font-style:italic;margin:0 0 16px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 20px;text-align:center;line-height:1.9}
+.lbl{font-size:12px;color:#667589;margin:22px 0 9px;font-weight:500;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);color:#aeb9c8;border-radius:999px;
+  padding:7px 13px;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap}
+.chip em{font-style:normal;font-size:11px;opacity:.55;margin-left:2px}
+.chip:active{transform:scale(.97)}
+.chip.on{background:rgba(112,138,170,.24);border-color:rgba(140,166,198,.48);color:#e3e9f1}
+.chip.small{padding:5px 10px;font-size:12px}
+.row{display:flex;gap:8px}
+.row .chip{flex:1;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:15.5px;font-weight:600;
+  letter-spacing:1px;background:linear-gradient(180deg,#6f87a5,#546b86);color:#eef3f9;
+  margin-top:24px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);transition:.2s}
+.btn:active{opacity:.88;transform:translateY(1px)}
+.btn.ghost{background:rgba(17,23,32,.55);color:#b9c4d2;border:1px solid rgba(150,175,205,.16);box-shadow:none;margin-top:10px}
+.btn.small{margin-top:0;padding:11px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.32;cursor:default;box-shadow:none}
+.meta{display:flex;gap:12px;font-size:12px;color:#5f6d80;margin-top:14px;flex-wrap:wrap}
+.meta.center{justify-content:center;text-align:center;line-height:1.8}
+.prog{margin:6px 0 4px}
+.progbar{height:6px;background:rgba(145,170,200,.1);border-radius:99px;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(130,155,185,.12),#859bb6);border-radius:99px;transition:width .4s}
+.progtx{display:flex;justify-content:space-between;font-size:11.5px;color:#5f6d80;margin-top:5px}
+.bar{display:flex;align-items:center;gap:9px;position:sticky;top:0;background:rgba(6,9,13,.86);
+  backdrop-filter:blur(8px);padding:8px 0 11px;z-index:5;border-bottom:1px solid rgba(140,165,195,.04)}
+.track{flex:1;height:5px;background:rgba(145,170,200,.1);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,rgba(130,155,185,.2),#859bb6);border-radius:99px;transition:width .35s}
+.nums{font-variant-numeric:tabular-nums;font-size:12px;color:#5f6d80;white-space:nowrap}
+.x{border:0;background:none;color:#5f6d80;font-size:21px;line-height:1;padding:2px 4px;cursor:pointer}
+.qcard{background:var(--card);border:1px solid rgba(145,170,200,.09);border-radius:18px;padding:19px 16px;
+  box-shadow:var(--shadow);margin-bottom:14px;backdrop-filter:blur(6px)}
+.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tag{display:inline-block;font-size:11.5px;color:#8fa5bf;background:rgba(110,135,165,.1);
+  border:1px solid rgba(120,145,175,.1);padding:3px 9px;border-radius:8px;line-height:1.75;word-break:break-word}
+.tag .sep{color:#5f6d80;margin:0 4px;opacity:.7}
+.bd{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(127,127,127,.1);color:#7c8796;margin-left:6px;font-weight:600;white-space:nowrap}
+.bd.adv{background:rgba(165,103,103,.14);color:#c78f8f}
+.bd.base{background:rgba(111,155,131,.13);color:#8fb9a0}
+.bd.seen{background:rgba(111,155,131,.16);color:#9cc4ad}
+.stem{font-size:17px;line-height:1.9;white-space:pre-wrap;word-break:break-word;color:#dde3eb}
+.ans{margin-top:17px;background:var(--ansbg);border:1px solid rgba(130,155,185,.08);border-radius:12px;
+  padding:12px 13px;font-size:14.5px;line-height:1.8;word-break:break-word;color:#c9d2dd}
+.ans .al{font-size:11.5px;color:#78879a;font-weight:600;display:block;margin-bottom:5px;letter-spacing:1px}
+.exp{margin-top:14px;border-top:1px dashed rgba(145,170,200,.13);padding-top:12px;font-size:13.5px;
+  line-height:1.85;color:#8a97a8;word-break:break-word}
+.exp b{color:#c4cdd8;font-weight:600;margin-right:5px}
+.bodytx{white-space:pre-wrap;word-break:break-word}
+#revealBtn{margin-top:14px}
+#markBtn{margin-top:14px}
+#markBtn.marked{background:linear-gradient(180deg,#5e846f,#466856)}
+.bottombar{display:flex;gap:10px;margin-top:4px}
+.bottombar .btn{flex:1}
+.mood{font-family:var(--serif);font-size:12.5px;color:#6f7d90;text-align:center;margin:22px 6px 0;line-height:1.9;
+  font-style:italic;letter-spacing:.6px;opacity:.95;cursor:pointer;min-height:24px}
+.byline{text-align:center;color:#4d5a6b;font-size:11.5px;margin-top:26px;letter-spacing:.5px}
+.hint{font-size:12px;color:#5f6d80;line-height:1.9;margin:14px 4px 0;text-align:center}
+.srcnote{font-size:11px;color:#4f5c6d;line-height:1.9;text-align:center;margin:18px 8px 0;opacity:.9}
+.linkbtn{display:block;margin:18px auto 0;border:0;background:none;color:#5f6d80;font-size:11.5px;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 95% at 50% 0%,#121c28 0%,#080d14 52%,#020304 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(48% 32% at 50% 64%,rgba(68,94,128,.13),transparent 72%)}
+#spCv{position:absolute;inset:0;width:100%;height:100%}
+.sp-horizon{position:absolute;left:0;right:0;top:66%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(145,170,200,.14) 50%,transparent);
+  box-shadow:0 0 34px 8px rgba(70,100,140,.05);pointer-events:none}
+.sp-inner{position:relative;text-align:center;padding:0 30px}
+.sp-kicker{margin-bottom:22px;font-size:9.5px;letter-spacing:4px;text-indent:4px;color:#506176;opacity:0;
+  animation:spIn 1.2s ease .25s forwards}
+.sp-title{font-family:var(--serif);font-size:33px;letter-spacing:12px;color:#dce5f1;font-weight:400;text-indent:12px;
+  text-shadow:0 0 34px rgba(120,150,190,.18);opacity:0;animation:spIn 1.5s ease .55s forwards}
+.sp-sub{margin-top:12px;font-size:12px;letter-spacing:8px;color:#6f8096;text-indent:8px;
+  opacity:0;animation:spIn 1.4s ease 1.15s forwards}
+.sp-line{margin-top:44px;min-height:24px;font-family:var(--serif);font-size:14px;letter-spacing:1.3px;
+  color:#8495aa;font-style:italic;opacity:0;animation:spIn 1.1s ease 1.75s forwards;transition:opacity .8s}
+.sp-line.fade{opacity:0 !important}
+.sp-bar{width:150px;height:1px;background:rgba(140,165,195,.14);margin:34px auto 0;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(140,165,195,.04),#8499b2);
+  animation:spBar 4.4s cubic-bezier(.25,.1,.25,1) .5s forwards}
+.sp-foot{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;
+  flex-direction:column;align-items:center;gap:9px;font-size:11px;color:#3f4c5e;letter-spacing:1.5px}
+.sp-skip{opacity:0;animation:spIn 1.1s ease 2.4s forwards;font-size:10.5px;color:#5a6b81;letter-spacing:2px}
+@keyframes spIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spBar{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion: reduce){
+  .sp-kicker,.sp-title,.sp-sub,.sp-line,.sp-skip{animation-duration:.01s}
+  .sp-bar i{animation-duration:.01s}
+}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:560px;margin:0 auto;padding:28px 18px;font:16px/1.8 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#aeb9c8">
+    <h2 style="font-size:20px;margin:0 0 10px;color:#dce5f1;font-weight:400">这个页面需要浏览器执行脚本</h2>
+    <p style="color:#7c8796">你现在的打开方式（多半是微信/QQ 的文件预览）只显示静态内容，不能翻页背题。</p>
+    <p style="color:#7c8796">请这样打开：</p>
+    <ol style="color:#7c8796">
+      <li>点右上角「···」或「用其他应用打开」</li>
+      <li>选择「浏览器」（Chrome / 夸克 / Safari / 系统浏览器）</li>
+      <li>页面会正常出现「开始背题」按钮</li>
+    </ol>
+    <p style="color:#4f5c6d;font-size:13px;margin-top:20px">计算机网络 · 忧郁背题 · 编著 忧郁的薄荷</p>
+  </div>
+</noscript>
+<div id="splash" style="display:none">
+  <canvas id="spCv"></canvas>
+  <div class="sp-horizon"></div>
+  <div class="sp-inner">
+    <div class="sp-kicker">雨 夜 · 信 号 · 无 人 应 答</div>
+    <div class="sp-title">计算机网络</div>
+    <div class="sp-sub">忧 郁 背 题</div>
+    <div class="sp-line" id="spLine">雨落在链路上，像没有回应的 ping。</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <div class="sp-foot">
+    <span>编著 · 忧郁的薄荷</span>
+    <span class="sp-skip">轻触任意处进入</span>
+  </div>
+</div>
+<div id="wxbar" style="display:none;position:relative;z-index:2;background:#1d1710;color:#bc9a6a;font-size:13px;padding:10px 14px;line-height:1.6;border-bottom:1px solid #2f2618">
+  当前在微信/QQ 内置页面里打开，可能无法翻页背题。请点右上角「···」→「在浏览器打开」。
+</div>
+<div id="app" style="display:none">
+
+<section id="s-start" class="screen on">
+  <h1>计算机网络</h1>
+  <p class="brandsub">忧 郁 背 题</p>
+  <p class="sub" id="subCounts">151 道题：填空 65 · 名词解释 39 · 简答 29 · 辨析 8 · 计算 10</p>
+  <div class="prog">
+    <div class="progbar"><i id="progFill"></i></div>
+    <div class="progtx"><span id="progTxt">已背 0 / 151</span><span id="progPct"></span></div>
+  </div>
+
+  <div class="lbl">选章节（可多选）</div>
+  <div class="chips" id="chs"></div>
+
+  <div class="lbl">选题型</div>
+  <div class="chips" id="kinds"></div>
+
+  <div class="lbl">难度（按题型粗分）</div>
+  <div class="row" id="levels"></div>
+
+  <div class="lbl">背诵顺序</div>
+  <div class="row" id="orders">
+    <button class="chip on" data-order="seq">按章节顺序</button>
+    <button class="chip" data-order="rand">随机打乱</button>
+  </div>
+
+  <div class="lbl">题库范围</div>
+  <div class="row" id="scopes">
+    <button class="chip on" data-scope="new">只背没背过的</button>
+    <button class="chip" data-scope="all">全部题目</button>
+  </div>
+
+  <button class="btn" id="go">开始背题</button>
+  <p class="hint">答案与解析默认展开；进入后可点「遮住答案」自测，再点「背会了 ✓」记录进度。只背没背过的，标记后下一轮不再出现。</p>
+  <p class="meta" id="homeStats"></p>
+  <div class="byline">编著 · 忧郁的薄荷</div>
+  <p class="mood" id="mood"></p>
+  <button class="linkbtn" id="resetSeen">重置背题进度</button>
+  <p class="srcnote">题库来自《计算机网络》26-27 年度试题库；答案与解析参照谢希仁《计算机网络》第五版课后习题答案。原题库 160 道，合并完全重复的 9 道后共 151 道；章节按教材内容校正。</p>
+</section>
+
+<section id="s-study" class="screen">
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="nums" id="nums">1/1</div>
+    <button class="chip small" id="filterBtn">筛选</button>
+    <button class="x" id="closeStudy">✕</button>
+  </div>
+  <div class="qcard" id="qcard">
+    <div class="qhead">
+      <div class="tag" id="tag"></div>
+      <button class="chip small" id="hideBtn">遮住答案</button>
+    </div>
+    <div class="stem" id="stem"></div>
+    <button class="btn ghost small" id="revealBtn" style="display:none">显示答案</button>
+    <div class="ans" id="ans"></div>
+    <div class="exp" id="exp"></div>
+    <button class="btn small" id="markBtn">背会了 ✓</button>
+  </div>
+  <div class="bottombar">
+    <button class="btn ghost small" id="prev">上一题</button>
+    <button class="btn small" id="next">下一题</button>
+  </div>
+  <div class="meta center" id="studyMeta">答案已展开，滚一滚、背一背；键盘 ← → 也能翻。</div>
+</section>
+
+</div>
+<script>
+const BANK = [{"id":"cn1_2","src":"1-2","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"21 世纪的一些重要特征就是____、____和____，它是一个以网络为核心的信息时代。","a":"数字化、网络化、信息化","e":"教材原句：21 世纪的一些重要特征就是数字化、网络化和信息化，它是一个以网络为核心的信息时代。原题库多列了一个空，按教材应为三项。","d":"base"},{"id":"cn1_4","src":"1-4","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"共享——即资源共享。可以是____、____，也可以是硬件共享。","a":"软件共享、数据共享","e":"资源共享包括软件共享、数据共享和硬件共享，这是计算机网络的重要功能之一。","d":"base"},{"id":"cn1_5","src":"1-5","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"计算机网络的五层协议的体系结构是应用层、运输层、____、____、物理层。","a":"网络层、数据链路层","e":"五层协议体系结构：应用层—运输层—网络层—数据链路层—物理层。","d":"base"},{"id":"cn1_9","src":"1-9","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"电路交换的三个阶段：____、____、____。","a":"建立连接、通信、释放连接","e":"电路交换三步：建立连接（建立端到端物理通路）→ 通信（独占资源传送）→ 释放连接。","d":"base"},{"id":"cn1_10","src":"1-10","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"数据经历的总时延就是发送时延、____、____和排队时延之和。","a":"传播时延、处理时延","e":"总时延 = 发送时延（传输时延）+ 传播时延 + 处理时延 + 排队时延。","d":"base"},{"id":"cn1_11","src":"1-11","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"计算机网络的五层协议的体系结构是应用层、____、____、数据链路层、物理层。","a":"运输层、网络层","e":"五层体系结构：应用层、运输层、网络层、数据链路层、物理层。","d":"base"},{"id":"cn1_18","src":"1-18","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"网络协议：为进行网络中的数据交换而建立的____、____或约定。","a":"规则、标准","e":"网络协议：为进行网络中的数据交换而建立的规则、标准或约定。","d":"base"},{"id":"cn1_20","src":"1-20","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"客户和服务器都是指通信中所涉及的两个应用进程。____是服务的请求方，____是服务的提供方。","a":"客户、服务器","e":"客户（client）是服务的请求方；服务器（server）是服务的提供方。","d":"base"},{"id":"cn1_35","src":"1-35","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"网络协议：为进行网络中的数据交换而建立的____、标准或约定。","a":"规则","e":"网络协议：为进行网络中的数据交换而建立的规则、标准或约定。","d":"base"},{"id":"cn1_38","src":"1-38","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"电路交换是端对端通信质量因约定了通信资源获得可靠保障，对连续传送大量数据____。","a":"效率高","e":"电路交换独占资源，对连续传送大量数据效率高：无需逐段存储转发，也没有分组首部开销。","d":"base"},{"id":"cn1_39","src":"1-39","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"报文交换是无须预约传输带宽，动态逐段利用____对突发式数据通信效率高，通信迅速。","a":"传输带宽","e":"报文交换无须预约传输带宽，动态逐段利用传输带宽，对突发式数据通信效率高、通信迅速。","d":"base"},{"id":"cn1_40","src":"1-40","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"分组交换是具有报文交换之____、____的要点，且各分组小，路由灵活，网络生存性能好。","a":"高效、迅速","e":"分组交换具有报文交换高效、迅速的特点，且分组小、路由灵活、网络生存性能好。","d":"base"},{"id":"cn1_41","src":"1-41","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"协议是控制两个对等实体进行通信的____的集合。","a":"规则","e":"协议是控制两个对等实体进行通信的规则的集合。","d":"base"},{"id":"cn1_42","src":"1-42","ch":1,"chn":"概述","chName":"第1章 概述","k":"fill","kl":"填空","stem":"网络协议为进行网络中的____而建立的规则、标准或约定。","a":"数据交换","e":"网络协议为网络中的数据交换而建立的规则、标准或约定。","d":"base"},{"id":"cn2_1","src":"2-1","ch":1,"chn":"概述","chName":"第1章 概述","k":"term","kl":"名词解释","stem":"吞吐量","a":"吞吐量：单位时间内通过某个网络（或信道、接口）的实际数据量，单位通常为 bit/s。它表示网络实际能承载的数据速率，受带宽、协议开销、负载等影响，通常小于或等于带宽。","e":"记忆：吞吐量是“实际过水量”，带宽是“管子有多粗”。公式类题注意：吞吐量 ≤ 带宽。","d":"base"},{"id":"cn3_1","src":"3-1","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"从互联网的工作方式上看，互联网组成可以划分为哪两大块？","a":"互联网从工作方式上看，可以划分为边缘部分和核心部分。\n边缘部分由连接在因特网上的各主机构成，用户直接使用，负责进行信息处理和信息共享；核心部分由路由器等网络设备构成，负责为边缘部分提供高速远程分组交换和连通性。","e":"答题思路：先答“边缘部分、核心部分”两个名称，再分别用一句话说明由什么组成、起什么作用。","d":"adv"},{"id":"cn3_2","src":"3-2","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"分组交换的优点有哪些？","a":"分组交换主要有以下优点：\n① 高效：动态分配信道带宽，分组按需使用链路资源，不必独占信道；\n② 灵活：每个分组可以独立选择路由，网络资源利用灵活；\n③ 迅速：不必预先建立连接（数据报方式），分组可并行/流水传输；\n④ 可靠：有差错检测，某个分组出错时只需重传该分组（由高层或逐段保障）；\n⑤ 生存性好：网络中的某条链路或某个结点故障时，分组可以绕行。","e":"谢希仁教材把分组交换的优点概括为“高效、灵活、迅速、可靠”。再补一句“分组小、路由灵活、生存性能好”更完整。","d":"adv"},{"id":"cn3_5","src":"3-5","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"Internet 和 internet 的区别？","a":"internet（小写开头）是通用名词，泛指由多个计算机网络互连而成的网络，不特指某种协议；Internet（大写开头）是专用名词，特指采用 TCP/IP 协议的全球互联网络（因特网）。Internet 是 internet 中最著名的一个。","e":"小写泛指、大写特指；大写 Internet 特指 TCP/IP 互联网。注意大小写。","d":"adv"},{"id":"cn3_10","src":"3-10","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"简述分组交换的要点？","a":"分组交换的要点：\n① 把要发送的报文分成若干较小的分组，每个分组加上首部（包含地址、序号等控制信息）；\n② 分组在路由器中采用存储转发的方式，逐段选择路由传送；\n③ 目的主机收到分组后，按序号把分组重新组装成原来的报文。","e":"三句话：分组加首部、存储转发、目的端重组。","d":"adv"},{"id":"cn3_11","src":"3-11","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"试从多个方面比较电路交换、报文交换和分组交换的主要优缺点。","a":"电路交换、报文交换和分组交换的比较：\n电路交换：通信前先建立端到端的物理连接，通信期间独占信道资源。优点是连续传送大量数据时效率高、时延小、通信质量稳定；缺点是建立连接时间长、资源利用率低、灵活性差。\n报文交换：整个报文在交换结点存储转发，不预约传输带宽。优点是对突发式数据通信效率较高、无须建立连接；缺点是报文较长时延大、需要较大的缓存。\n分组交换：把报文分成较小的分组后存储转发。优点是高效、灵活、迅速、可靠，分组小、路由灵活、网络生存性好；缺点是可能乱序、需要在目的端重组，有首部和处理开销。","e":"按“是否建立连接、资源占用、时延、缓存、适用场景”逐项比较；最后指出分组交换是现代网络的主流。","d":"adv"},{"id":"cn3_12","src":"3-12","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"因特网的发展大致分为哪几个阶段？请指出这几个阶段的主要特点。","a":"因特网的发展大致分为三个阶段：\n① 从单个网络 ARPANET 向互联网发展，TCP/IP 协议初步形成；\n② 建成三级结构的 Internet，分为主干网、地区网和校园网；\n③ 形成多层次的 ISP 结构，ISP 首次出现。","e":"记三个阶段的关键词：ARPANET→三级结构→多层次 ISP。","d":"adv"},{"id":"cn3_13","src":"3-13","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"小写和大写开头的英文名字  internet 和Internet在意思上有何重要区别？","a":"小写 internet 是通用名词，泛指多个计算机网络互连而成的网络，不特指某种协议；大写 Internet 是专用名词，特指采用 TCP/IP 协议的互联网（因特网）。二者最重要的区别就在于是否特指 TCP/IP 互联网。","e":"和 3-5 是同一考点，换一种问法：小写泛指，大写特指。","d":"adv"},{"id":"cn3_14","src":"3-14","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"因特网的两大组成部分（边缘部分与核心部分）的特点是什么？它们的工作方式各有什么特点？","a":"因特网的两大组成部分：\n边缘部分：由各主机组成，用户直接使用，进行信息处理和信息共享；主机通过低速链路接入核心网。其工作方式有客户/服务器（C/S）方式和对等（P2P）方式。\n核心部分：由路由器等网络设备组成，负责为边缘部分提供高速远程分组交换；其工作方式是存储转发和路由选择。","e":"边缘由主机组成、核心由路由器组成；边缘的工作方式要答 C/S 和 P2P，核心的工作方式要答存储转发/分组交换。","d":"adv"},{"id":"cn3_15","src":"3-15","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"网络体系结构为什么要采用分层次的结构？","a":"网络体系结构采用分层结构的原因：\n① 各层之间独立：某一层只使用下一层提供的服务，不需要知道下一层如何实现；\n② 灵活性好：某一层发生变化时，只要接口不变，其他层不受影响；\n③ 结构上可分割：各层可以采用最适合自己的技术实现；\n④ 易于实现和维护；\n⑤ 能促进标准化工作。\n与分层思想相似的日常生活例子：邮政系统、物流系统。","e":"记住五条：独立、灵活、可分割、易维护、标准化；再举邮政/物流例子。","d":"adv"},{"id":"cn3_16","src":"3-16","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"网络协议的三个要素是什么？各有什么含义？","a":"网络协议有三个要素：\n① 语法：数据与控制信息的结构或格式；\n② 语义：需要发出何种控制信息、完成何种动作以及做出何种响应；\n③ 同步（时序）：事件实现顺序的详细说明。","e":"语法=格式，语义=含义/动作，同步=顺序。","d":"adv"},{"id":"cn3_25","src":"3-25","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"计算机网络都有哪些类别？各种类别的网络都有哪些特点？","a":"按覆盖范围分：\n① 广域网 WAN：远程、高速，是 Internet 的核心网；\n② 城域网 MAN：城市范围，连接多个局域网；\n③ 局域网 LAN：校园、企业、机关、社区等较小范围，速率高；\n④ 个人区域网 PAN：个人电子设备之间。\n按使用者分：公用网（面向公众营运）和专用网（面向特定机构）。","e":"按“范围”和“使用者”两条线答；各类别特点要各带一句。","d":"adv"},{"id":"cn3_27","src":"3-27","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"计算机网络有哪些常用的性能指标？","a":"计算机网络常用的性能指标有：\n速率、带宽、吞吐量、时延（发送时延、传播时延、处理时延、排队时延）、时延带宽积、往返时间 RTT、利用率。","e":"七个指标要能各用一句话解释；时延带宽积 = 传播时延 × 带宽。","d":"adv"},{"id":"cn3_28","src":"3-28","ch":1,"chn":"概述","chName":"第1章 概述","k":"short","kl":"简答","stem":"协议与服务有何区别？有何关系？","a":"协议是控制两个对等实体进行通信的规则的集合，包含语法、语义和同步三个要素。服务是下层通过层间接口向上层提供的功能或能力。\n二者关系：协议是服务的实现基础，服务是本层协议对外提供的功能；协议是“水平的”（对等层之间），服务是“垂直的”（相邻层之间）；服务用户只能看见服务，看不见下层协议；协议变化时只要服务不变，对上层就是透明的。","e":"记忆：水平协议、垂直服务；协议实现服务，服务通过 SAP/原语提供给上层。","d":"adv"},{"id":"cn4_7","src":"4-7","ch":1,"chn":"概述","chName":"第1章 概述","k":"discuss","kl":"辨析","stem":"计算机网络中的主干网和本地接入网的主要区别是什么？","a":"主干网：覆盖范围大，能够远距离、高速率、大容量传输，由路由器等设备进行优化通信，是 Internet 的核心部分。\n本地接入网：主要支持用户接入本地网络，实现用户到网络的“最后一公里”，速率相对较低，直接面向终端用户。","e":"主干=高速远程核心；接入=本地最后一公里；可从覆盖范围、速率、作用三个角度对比。","d":"adv"},{"id":"cn1_1","src":"1-1","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"从通信的双方信息交互的方式来看，可以有三种基本方式：____、____、____。","a":"单工通信、半双工通信、全双工通信","e":"按通信双方信息交互方式分为：单工通信只能单向；半双工通信可双向但不能同时收发；全双工通信可同时双向。","d":"base"},{"id":"cn1_21","src":"1-21","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"物理层要尽可能地屏蔽掉物理设备和传输媒体，通信手段的不同，使数据链路层感觉不到这些差异，只考虑完成本层的协议和____。","a":"服务","e":"物理层屏蔽物理设备、传输媒体和通信手段的差异，向数据链路层提供比特流传输服务。","d":"base"},{"id":"cn1_22","src":"1-22","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"半双工通信：即通信和双方都可以发送信息，但不能双方同时发送。这种通信方式是一方____另一方____，过一段时间再反过来。","a":"发送、接收","e":"半双工通信：双方都可发送，但不能同时，一方发送、另一方接收，过一段时间再反过来。","d":"base"},{"id":"cn1_37","src":"1-37","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"一个数据通信系统可划分为三大部分，即____，传输系统和目的系统。","a":"源系统","e":"一个数据通信系统可划分为三大部分：源系统、传输系统、目的系统。","d":"base"},{"id":"cn1_43","src":"1-43","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"物理层要尽可能地屏蔽掉____和____，通信手段的不同，使数据链路层感觉不到这些差异，只考虑完成本层的协议和服务。","a":"物理设备、传输媒体","e":"物理层要屏蔽物理设备和传输媒体（以及通信手段）的差异，使数据链路层感觉不到这些差异。","d":"base"},{"id":"cn1_44","src":"1-44","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"发送器是通常源点生成的数据要通过发送器____后才能在传输系统中进行传输。","a":"编码","e":"发送器把源点生成的数据编码后送入传输系统。","d":"base"},{"id":"cn1_45","src":"1-45","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"接收器是接收传输系统传送过来的____，并将其转换为能够被目的设备处理的信息。","a":"信号","e":"接收器接收传输系统传送过来的信号，并转换为目的设备能够处理的信息。","d":"base"},{"id":"cn1_46","src":"1-46","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"基带信号是来自信源的信号。像计算机输出的代表各种文字或图像文件的____都属于基带信号。","a":"数据信号","e":"基带信号来自信源；计算机输出的代表文字、图像文件的数据信号都属于基带信号。","d":"base"},{"id":"cn1_47","src":"1-47","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"带通信号是把基带信号经过载波调制后，把____的频率范围搬移到较高的频段以便在信道中传输。","a":"基带信号","e":"带通信号：基带信号经过载波调制，把信号的频率范围搬移到较高频段以便在信道中传输。","d":"base"},{"id":"cn1_48","src":"1-48","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"电气特性是指明在接口电缆的各条线上出现的____的范围。","a":"电压","e":"电气特性指明接口电缆各条线上出现的电压范围。","d":"base"},{"id":"cn1_49","src":"1-49","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"功能特性是指明某条线上出现的某一电平的____表示何意。","a":"电压","e":"功能特性指明某条线上某一电平的电压表示何种含义。","d":"base"},{"id":"cn1_50","src":"1-50","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"fill","kl":"填空","stem":"xDSL 技术就是用数字技术对现有的模拟电话用户线进行改造，使它能够承载____业务。","a":"宽带","e":"xDSL 用数字技术对现有模拟电话用户线进行改造，使它能够承载宽带业务。","d":"base"},{"id":"cn2_8","src":"2-8","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"term","kl":"名词解释","stem":"ADSL 技术","a":"ADSL 技术：非对称数字用户线（Asymmetric Digital Subscriber Line），属于 xDSL 的一种。它利用现有电话用户线，通过频分复用/DMT 等技术，在不影响电话业务的同时提供宽带数据接入，下行速率高于上行速率。","e":"ADSL 的 A = Asymmetric（非对称），下行 > 上行；利用电话线，属于接入网技术。","d":"base"},{"id":"cn2_11","src":"2-11","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"term","kl":"名词解释","stem":"半双工通信","a":"半双工通信：通信双方都可以发送和接收信息，但不能同时发送（也不能同时接收）。这种通信方式是一方发送、另一方接收，过一段时间再反过来。","e":"半双工 = 可双向、不能同时；对讲机是典型例子。","d":"base"},{"id":"cn2_12","src":"2-12","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"term","kl":"名词解释","stem":"全双工通信","a":"全双工通信：通信双方可以同时发送和接收信息，即双向同时通信。","e":"全双工 = 同时双向；电话通话通常可视为全双工。","d":"base"},{"id":"cn2_40","src":"2-40","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"term","kl":"名词解释","stem":"规程","a":"规程：专指物理层的协议。它规定物理层接口的机械特性、电气特性、功能特性和过程（规程）特性；在数据通信领域，物理层协议常沿用已有的物理规程。","e":"规程 = 物理层协议；与“协议”是特殊与一般的关系。","d":"base"},{"id":"cn3_17","src":"3-17","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"short","kl":"简答","stem":"物理层要解决哪些问题？","a":"物理层要解决以下问题：\n① 尽可能屏蔽物理设备、传输媒体和通信手段的差异，使数据链路层感觉不到这些差异，只考虑本层的协议和服务；\n② 为数据链路层提供在一条物理媒体上传送和接收比特流的服务，包括物理连接的建立、维持和释放；\n③ 确定连接电缆插头的定义及连接方法；\n④ 规定物理层接口的机械、电气、功能和过程特性。","e":"答题框架：屏蔽差异 → 传比特流 → 物理连接/接口 → 接口四特性。","d":"adv"},{"id":"cn3_18","src":"3-18","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"short","kl":"简答","stem":"物理层的主要特点是什么？","a":"物理层的主要特点：\n① 物理层协议涉及的范围很广，过去已制定了许多物理规程或协议，且被许多商品化设备采用，因此物理层沿用已有的物理规程，而不是按 OSI 抽象模型重新制定一套；\n② 物理连接的方式很多、传输媒体的种类也很多，所以具体的物理协议相当复杂；\n③ 物理层主要描述与传输媒体接口的机械、电气、功能和规程特性。","e":"特点：沿用物理规程、连接方式和媒体多；核心是接口四特性。","d":"adv"},{"id":"cn3_29","src":"3-29","ch":2,"chn":"物理层","chName":"第2章 物理层","k":"short","kl":"简答","stem":"物理层的接口有哪几个方面的特性？个包含些什么内容？","a":"物理层接口有四个方面的特性：\n① 机械特性：接口接线器的形状、尺寸、引线数目和排列、固定和锁定装置等；\n② 电气特性：接口电缆各条线上出现的电压范围、阻抗、传输速率等；\n③ 功能特性：某条线上某一电平的电压表示何种含义；\n④ 规程（过程）特性：事件实现顺序、连接建立/释放、控制步骤等。","e":"四个特性：机械、电气、功能、规程（过程）。","d":"adv"},{"id":"cn1_19","src":"1-19","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"数据链路层的任务是在两个相邻结点间的线路上无差错地传送以____为单位的数据。每一帧包括数据和必要的控制信息。","a":"帧","e":"数据链路层在相邻结点间以帧为单位传送数据；帧 = 数据 + 必要的控制信息。","d":"base"},{"id":"cn1_23","src":"1-23","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"对于优质信道，采用可靠的链路层会____资源开销，影响传输效率。","a":"增加","e":"优质信道误码率低，再做确认、重传、校验等可靠机制反而增加资源开销，降低传输效率。","d":"base"},{"id":"cn1_24","src":"1-24","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"常用的局域网的网络拓扑有星形网，____，____，树形网。","a":"总线网、环形网","e":"常用的局域网拓扑有星形网、总线网、环形网、树形网。","d":"base"},{"id":"cn1_34","src":"1-34","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"常用的局域网的网络拓扑有____，总线网，环形网，树形网。","a":"星形网","e":"常用局域网拓扑：星形网、总线网、环形网、树形网。","d":"base"},{"id":"cn1_51","src":"1-51","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"适配器（即网卡）来实现____和____这两层的协议的硬件和软件","a":"物理层、数据链路层","e":"适配器（网卡）是实现物理层和数据链路层这两层协议的硬件和软件。","d":"base"},{"id":"cn1_52","src":"1-52","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"传统的时分复用 TDM 是静态时隙分配，均匀____时信道利用率高，____或负荷不均匀时资源浪费较大。","a":"高负荷、低负荷","e":"TDM 是静态时隙分配：均匀高负荷时信道利用率高；低负荷或负荷不均匀时资源浪费较大。","d":"base"},{"id":"cn1_53","src":"1-53","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"CSMA/CD 可动态使用空闲信道资源，低负荷时信道利用率高，但控制复杂，高负荷时信道冲突____。","a":"大","e":"CSMA/CD 动态使用空闲信道资源：低负荷时利用率高，但控制复杂；高负荷时信道冲突大。","d":"base"},{"id":"cn1_54","src":"1-54","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"集线器为____设备，模拟了总线这一共享媒介的争用，成为局域网通信容量的瓶颈。","a":"共享","e":"集线器为共享设备，模拟总线这一共享媒介的争用，成为局域网通信容量的瓶颈。","d":"base"},{"id":"cn1_55","src":"1-55","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"fill","kl":"填空","stem":"网桥工作在数据链路层，它根据____的目的地址对收到的帧进行转发。","a":"MAC帧","e":"网桥工作在数据链路层，根据 MAC 帧的目的地址对收到的帧进行转发或过滤。","d":"base"},{"id":"cn2_18","src":"2-18","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"term","kl":"名词解释","stem":"交换机","a":"交换机：工作在数据链路层（二层）的网络设备，根据 MAC 地址表对收到的帧进行转发或过滤，可视为多端口网桥。每个端口通常独享带宽，能隔离冲突域，但一般不能隔离广播域。","e":"交换机 = 多端口网桥，按 MAC 转发；隔离冲突域，不隔离广播域（VLAN 可隔离广播域）。","d":"base"},{"id":"cn2_22","src":"2-22","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"term","kl":"名词解释","stem":"网桥","a":"网桥：工作在数据链路层的连接设备，根据 MAC 帧的目的地址对收到的帧进行转发或过滤，可以连接两个局域网段。网桥具有过滤功能，并通过自学习建立转发表，可隔离冲突域。","e":"网桥按 MAC 转发/过滤；交换机可看作多端口网桥；路由器按 IP 选路。","d":"base"},{"id":"cn2_38","src":"2-38","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"term","kl":"名词解释","stem":"数据链路","a":"数据链路：除物理链路外，还包括实现通信规程所需的硬件和软件，使物理链路具备数据传输控制能力，能在相邻结点间以帧为单位传送数据。数据链路通常包括链路管理、帧定界、流量控制、差错控制、透明传输、寻址等功能。","e":"链路 = 物理通路；数据链路 = 链路 + 规程硬件/软件；数据链路层的任务是以帧为单位传输。","d":"base"},{"id":"cn2_39","src":"2-39","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"term","kl":"名词解释","stem":"网络适配器","a":"网络适配器：即网卡（NIC），是实现物理层和数据链路层协议的硬件和软件。它负责将主机数据封装成帧、进行介质访问控制、发送和接收数据，通常连接主机与局域网传输媒体。","e":"网卡 = NIC，物理层 + 数据链路层；交换机/路由器按层次区分。","d":"base"},{"id":"cn3_19","src":"3-19","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"short","kl":"简答","stem":"试讨论数据链路层做成可靠的链路层有哪些优点和缺点？","a":"可靠数据链路层的优点：\n① 能在相邻结点之间检测差错并重传，提高链路的传输可靠性；\n② 对干扰严重的信道，把重传限制在局部链路，避免影响全网的传输效率；\n③ 可以减少高层处理差错和重传的负担。\n缺点：\n① 对优质信道（误码率低），确认、重传、校验等控制会增加资源开销，降低传输效率；\n② 协议更复杂，处理时延增加；\n③ 不必要的重传可能浪费带宽。","e":"可靠链路层不是越可靠越好：好信道重传代价可能大于收益。答题要“优点+缺点”都答。","d":"adv"},{"id":"cn3_20","src":"3-20","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"short","kl":"简答","stem":"PPP协议的主要特点是什么？","a":"PPP 协议的主要特点：\n① 简单：提供不可靠的数据报服务，只检错、不纠错；\n② 面向字节：使用字节填充/零比特填充实现透明传输；\n③ 不使用帧序号和确认，没有流量控制；\n④ 支持多种网络层协议和多种链路类型；\n⑤ 通过 LCP/NCP 建立、配置、认证和释放链路；\n⑥ 适用于点对点、误码率较低、不需要可靠传输的链路。","e":"PPP 关键词：简单、不可靠、面向字节、无序号/确认、支持多协议、点对点。","d":"adv"},{"id":"cn3_30","src":"3-30","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"short","kl":"简答","stem":"试分别讨论一下各种情况在什么条件下是透明传输，在什么条件下不是透明传输？","a":"透明传输是指无论数据是什么比特组合，都能在链路上原样传输，接收端收到的数据与发送端完全相同，数据不会被误认为帧定界符或控制信息。其条件是：发送端对数据中与帧定界符相同的比特串进行字节填充或零比特填充，接收端再反向还原。\n① 普通电话通信：若信道只传输语音信号且不改变其内容，可视为对语音透明；但电话网存在滤波、编码/量化和交换等处理，对任意数据并非完全透明。\n② 公用电报通信：电报局存储转发报文；若只传文本且不做代码/格式转换，可视为透明；若进行了编码转换或格式处理，则不是透明传输。\n③ 因特网电子邮件：邮件系统可能对内容进行 MIME/base64/quoted-printable 等编码转换，也可能进行过滤，因此对任意二进制数据不是透明传输；对普通 ASCII 文本通常可视为透明。","e":"先给“透明传输”的定义和条件，再逐项判断。判断标准是：数据经过该通信方式后是否仍然原样到达。","d":"adv"},{"id":"cn4_1","src":"4-1","ch":3,"chn":"数据链路层","chName":"第3章 数据链路层","k":"discuss","kl":"辨析","stem":"数据链路(即逻辑链路)与链路(即物理链路)有何区别? “电路接通了”与”数据链路接通了”的区别何在?","a":"链路（物理链路）是两个相邻结点之间的物理通路或传输媒体。数据链路（逻辑链路）是在链路的基础上，加上实现通信规程所需的硬件和软件，能够以帧为单位进行数据传输，并具有帧定界、差错检测、流量控制等功能。\n“电路接通了”指物理连接已经建立，双方可以传送比特流；“数据链路接通了”指在物理连接的基础上进一步建立了数据链路连接，能够进行可靠的数据传输（有差错检测、确认、重传等）。","e":"区分：链路=物理；数据链路=链路+规程；一个只能传比特，一个能传帧并做控制。","d":"adv"},{"id":"cn1_25","src":"1-25","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"IP 地址就是给每个连接在因特网上的主机（或路由器）分配一个在全世界范围是唯一的____位的标识符。","a":"32","e":"IPv4 地址是 32 位标识符，给每个连接在因特网上的主机（或路由器接口）分配一个全世界唯一的地址。","d":"base"},{"id":"cn1_33","src":"1-33","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"IP 地址就是给每个连接在因特网上的____分配一个在全世界范围是唯一的 32 位的标识符。","a":"主机","e":"IP 地址分配给连接在因特网上的主机（或路由器接口），是全世界唯一的 32 位标识符。","d":"base"},{"id":"cn1_56","src":"1-56","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"IP 协议实现____，使参与互连的性能各异的网络从用户看起来好像是一个统一的网络。","a":"网络互连","e":"IP 协议实现网络互连，使参与互连的性能各异的网络从用户看起来像统一的网络。","d":"base"},{"id":"cn1_57","src":"1-57","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"网际协议IP是TCP/IP体系中两个最主要的协议之一，与IP协议配套使用的还有____个协议。","a":"三","e":"与 IP 协议配套使用的还有三个协议：ARP、ICMP、IGMP。","d":"base"},{"id":"cn1_58","src":"1-58","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"路由器仅根据目的主机所连接的网络号来转发分组，这样就可以使路由表中的项目数大幅度____，从而减小了路由表所占的存储空间。","a":"减少","e":"路由器只根据目的主机所连接的网络号转发分组，路由表项目数大幅减少，节省存储空间、加快查找。","d":"base"},{"id":"cn1_59","src":"1-59","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"fill","kl":"填空","stem":"IP 地址就是给每个连接在因特网上的主机分配一个在全世界范围是唯一的 32 位的____。","a":"标识符","e":"IP 地址是给每个连接在因特网上的主机分配的一个全世界唯一的 32 位标识符。","d":"base"},{"id":"cn2_3","src":"2-3","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"term","kl":"名词解释","stem":"虚电路","a":"虚电路：分组交换网中，在通信之前先在源主机与目的主机之间建立的一条逻辑连接（虚电路），通信期间各分组沿同一逻辑路径按序传送，通信结束后释放连接。虚电路并不是独占的物理通路，而是逻辑上的连接。","e":"虚电路 = 逻辑连接，不是物理专线；网络层可提供虚电路（面向连接）或数据报（无连接）服务。","d":"base"},{"id":"cn2_7","src":"2-7","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"term","kl":"名词解释","stem":"路由器","a":"路由器：一种工作在网络层的分组交换设备，用于连接不同的网络。它根据路由表对到达分组的 IP 目的地址进行路由选择和转发，实现网络互连。","e":"层次：路由器=网络层，交换机=数据链路层，集线器=物理层。","d":"base"},{"id":"cn3_3","src":"3-3","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"short","kl":"简答","stem":"IP 地址是一种分等级的地址结构，分两个等级的好处是什么？","a":"IP 地址分两个等级（网络号和主机号）有两个好处：\n① 地址管理方便：IP 地址管理机构只分配网络号，主机号由得到网络号的单位自行分配，便于管理和扩展；\n② 路由转发简单：路由器只需根据目的主机所连接的网络号来转发分组，路由表项目数大幅减少，节省存储空间，也加快了查找速度。","e":"从“管理分配”和“路由转发”两个角度答，正好对应两个等级的意义。","d":"adv"},{"id":"cn4_4","src":"4-4","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"discuss","kl":"辨析","stem":"分析“转发”和“路由选择”的区别是什么？","a":"路由选择是路由器之间交换路由信息、计算并维护路由表的过程，属于控制平面的、全局性的、相对长期的工作。\n转发是路由器对每个到达的分组查路由表、决定下一跳并把分组发送出去的过程，属于数据平面的、局部的、逐包进行的工作。\n简单说：路由选择决定“路怎么走”，转发决定“这个包往哪送”。","e":"路由=控制平面/选路/长期；转发=数据平面/逐包/查表转发。","d":"adv"},{"id":"cn4_8","src":"4-8","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"discuss","kl":"辨析","stem":"试说明IP地址与硬件地址的区别，为什么要使用这两种不同的地址？","a":"IP 地址是网络层的逻辑地址，32 位，分为网络号和主机号，分配给主机或路由器的接口，用于跨网络的路由寻址，随主机所在网络的变化而变化。\n硬件地址（MAC 地址）是数据链路层的物理地址，48 位，通常固化在网卡中，是扁平结构的地址，用于同一局域网内帧的传送。\n使用两种地址的原因：网络层用 IP 地址进行全局路由选择和网络/主机定位，数据链路层用 MAC 地址完成本地链路的帧交付。路由器根据 IP 地址选路，交换机根据 MAC 地址转发帧。","e":"对比维度：层次、位数、结构、分配对象、作用范围、是否变化。","d":"adv"},{"id":"cn5_1","src":"5-1","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 141.54.72.24，子网掩码是 255.255.192.0。试求网络地址？","a":"网络地址：141.54.64.0","e":"子网掩码 255.255.192.0 的第三字节 192 = 11000000₂；IP 第三字节 72 = 01001000₂。按位与：01001000 & 11000000 = 01000000₂ = 64，其余字节照抄，所以网络地址为 141.54.64.0。","d":"adv"},{"id":"cn5_2","src":"5-2","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 141.14.72.24，子网掩码是 255.255.224.0。试求网络地址？","a":"网络地址：141.14.64.0","e":"掩码 255.255.224.0 的第三字节 224 = 11100000₂；72 = 01001000₂，72 & 224 = 01000000₂ = 64。网络地址为 141.14.64.0。","d":"adv"},{"id":"cn5_3","src":"5-3","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 192.54.72.24，子网掩码是 255.255.192.0。试求网络地址？","a":"网络地址：192.54.64.0","e":"掩码第三字节 192 = 11000000₂，IP 第三字节 72 = 01001000₂，72 & 192 = 64。按题目给定掩码计算，网络地址为 192.54.64.0。","d":"adv"},{"id":"cn5_4","src":"5-4","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 192.168.72.24，子网掩码是 255.255.224.0。试求网络地址？","a":"网络地址：192.168.64.0","e":"掩码第三字节 224 = 11100000₂，72 = 01001000₂，72 & 224 = 64。网络地址为 192.168.64.0。","d":"adv"},{"id":"cn5_5","src":"5-5","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 200.168.72.24，子网掩码是 255.255.192.0。试求网络地址？","a":"网络地址：200.168.64.0","e":"掩码第三字节 192 = 11000000₂，72 = 01001000₂，按位与得 64。网络地址为 200.168.64.0。","d":"adv"},{"id":"cn5_6","src":"5-6","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 202.14.72.24，子网掩码是 255.255.224.0。试求网络地址？","a":"网络地址：202.14.64.0","e":"掩码第三字节 224 = 11100000₂，72 = 01001000₂，按位与得 64。网络地址为 202.14.64.0。","d":"adv"},{"id":"cn5_7","src":"5-7","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 181.54.72.24，子网掩码是 255.255.192.0。试求网络地址？","a":"网络地址：181.54.64.0","e":"掩码第三字节 192 = 11000000₂，72 = 01001000₂，按位与得 64。网络地址为 181.54.64.0。","d":"adv"},{"id":"cn5_8","src":"5-8","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 191.124.72.24，子网掩码是 255.255.224.0。试求网络地址？","a":"网络地址：191.124.64.0","e":"掩码第三字节 224 = 11100000₂，72 = 01001000₂，按位与得 64。网络地址为 191.124.64.0。","d":"adv"},{"id":"cn5_9","src":"5-9","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 222.168.72.24，子网掩码是 255.255.192.0。试求网络地址？","a":"网络地址：222.168.64.0","e":"掩码第三字节 192 = 11000000₂，72 = 01001000₂，按位与得 64。网络地址为 222.168.64.0。","d":"adv"},{"id":"cn5_10","src":"5-10","ch":4,"chn":"网络层","chName":"第4章 网络层","k":"calc","kl":"计算","stem":"已知 IP 地址是 211.114.72.24，子网掩码是 255.255.224.0。试求网络地址？","a":"网络地址：211.114.64.0","e":"掩码第三字节 224 = 11100000₂，72 = 01001000₂，按位与得 64。网络地址为 211.114.64.0。","d":"adv"},{"id":"cn1_8","src":"1-8","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"运输连接有三个阶段，即：____、____和____。运输连接的管理就是使运输连接的建立和释放都能正常地进行。","a":"连接建立、数据传送、连接释放","e":"运输连接有三个阶段：连接建立、数据传送、连接释放。运输连接管理就是使连接的建立和释放都正常进行。原题多列了一个空，按教材应为三段。","d":"base"},{"id":"cn1_17","src":"1-17","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"TCP报文段首部的前20个字节是固定的，后面有4n字节是根据需要而增加的选项（n是整数）。因此 TCP 首部的最小长度是____字节。","a":"20","e":"TCP 首部固定部分 20 字节，选项最长 40 字节，因此首部长度 20～60 字节。","d":"base"},{"id":"cn1_26","src":"1-26","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"各种应用进程之间通信需要“可靠或尽力而为”的两类服务质量，必须由运输层以____和____的形式加载到网络层。","a":"复用、分用","e":"运输层用复用把多个应用进程的数据合到一条运输连接/网络层，用分用把到达的数据交付给正确进程。","d":"base"},{"id":"cn1_27","src":"1-27","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"有差错的UDP数据报在接收端被直接抛弃，TCP数据报出错则会引起____，可能带来较大的____扰动。","a":"重传、时延","e":"UDP 有差错的数据报在接收端直接抛弃；TCP 出错则触发重传，可能带来较大的时延（抖动）。","d":"base"},{"id":"cn1_60","src":"1-60","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"运输层处于面向通信部分的____，同时也是用户功能中的最低层，向它上面的应用层提供服务。","a":"最高层","e":"运输层处于面向通信部分的最高层，同时也是用户功能中的最低层。","d":"base"},{"id":"cn1_61","src":"1-61","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"fill","kl":"填空","stem":"各种应用进程之间通信需要“可靠或尽力而为”的两类服务质量，必须由运输层以复用和分用的形式加载到____。","a":"网络层","e":"运输层以复用和分用的形式把应用进程的数据加载到网络层。","d":"base"},{"id":"cn2_9","src":"2-9","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"term","kl":"名词解释","stem":"TCP","a":"TCP：传输控制协议（Transmission Control Protocol），运输层面向连接的协议。它提供可靠、有序、无重复的字节流服务，支持流量控制、拥塞控制、全双工通信，用三次握手建立连接、四次挥手释放连接。","e":"TCP 关键词：面向连接、可靠、字节流、全双工、三次握手、四次挥手。","d":"base"},{"id":"cn2_10","src":"2-10","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"term","kl":"名词解释","stem":"UDP","a":"UDP：用户数据报协议（User Datagram Protocol），运输层无连接协议。它提供不可靠、面向报文的数据传输，不保证按序到达，首部仅 8 字节，支持复用/分用，开销小、时延低。","e":"UDP 关键词：无连接、不可靠、面向报文、首部 8 字节；与 TCP 对比记忆。","d":"base"},{"id":"cn3_7","src":"3-7","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"short","kl":"简答","stem":"使用TCP对实时话音数据的传输有没有什么问题？","a":"TCP 用于实时话音会有问题：\n① TCP 的重传机制会带来时延和抖动，实时话音来不及等待重传；\n② TCP 的拥塞控制会在网络拥塞时减小发送速率，可能导致播放卡顿；\n③ TCP 的确认、连接管理、首部开销也较大。\n如果是实时播放，通常要用 UDP/RTP，宁可少量丢包也要保证按时到达；如果话音可以先全部接收、以后再播放，则可以使用 TCP。","e":"核心矛盾：实时性 vs 可靠性。实时话音宁可丢包也要保证低时延。","d":"adv"},{"id":"cn3_9","src":"3-9","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"short","kl":"简答","stem":"使用UDP在传送数据文件时会有什么问题？","a":"UDP 不保证可靠交付，所以用它传送数据文件可能出问题：\n① 可能丢包，接收文件不完整；\n② 可能重复、乱序，需要接收方自行去重和排序；\n③ 没有流量控制和拥塞控制，发送过快会加重网络拥塞；\n④ 没有确认和重传，应用层必须自己增加可靠性机制。\n因此大文件通常用 TCP；若必须用 UDP，应在应用层实现确认、重传、排序和完整性校验。","e":"UDP 的问题正好对应 TCP 的优点：可靠、有序、流量控制、拥塞控制。","d":"adv"},{"id":"cn3_21","src":"3-21","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"short","kl":"简答","stem":"为什么说UDP是面向报文的，而TCP是面向字节流的？","a":"UDP 面向报文：每个应用层报文作为一个 UDP 数据报发送，UDP 既不合并也不拆分，保留报文边界；接收端一次收到一个完整的报文。\nTCP 面向字节流：TCP 把应用数据看作无结构的字节流，发送端可以拆分、合并，接收端按序号重组，不保留应用层报文的边界。","e":"一句话：UDP 保留报文边界，TCP 没有报文边界、只有字节流。","d":"adv"},{"id":"cn4_10","src":"4-10","ch":5,"chn":"运输层","chName":"第5章 运输层","k":"discuss","kl":"辨析","stem":"UDP与TCP的区别？","a":"TCP：面向连接、可靠、有序、字节流、全双工；有流量控制和拥塞控制；首部最小 20 字节；用三次握手建立连接、四次挥手释放连接。\nUDP：无连接、不可靠、面向报文、无流量控制和拥塞控制；首部仅 8 字节；开销小、时延低。\n适用场景：TCP 适合文件传输、网页、电子邮件等要求可靠的应用；UDP 适合实时语音/视频、DNS 查询、简单请求等对时延敏感或可容忍丢失的应用。","e":"从连接、可靠性、数据边界、控制机制、首部、用途六个方面对比。","d":"adv"},{"id":"cn1_6","src":"1-6","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"国家顶级域名 nTLD：如: .cn 表示____，.us 表示美国，.uk 表示英国，等等。","a":"中国","e":".cn 是中国的国家顶级域名（nTLD）；.us 美国，.uk 英国。","d":"base"},{"id":"cn1_7","src":"1-7","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"使用 HTTP 的 URL 的一般形式，http://<主机>:<端口>/<____> 。","a":"路径","e":"HTTP 的 URL 一般形式为 http://<主机>:<端口>/<路径>，端口省略时默认 80。","d":"base"},{"id":"cn1_12","src":"1-12","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"使用 HTTP 的 URL 的一般形式，http://<主机>:<____>/<路径> 。","a":"端口","e":"URL 中 <主机> 后的冒号后为端口号；省略时 HTTP 默认端口为 80。","d":"base"},{"id":"cn1_28","src":"1-28","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"域名系统的主要功能：将域名解析为主机能识别的____地址。","a":"IP","e":"DNS 的主要功能：把域名解析为主机能够识别的 IP 地址。","d":"base"},{"id":"cn1_29","src":"1-29","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"FTP 的服务器进程由两大部分组成：一个主进程，负责接受新的____；另外有若干个从属进程，负责____单个请求。","a":"请求、处理","e":"FTP 服务器：主进程负责接受新的请求，从属进程负责处理单个请求。","d":"base"},{"id":"cn1_30","src":"1-30","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"FTP使用客户服务器方式。一个FTP服务器进程可____为多个客户进程提供服务。","a":"同时","e":"FTP 使用客户/服务器方式，一个 FTP 服务器进程可同时为多个客户进程提供服务。","d":"base"},{"id":"cn1_32","src":"1-32","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"域名系统的主要功能：将____解析为主机能识别的IP地址。","a":"域名","e":"DNS 把域名解析为主机能够识别的 IP 地址（也可做反向解析）。","d":"base"},{"id":"cn1_62","src":"1-62","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"fill","kl":"填空","stem":"超媒体是超级媒体的简称,是____和多媒体在信息浏览环境下的结合。","a":"超文本","e":"超媒体是超级媒体的简称，是超文本和多媒体在信息浏览环境下的结合。","d":"base"},{"id":"cn2_4","src":"2-4","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"博客","a":"博客（Blog/Weblog）：一种以网页形式、按时间倒序发布和组织信息的网络日志或个人出版方式；作者可以发布文章，读者可以浏览、评论、订阅，内容可涵盖文字、图片、链接等。","e":"博客偏长文、按时间倒序；微博偏短文本、实时社交传播。","d":"base"},{"id":"cn2_5","src":"2-5","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"网络管理","a":"网络管理：对网络的运行、处理、维护和服务提供等活动进行控制与协调，使复杂的计算机网络以最高的效率和生产力运行。主要包括配置管理、性能管理、故障管理、计费管理、安全管理五大功能。","e":"五大功能：配置、性能、故障、计费、安全。协议如 SNMP。","d":"base"},{"id":"cn2_6","src":"2-6","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"微博","a":"微博（Microblog）：微型博客，一种基于用户关系的信息分享、传播平台。用户发布短文本（可配图/链接），支持关注、转发、评论和实时传播，具有短小、实时、社交化的特点。","e":"微博 = 短、快、社交；与博客的长文、按时间倒序相区别。","d":"base"},{"id":"cn2_13","src":"2-13","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"电子邮件","a":"电子邮件：通过计算机网络（因特网）传递的电子信件系统，由用户代理、邮件服务器和电子邮件协议（如 SMTP、POP3、IMAP）组成，可传送文本、图片、附件等。","e":"邮件系统三大部件：用户代理、邮件服务器、协议；发送用 SMTP，接收用 POP3/IMAP。","d":"base"},{"id":"cn2_17","src":"2-17","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"域名系统","a":"域名系统（DNS）：将域名解析为 IP 地址（也可反向解析）的分布式数据库系统。它采用层次化的域名空间和分布式的域名服务器，通过 DNS 协议（通常使用 UDP/TCP 53 端口）完成查询。","e":"DNS 是分布式数据库，不是单一服务器；域名层次：根、顶级域、二级域……","d":"base"},{"id":"cn2_19","src":"2-19","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"DNS","a":"DNS：域名系统（Domain Name System）的英文缩写，功能是把域名解析为 IP 地址，并提供分布式、层次化的域名服务。","e":"DNS = Domain Name System；与“域名系统”同义，记住英文全称。","d":"base"},{"id":"cn2_20","src":"2-20","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"FTP","a":"FTP：文件传送协议（File Transfer Protocol），应用层客户/服务器协议。它使用 TCP 连接提供可靠的文件传送服务，使用控制连接（端口 21）和数据连接（主动模式端口 20）。“带外”传送控制信息。","e":"FTP：TCP、21 控制连接、20 数据连接（主动模式）；服务端有主进程和从属进程。","d":"base"},{"id":"cn2_23","src":"2-23","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"本地域名服务器","a":"本地域名服务器：主机配置的默认 DNS 服务器，负责受理本地主机的域名查询。若本地缓存不能回答，它就以 DNS 客户身份向根域名服务器、顶级域名服务器、权限域名服务器发起查询，并把结果返回给主机。","e":"本地 DNS = 主机的“第一站”；递归查询通常由本地 DNS 承担，根/顶级/权限服务器之间多采用迭代查询。","d":"base"},{"id":"cn2_24","src":"2-24","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"根域名服务器","a":"根域名服务器：DNS 层次结构中最高级别的域名服务器，管理根区，了解所有顶级域名服务器的地址。它通常不直接保存具体主机的 IP，而是告诉本地域名服务器下一步应去哪个顶级域名服务器查询。","e":"根服务器知道“顶级域服务器在哪”，不一定知道具体主机 IP；它是 DNS 查询的起点。","d":"base"},{"id":"cn2_25","src":"2-25","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"URL","a":"URL：统一资源定位符（Uniform Resource Locator），用于唯一标识和定位万维网上的资源。一般形式为“协议://主机:端口/路径”，例如 http://www.example.com/index.html。","e":"URL = 统一资源定位符；会写一般形式：协议、主机、端口、路径。","d":"base"},{"id":"cn2_26","src":"2-26","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"HTTP","a":"HTTP：超文本传送协议（Hypertext Transfer Protocol），应用层客户/服务器协议。它使用 TCP 可靠传输，采用请求/响应方式，本身无状态，用于浏览器与 Web 服务器之间传输超文本和其他资源，默认端口 80。","e":"HTTP：应用层、TCP、请求/响应、无状态、默认端口 80；HTTPS = HTTP + TLS。","d":"base"},{"id":"cn2_27","src":"2-27","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"SFTP","a":"SFTP：SSH 文件传输协议（SSH File Transfer Protocol），基于 SSH 的安全文件传输协议，提供数据加密、身份认证和文件上传/下载，通常使用 TCP 22 端口。","e":"SFTP 基于 SSH，安全加密；TFTP 基于 UDP 简单不可靠；FTP 基于 TCP 但明文。","d":"base"},{"id":"cn2_28","src":"2-28","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"term","kl":"名词解释","stem":"动态文档","a":"动态文档：由服务器端程序在收到浏览器请求时动态生成的万维网文档。文档内容可以随查询参数、时间、数据库状态等变化，因此每次请求的输出可能不同；常用 CGI、PHP、JSP 等实现。","e":"动态文档由服务器程序生成，每次请求可能不同；静态文档是事先写好、内容不变的文件。","d":"base"},{"id":"cn3_4","src":"3-4","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"short","kl":"简答","stem":"HTTP 的主要特点是什么？","a":"HTTP 的主要特点：\n① 客户/服务器方式：浏览器是客户，Web 服务器是服务器；\n② 使用 TCP 进行可靠传输，默认端口为 80；\n③ 采用请求/响应方式，客户发出请求，服务器返回响应；\n④ 无状态：服务器不保存客户的请求历史，每次请求独立处理；\n⑤ HTTP/1.0 默认使用非持续连接，HTTP/1.1 支持持续连接和流水线；\n⑥ 简单、可扩展，用 Content-Type/MIME 标识媒体类型；\n⑦ HTTP 本身不加密，HTTPS 才通过 TLS 加密。","e":"常考五点：客户/服务器、TCP、请求/响应、无状态、简单。持续连接是 HTTP/1.1 的改进。","d":"adv"},{"id":"cn3_8","src":"3-8","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"short","kl":"简答","stem":"简单文件传送协议TFTP与FTP的主要区别是什么？","a":"FTP 与 TFTP 的主要区别：\n① 传输层协议：FTP 使用 TCP，TFTP 使用 UDP；\n② 可靠性：FTP 提供可靠的文件传送；TFTP 是无连接的简单文件传送，靠停止等待和超时重传实现简单可靠性；\n③ 功能：FTP 功能完整，支持登录认证、目录操作、多文件、交互命令；TFTP 功能简单，只能上传/下载；\n④ 端口：FTP 控制连接 21、数据连接 20（主动模式）；TFTP 默认端口 69；\n⑤ 服务器进程：FTP 有主进程和从属进程；TFTP 结构简单。\n适用场合：FTP 用于一般文件传输；TFTP 用于引导、配置文件、小文件等简单场合。","e":"按“协议、可靠性、功能、端口、用途”五点对比，答题最稳。","d":"adv"},{"id":"cn3_22","src":"3-22","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"short","kl":"简答","stem":"举例说明域名转换的过程。域名服务器中的高速缓存的作用是什么？","a":"例如访问 www.tsinghua.edu.cn：\n① 主机先查本地缓存/本地域名服务器缓存；\n② 若没有，本地域名服务器向根域名服务器查询，根服务器返回 .cn 顶级域名服务器地址；\n③ 本地域名服务器向 .cn 顶级域名服务器查询，得到 tsinghua.edu.cn 的权限域名服务器地址；\n④ 向权限域名服务器查询，得到主机的 IP 地址，返回给主机并缓存。\n高速缓存的作用：保存最近解析过的域名-IP 映射或 NS 记录，后续查询可直接使用，减少 DNS 查询次数和报文数量，减轻根/顶级服务器的负荷，缩短解析时延；需要用 TTL 保证一定的时效性。","e":"回答顺序：本地 → 根 → 顶级 → 权限；缓存作用答“减少查询、减轻负荷、缩短时延”。","d":"adv"},{"id":"cn3_23","src":"3-23","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"short","kl":"简答","stem":"文件传送协议FTP的主要工作过程中主进程的工作步骤是什么？","a":"FTP 服务器主进程的工作步骤：\n① 打开熟知端口（端口号 21），使客户进程能够连接；\n② 等待客户进程发出连接请求；\n③ 收到请求后，启动从属进程来处理该请求，从属进程处理完即终止；\n④ 主进程回到等待状态，继续接受其他客户进程的请求。","e":"主进程负责“接客”，从属进程负责“办事”；可补充：从属进程运行期间可能再创建其他子进程。","d":"adv"},{"id":"cn3_24","src":"3-24","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"short","kl":"简答","stem":"什么是网络管理？为什么说网络管理是当今网络领域中的热闹课题？","a":"网络管理是对网络的运行、处理、维护和服务提供等活动进行控制与协调，使复杂的计算机网络具有最高的效率和生产力。\n网络管理成为热门课题的原因：网络规模和复杂性迅速增长；网络异构性突出；用户对服务质量、可靠性和安全性的要求提高；需要标准化的管理协议（如 SNMP）和自动化、分布式管理手段，以降低运维成本。","e":"先给定义，再从“规模、异构、需求、标准、成本”几个角度说明原因。","d":"adv"},{"id":"cn4_2","src":"4-2","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"discuss","kl":"辨析","stem":"简单文件传送协议TFTP与FTP的主要区别是什么？各用在什么场合？","a":"FTP 使用 TCP，面向连接、可靠传送，功能完整，支持登录认证、目录操作、多文件传输和交互命令；控制连接端口 21、数据连接端口 20（主动模式）。TFTP 使用 UDP，无连接、不可靠，功能简单，只能上传/下载，无认证/目录，靠停止等待和超时重传，默认端口 69。\n适用场合：FTP 用于一般的文件传输；TFTP 用于引导、配置文件、小文件等简单场合。","e":"答题时先列区别（传输层、可靠性、功能、端口），再答各自的使用场合。","d":"adv"},{"id":"cn4_5","src":"4-5","ch":6,"chn":"应用层","chName":"第6章 应用层","k":"discuss","kl":"辨析","stem":"XML与HTML的区别？","a":"HTML 是超文本标记语言，用于描述网页的结构和显示方式，标签集合相对固定，侧重信息的展示；XML 是可扩展标记语言，用于描述和存储结构化数据，标签可以由用户自定义，语法规则严格，侧重数据的内容和交换。XHTML 是符合 XML 规范的 HTML。","e":"HTML=显示、固定标签；XML=数据、自定义标签；XHTML=HTML 的 XML 化。","d":"adv"},{"id":"cn1_3","src":"1-3","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"fill","kl":"填空","stem":"计算机网络上的通信面临两大类威胁，即被动攻击和主动攻击，主动攻击分为：____、____、____。","a":"中断、篡改、伪造","e":"主动攻击分为中断（破坏可用性）、篡改（修改数据）、伪造（制造虚假信息/身份）；被动攻击主要是截获、窃听。","d":"base"},{"id":"cn1_63","src":"1-63","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"fill","kl":"填空","stem":"恶意程序种类繁多，主要包括：计算机病毒、计算机蠕虫、特洛伊木马、____、____、流氓软件等。","a":"逻辑炸弹、后门","e":"恶意程序包括计算机病毒、计算机蠕虫、特洛伊木马、逻辑炸弹、后门、流氓软件等。","d":"base"},{"id":"cn1_64","src":"1-64","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"fill","kl":"填空","stem":"密钥管理包括：密钥的产生、____、注入、验证和使用。","a":"分配","e":"密钥管理包括：密钥的产生、分配、注入、验证和使用。","d":"base"},{"id":"cn1_65","src":"1-65","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"fill","kl":"填空","stem":"数字证明是对公钥与其对应的实体进行绑定的一个证明，因此它常称为____。","a":"数字证书","e":"数字证明是对公钥与其对应的实体进行绑定的证明，因此常称为数字证书（公钥证书）。","d":"base"},{"id":"cn2_2","src":"2-2","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"term","kl":"名词解释","stem":"防火墙","a":"防火墙：位于内部网络与外部网络之间的一种安全防护系统（硬件/软件），按照安全策略检查进出网络的数据流，过滤非法流量、阻止未授权访问，从而保护内部网络资源。常见类型有包过滤防火墙、应用网关/代理防火墙等。","e":"关键词：边界、安全策略、访问控制、过滤。防火墙侧重“拦”，不同于入侵检测的“查”。","d":"base"},{"id":"cn2_14","src":"2-14","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"term","kl":"名词解释","stem":"入侵检测","a":"入侵检测：对网络或系统的数据流、日志和行为进行监测与分析，识别违反安全策略或异常的行为，并发出报警或采取响应措施的安全技术。按检测对象可分为基于主机的入侵检测和基于网络的入侵检测。","e":"IDS 侧重“检测/报警”，通常旁路部署；防火墙侧重“访问控制/拦截”。","d":"base"},{"id":"cn2_21","src":"2-21","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"term","kl":"名词解释","stem":"数字鉴别","a":"数字鉴别（数字认证）：确认信息发送者身份及数据完整性的过程。通过数字签名、数字证书、认证协议等技术，证明实体身份、防止冒充和篡改；数字签名还可提供不可否认性。","e":"数字鉴别/认证侧重身份真实性；数字签名侧重不可否认和完整性；数字证书用于绑定公钥与实体。","d":"base"},{"id":"cn2_29","src":"2-29","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"term","kl":"名词解释","stem":"私钥密码","a":"私钥密码：又称对称密钥密码或对称加密，加密和解密使用同一个密钥（或由其中一个可推导出另一个）。常见算法有 DES、AES 等。优点是加解密速度快，缺点是密钥分发和管理困难。","e":"私钥密码 = 对称加密：一钥两用；公钥密码 = 非对称：公钥加密、私钥解密（或私钥签名、公钥验证）。","d":"base"},{"id":"cn2_30","src":"2-30","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"term","kl":"名词解释","stem":"公钥密码","a":"公钥密码：又称非对称密钥密码，加密和解密使用一对不同的密钥。公钥公开、私钥保密；可用公钥加密、私钥解密，也可用私钥签名、公钥验证。常见算法有 RSA。它解决了密钥分发和数字签名问题，但速度较慢。","e":"公钥密码：公钥公开、私钥保密；RSA；记住“公钥加密、私钥解密；私钥签名、公钥验证”。","d":"base"},{"id":"cn4_9","src":"4-9","ch":7,"chn":"网络安全","chName":"第7章 网络安全","k":"discuss","kl":"辨析","stem":"防火墙与入侵检测的区别？","a":"防火墙是位于网络边界的安全设备或系统，按照安全策略检查进出网络的流量，过滤非法数据，主动阻止未授权访问；通常是串联部署的“门卫”。\n入侵检测系统（IDS）是对网络或系统中的流量、日志和行为进行监测和分析，发现攻击或异常后报警或响应；通常旁路部署，侧重检测而不是直接阻断。\n区别：防火墙重在“防/拦”，IDS 重在“检/报”。","e":"防火墙=门卫（访问控制/拦截）；IDS=监控（检测/报警）；二者常配合使用。","d":"adv"},{"id":"cn1_66","src":"1-66","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"fill","kl":"填空","stem":"多媒体信息内容上相互关联的文本、____、图像、____、动画和活动图像等所形成的复合数据信息。","a":"图形、声音","e":"多媒体信息是内容上相互关联的文本、图形、图像、声音、动画和活动图像等所形成的复合数据信息。","d":"base"},{"id":"cn1_67","src":"1-67","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"fill","kl":"填空","stem":"传送实时数据时，少量分组的丢失对播放效果的影响并____，是可以容忍的。","a":"不大","e":"传送实时数据时，少量分组的丢失对播放效果的影响不大，是可以容忍的。","d":"base"},{"id":"cn1_68","src":"1-68","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"fill","kl":"填空","stem":"实时运输协议（RTP）为实时应用提供____的运输，但不提供任何服务质量的保证。","a":"端到端","e":"RTP（实时运输协议）为实时应用提供端到端的运输，但不提供任何服务质量的保证。","d":"base"},{"id":"cn2_15","src":"2-15","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"term","kl":"名词解释","stem":"流媒体","a":"流媒体：以流式方式在网络中传输的音频、视频等媒体。服务器按需连续发送数据，客户端边接收边播放（边下边播），不需要等整个文件下载完才开始播放。","e":"流媒体关键词：连续传输、边下边播、无需等整个文件下载完成。","d":"base"},{"id":"cn2_31","src":"2-31","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"term","kl":"名词解释","stem":"RTCP","a":"RTCP：实时运输控制协议（RTP Control Protocol），与 RTP 配合使用。它在多媒体会话中周期性发送控制分组，提供服务质量监视（如丢包率、时延抖动）、参与者识别和媒体同步等信息。","e":"RTCP = RTP 的“控制/反馈”伙伴；RTP 传媒体数据，RTCP 传控制信息。","d":"base"},{"id":"cn2_32","src":"2-32","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"term","kl":"名词解释","stem":"RTP","a":"RTP：实时运输协议（Real-time Transport Protocol），为实时音频、视频等提供端到端运输服务的协议，通常封装在 UDP 中。分组首部包含时间戳、序号、负载类型等字段，但不提供服务质量保证。","e":"RTP 传实时媒体，通常跑在 UDP 上；不保证可靠/服务质量；RTCP 做反馈。","d":"base"},{"id":"cn2_33","src":"2-33","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"term","kl":"名词解释","stem":"交互式音频","a":"交互式音频：双方或多方之间实时交互的音频通信，如 VoIP、语音会议等。它要求低时延、低抖动，通常使用 UDP/RTP 传送，能容忍少量丢包，但不能容忍明显时延。","e":"交互式音频 = 实时双向；强调低时延，宁可少量丢包。","d":"base"},{"id":"cn2_34","src":"2-34","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"term","kl":"名词解释","stem":"流式存储音频","a":"流式存储音频：存储在服务器上的音频文件，用户请求后以流的方式边传输边播放，而不是先下载整个文件。典型应用如在线试听、网络电台的存档节目。","e":"流式存储音频：服务器有完整文件，边传边播；交互式音频强调实时双向。","d":"base"},{"id":"cn3_26","src":"3-26","ch":8,"chn":"音视频","chName":"第8章 音频/视频服务","k":"short","kl":"简答","stem":"多媒体信息有哪两个重要特点？","a":"多媒体信息有两个重要特点：\n① 集成性：文本、图形、图像、声音、动画、活动图像等多种媒体信息集成为一个整体；\n② 交互性：用户可以与系统交互，主动选择、控制和处理媒体信息，而不是被动接收。\n此外，多媒体还有实时性、同步性等特点。","e":"教材常强调“集成性、交互性”两个重要特点；可补充实时性、同步性。","d":"adv"},{"id":"cn1_16","src":"1-16","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"fill","kl":"填空","stem":"无线局域网可分为两大类，第一类是____基础设施的，第二类是____基础设施的。","a":"有固定、无固定","e":"无线局域网分两类：有固定基础设施（有 AP/接入点）和无固定基础设施（自组网 Ad hoc）。","d":"base"},{"id":"cn1_69","src":"1-69","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"fill","kl":"填空","stem":"无线个人区域网 WPAN 在个人工作地方把属于个人使用的电子设备用无线技术连接起来____，不需要使用接入点 AP。","a":"自组网络","e":"无线个人区域网 WPAN 把个人电子设备用无线技术连接起来自组网络，不需要使用接入点 AP。","d":"base"},{"id":"cn1_70","src":"1-70","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"fill","kl":"填空","stem":"移动通信的种类很多，如蜂窝移动通信、____、集群移动通信、无绳电话通信等。","a":"卫星移动通信","e":"移动通信的种类很多，如蜂窝移动通信、卫星移动通信、集群移动通信、无绳电话通信等。","d":"base"},{"id":"cn2_35","src":"2-35","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"term","kl":"名词解释","stem":"无线局域网","a":"无线局域网（WLAN）：利用无线电波或红外线等无线传输介质，在局部范围内连接设备的局域网，常见标准为 IEEE 802.11（Wi-Fi）。可分为有固定基础设施（有 AP）和无固定基础设施（自组网 Ad hoc）两类。","e":"WLAN = 802.11/Wi-Fi；有 AP 和无 AP 两类；无线信道共享，需 MAC 协议（CSMA/CA）。","d":"base"},{"id":"cn2_36","src":"2-36","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"term","kl":"名词解释","stem":"SIFS","a":"SIFS：短帧间间隔（Short Interframe Space），是 IEEE 802.11 中帧间间隔最短的一种。用于 ACK、CTS、数据帧等需要立即响应的传输，使正在进行的帧交换能够优先完成。","e":"SIFS 最短，用于 ACK/CTS 等；DIFS 更长，普通站点发送前要等 DIFS 再退避。","d":"base"},{"id":"cn2_37","src":"2-37","ch":9,"chn":"无线移动","chName":"第9章 无线网络","k":"term","kl":"名词解释","stem":"DIFS","a":"DIFS：分布式协调功能帧间间隔（DCF Interframe Space），是 IEEE 802.11 中普通站点发送数据前需要等待的帧间间隔。站点监听到信道空闲 DIFS 后，再进入随机退避，然后发送数据。","e":"DIFS 用于普通数据发送，长度大于 SIFS；SIFS 用于立即响应。","d":"base"}];
+</script>
+<script>
+(function(){
+  /* ---------- 启动界面 ---------- */
+  (function(){
+    const el=document.getElementById('splash');
+    if(!el) return;
+    let seen=false;
+    try{ seen = sessionStorage.getItem('cnb_splash')==='1'; }catch(e){}
+    if(seen){ el.remove(); return; }
+    try{ sessionStorage.setItem('cnb_splash','1'); }catch(e){}
+    el.style.display='flex';
+
+    const LINES=[
+      '雨落在链路上，像没有回应的 ping。',
+      '所有连接，最后都要释放。',
+      '路由表里全是路，没有一条通向你。',
+      'ACK 迟迟没有回来。',
+      '信号满格，夜还是这么长。',
+      'TTL 到期，消息就散在风里。',
+      '三次握手，换来一次告别。',
+      '端口开着，等一个不会再来的包。',
+      '你在子网之外，我 ping 不到。',
+      '网络尽力而为，人也一样。'
+    ];
+    const lineEl=document.getElementById('spLine');
+    let li=Math.floor(Math.random()*LINES.length);
+    if(lineEl) lineEl.textContent=LINES[li];
+    const rot=setInterval(()=>{
+      if(!lineEl) return;
+      lineEl.classList.add('fade');
+      setTimeout(()=>{ li=(li+1)%LINES.length; lineEl.textContent=LINES[li]; lineEl.classList.remove('fade'); },680);
+    },2400);
+
+    const cv=document.getElementById('spCv');
+    let raf=0;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{ if(cv && cv.getContext){
+      const ctx=cv.getContext('2d');
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      let W=cv.clientWidth||window.innerWidth, H=cv.clientHeight||window.innerHeight;
+      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const drops=Array.from({length:Math.max(46,Math.round(W/7))},()=>({
+        x:Math.random()*W, y:Math.random()*H, len:9+Math.random()*24,
+        sp:18+Math.random()*46, wind:-0.18+Math.random()*0.14,
+        a:.025+Math.random()*.10 }));
+      const nodes=Array.from({length:22},()=>({
+        x:Math.random()*W, y:Math.random()*H,
+        vx:(Math.random()-.5)*4.5, vy:(Math.random()-.5)*4.5,
+        r:.7+Math.random()*1.3, ph:Math.random()*Math.PI*2 }));
+      let last=0, t=0;
+      const drawFrame=(dt)=>{
+        t+=dt;
+        ctx.clearRect(0,0,W,H);
+
+        // 远处若隐若现的节点与连线
+        for(const n of nodes){
+          n.x+=n.vx*dt; n.y+=n.vy*dt;
+          if(n.x<0||n.x>W) n.vx*=-1;
+          if(n.y<0||n.y>H) n.vy*=-1;
+        }
+        for(let i=0;i<nodes.length;i++){
+          const a=nodes[i];
+          for(let j=i+1;j<nodes.length;j++){
+            const b=nodes[j];
+            const dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
+            if(d<170){
+              const al=(1-d/170)*0.075*(0.55+0.45*Math.sin(t*.55+a.ph));
+              if(al<=0) continue;
+              ctx.strokeStyle='rgba(132,158,192,'+al.toFixed(4)+')';
+              ctx.lineWidth=.6;
+              ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
+            }
+          }
+          const na=0.10+0.05*Math.sin(t*.7+a.ph);
+          ctx.fillStyle='rgba(154,178,208,'+Math.max(0,na).toFixed(4)+')';
+          ctx.beginPath(); ctx.arc(a.x,a.y,a.r,0,Math.PI*2); ctx.fill();
+        }
+
+        // 一圈慢慢散开的信号，像没有回应的 ping
+        const pulse=(t%4.4)/4.4;
+        if(pulse<.98){
+          ctx.strokeStyle='rgba(142,168,200,'+(0.085*(1-pulse)).toFixed(4)+')';
+          ctx.lineWidth=.8;
+          ctx.beginPath(); ctx.arc(W*.5,H*.63,10+pulse*Math.min(W,H)*.55,0,Math.PI*2); ctx.stroke();
+        }
+
+        // 雨
+        ctx.lineCap='round'; ctx.lineWidth=1;
+        for(const d of drops){
+          d.y+=d.sp*dt; d.x+=d.wind*d.sp*dt;
+          if(d.y>H+34){ d.y=-34; d.x=Math.random()*W; }
+          ctx.strokeStyle='rgba(150,175,205,'+d.a.toFixed(4)+')';
+          ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x+d.wind*d.len,d.y+d.len); ctx.stroke();
+        }
+      };
+      const frame=(ts)=>{
+        const dt=Math.min(50, ts-(last||ts))/1000; last=ts;
+        drawFrame(dt);
+        raf=requestAnimationFrame(frame);
+      };
+      if(reduce) drawFrame(0); else raf=requestAnimationFrame(frame);
+    } }catch(e){}
+
+    let closed=false;
+    const close=()=>{
+      if(closed) return; closed=true;
+      clearInterval(rot);
+      if(raf) cancelAnimationFrame(raf);
+      el.classList.add('out');
+      setTimeout(()=>{ el.remove(); },960);
+    };
+    el.addEventListener('click',close);
+    setTimeout(close,5200);
+  })();
+
+  const app=document.getElementById('app'); if(app) app.style.display='block';
+  const $=s=>document.querySelector(s);
+  const store={
+    get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+    set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  const esc=s=>{const d=document.createElement('div');d.textContent=String(s??'');return d.innerHTML};
+
+  const TYPE_LABEL={fill:'填空',term:'名词解释',short:'简答',discuss:'辨析',calc:'计算'};
+  const TYPE_ORDER=['all','fill','term','short','discuss','calc'];
+  const TYPE_LABELS={all:'全部',fill:'填空',term:'名词解释',short:'简答',discuss:'辨析',calc:'计算'};
+  const LEVEL_LABELS={all:'全部难度',base:'基础',adv:'进阶'};
+  const chapters=[...new Set(BANK.map(q=>q.ch))].sort((a,b)=>a-b);
+  const CH_NAME={}; BANK.forEach(q=>{CH_NAME[q.ch]=q.chn;});
+  const baseN=BANK.filter(q=>q.d==='base').length, advN=BANK.filter(q=>q.d==='adv').length;
+
+  let seen=store.get('cnb_seen',{});
+  let selCh=new Set(chapters), kind='all', level='all', order='seq', scope='new';
+  let list=[], idx=0, hideAns=false, revealed=true;
+
+  const MOODS=[
+    '有些包，发出去就没有回来。',
+    '路由表里全是路，却找不到一条回去的。',
+    '三次握手，也没能留住你。',
+    'TTL 到期，消息就散在风里。',
+    '拥塞的不是网络，是我。',
+    '丢包可以重传，错过的不能。',
+    '信号满格，距离还是太远。',
+    '你在子网之外，我 ping 不到。',
+    '带宽再宽，也装不下未发送的话。',
+    '连接释放之后，就只剩端口还开着。',
+    '每一道背过的题，都是替未来的自己留的缓存。',
+    '从物理层到应用层，没有一层能绕开思念。',
+    '有些路由，选了就要走到底。',
+    'ACK 可以等，有些确认不能。',
+    '报文会重组，遗憾不会。',
+    '帧可以重传，这一遍不能。',
+    '雨下了很久，链路还是没有接通。',
+    '所有端口都安静下来，只剩夜在重传。',
+    '信号穿过雨幕，落在无人接听的地方。',
+    '我等一个 ACK，等到 TTL 都过期了。',
+    '有些主机，永远不在线。',
+    '每次重传，都是一次不肯放弃的确认。',
+    '一条没有回应的路由，走再久也没有终点。',
+    '夜色很深，深过没有边界的子网。'
+  ];
+  const mood=()=>MOODS[Math.random()*MOODS.length|0];
+
+  function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+    window.scrollTo({top:0});
+  }
+  function shuffledOrder(a){return a;}
+
+  /* ---------- 首页筛选 ---------- */
+  const chBox=$('#chs');
+  function buildCh(){
+    chBox.innerHTML=`<button class="chip ${selCh.size===chapters.length?'on':''}" data-all="1">全部</button>`+
+      chapters.map(c=>`<button class="chip ${selCh.has(c)?'on':''}" data-ch="${c}">${esc(CH_NAME[c])} <em>${BANK.filter(q=>q.ch===c).length}</em></button>`).join('');
+  }
+  chBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    if(b.dataset.all){
+      const on=!b.classList.contains('on');
+      selCh.clear();
+      if(on) chapters.forEach(c=>selCh.add(c));
+    }else{
+      const c=+b.dataset.ch;
+      if(selCh.has(c)) selCh.delete(c); else selCh.add(c);
+    }
+    buildCh(); refreshHome();
+  });
+
+  const kindBox=$('#kinds');
+  function buildKinds(){
+    kindBox.innerHTML=TYPE_ORDER.map(k=>`<button class="chip ${kind===k?'on':''}" data-k="${k}">${TYPE_LABELS[k]} <em>${k==='all'?BANK.length:BANK.filter(q=>q.k===k).length}</em></button>`).join('');
+  }
+  kindBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    kind=b.dataset.k; buildKinds(); refreshHome();
+  });
+
+  const lvBox=$('#levels');
+  function buildLevels(){
+    lvBox.innerHTML=[['all','全部难度',BANK.length],['base','基础',baseN],['adv','进阶',advN]]
+      .map(([k,l,n])=>`<button class="chip ${level===k?'on':''}" data-lv="${k}">${l} <em>${n}</em></button>`).join('');
+  }
+  lvBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    level=b.dataset.lv; buildLevels(); refreshHome();
+  });
+
+  $('#orders').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    order=b.dataset.order;
+    $('#orders').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    refreshHome();
+  });
+  $('#scopes').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    scope=b.dataset.scope;
+    $('#scopes').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    refreshHome();
+  });
+
+  function filteredPool(useScope){
+    return BANK.filter(q=>selCh.has(q.ch) && (kind==='all'||q.k===kind) && (level==='all'||q.d===level) && (!useScope || scope==='all' || !seen[q.id]));
+  }
+  function seenCount(){ return BANK.filter(q=>seen[q.id]).length; }
+  function refreshHome(){
+    const done=seenCount();
+    $('#progFill').style.width=(done/BANK.length*100)+'%';
+    $('#progTxt').textContent=`已背 ${done} / ${BANK.length}（剩 ${BANK.length-done} 道）`;
+    $('#progPct').textContent=done?Math.round(done/BANK.length*100)+'%':'';
+    const pool=filteredPool(true);
+    $('#go').textContent = pool.length ? `开始背题（${pool.length} 道）` : '没有可背的题';
+    $('#homeStats').textContent = `当前筛选 ${pool.length} 道` + (scope==='new'?'（未背）':'');
+  }
+
+  $('.mood').textContent=mood();
+  $('.mood').onclick=()=>{$('.mood').textContent=mood();};
+
+  $('#resetSeen').onclick=()=>{
+    if(!seenCount()){ alert('还没有背题记录。'); return; }
+    if(!confirm('清空已背记录？\n\n已背的题会重新进入「只背没背过的」范围。')) return;
+    seen={}; store.set('cnb_seen',seen); refreshHome();
+  };
+
+  if(/MicroMessenger|QQ\/|DingTalk|Weibo/i.test(navigator.userAgent) && !/WindowsWechat/i.test(navigator.userAgent)){
+    const b=$('#wxbar'); if(b) b.style.display='block';
+  }
+
+  /* ---------- 背题 ---------- */
+  function start(){
+    if(!selCh.size){ alert('至少选一个章节。'); return; }
+    let pool=filteredPool(true);
+    if(!pool.length){
+      alert(scope==='new'
+        ? '这个范围里的题已经背完了。\n\n切到「全部题目」，或点「重置背题进度」。'
+        : '这些筛选条件下没有题目。');
+      return;
+    }
+    if(order==='rand') pool=shuffled(pool);
+    list=pool; idx=0; hideAns=false; revealed=true;
+    renderStudy(); show('s-study');
+  }
+
+  function renderTag(q){
+    $('#tag').innerHTML=`<span>${esc(q.chName)}</span><span class="sep">·</span><span>${esc(q.kl)}</span><span class="sep">·</span><span>原题 ${esc(q.src)}</span>`+
+      (q.d==='adv'?'<span class="bd adv">进阶</span>':'<span class="bd base">基础</span>')+
+      (seen[q.id]?'<span class="bd seen">已背</span>':'');
+  }
+  function renderStudy(){
+    if(!list.length) return;
+    const q=list[idx];
+    $('#fill').style.width=((idx+1)/list.length*100)+'%';
+    $('#nums').textContent=`${idx+1}/${list.length}`;
+    renderTag(q);
+    $('#stem').textContent=q.stem;
+
+    const ans=$('#ans');
+    ans.innerHTML='<span class="al">参考答案</span>';
+    const av=document.createElement('div'); av.className='bodytx'; av.textContent=q.a; ans.appendChild(av);
+
+    const exp=$('#exp');
+    exp.innerHTML='<b>解析</b>';
+    const ev=document.createElement('div'); ev.className='bodytx'; ev.textContent=q.e; exp.appendChild(ev);
+
+    updateMarkBtn();
+    renderReveal();
+    $('#prev').disabled=idx===0;
+    $('#next').disabled=idx===list.length-1;
+    $('#next').textContent=idx===list.length-1?'到底了':'下一题';
+    $('#hideBtn').textContent=hideAns?'取消遮住':'遮住答案';
+    $('#hideBtn').classList.toggle('on',hideAns);
+    $('#studyMeta').textContent = hideAns
+      ? '答案已遮住：先在心里回忆，再点「显示答案」对照。'
+      : '答案已展开，滚一滚、背一背；键盘 ← → 也能翻。'+(idx===list.length-1?'（已到最后一题，可点「筛选」换一组）':'');
+  }
+  function updateMarkBtn(){
+    const q=list[idx]; if(!q) return;
+    const marked=!!seen[q.id];
+    $('#markBtn').textContent=marked?'已背 ✓（点一下取消）':'背会了 ✓';
+    $('#markBtn').classList.toggle('marked',marked);
+  }
+  function renderReveal(){
+    const show = !hideAns || revealed;
+    $('#ans').style.display=show?'':'none';
+    $('#exp').style.display=show?'':'none';
+    $('#revealBtn').style.display=show?'none':'block';
+    $('#markBtn').style.display=show?'':'none';
+  }
+  function go(n){
+    if(n<0||n>=list.length) return;
+    idx=n; revealed=!hideAns;
+    renderStudy();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  $('#go').onclick=start;
+  $('#prev').onclick=()=>go(idx-1);
+  $('#next').onclick=()=>go(idx+1);
+  $('#filterBtn').onclick=()=>{show('s-start'); refreshHome();};
+  $('#closeStudy').onclick=()=>{show('s-start'); refreshHome();};
+
+  $('#hideBtn').onclick=()=>{
+    hideAns=!hideAns;
+    revealed=!hideAns;
+    renderStudy();
+  };
+  $('#revealBtn').onclick=()=>{
+    revealed=true;
+    renderReveal();
+  };
+  $('#markBtn').onclick=()=>{
+    const q=list[idx]; if(!q) return;
+    if(seen[q.id]) delete seen[q.id]; else seen[q.id]=Date.now();
+    store.set('cnb_seen',seen);
+    refreshHome();
+    renderStudy();
+  };
+
+  document.addEventListener('keydown',e=>{
+    if(!$('#s-study').classList.contains('on')) return;
+    if(e.key==='ArrowLeft') go(idx-1);
+    if(e.key==='ArrowRight') go(idx+1);
+  });
+
+  /* 手机左右滑动翻题 */
+  (function(){
+    let sx=0, sy=0, tracking=false;
+    const card=$('#qcard');
+    card.addEventListener('touchstart',e=>{
+      if(e.touches.length!==1) return;
+      sx=e.touches[0].clientX; sy=e.touches[0].clientY; tracking=true;
+    },{passive:true});
+    card.addEventListener('touchend',e=>{
+      if(!tracking) return; tracking=false;
+      const t=e.changedTouches[0]; if(!t) return;
+      const dx=t.clientX-sx, dy=t.clientY-sy;
+      if(Math.abs(dx)>70 && Math.abs(dx)>Math.abs(dy)*1.8){
+        if(dx<0) go(idx+1); else go(idx-1);
+      }
+    },{passive:true});
+  })();
+
+  buildCh(); buildKinds(); buildLevels();
+  refreshHome();
+})();
+</script>
+</body>
+</html>
