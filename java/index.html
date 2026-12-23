@@ -1,0 +1,962 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dcebff">
+<meta name="author" content="忧郁的薄荷">
+<meta property="og:title" content="Java 基础 · 期末基础题库">
+<meta property="og:description" content="Java SE 基础期末题库：选择题、判断题、填空题、简答题、简单计算题，逐题带解析">
+<meta property="og:type" content="website">
+<title>Java 基础 · 期末基础题库</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#e8f2ff; --bg2:#d4e6ff;
+  --card:rgba(255,255,255,.88);
+  --fg:#1b3150; --dim:#5d7695; --line:rgba(45,95,165,.18);
+  --acc:#2563eb; --acc-strong:#1d4ed8; --good:#2b8a5e; --goodbg:rgba(43,138,94,.12); --bad:#c24b4b; --badbg:rgba(194,75,75,.10);
+  --chip:#ffffff;
+  --shadow:0 18px 45px rgba(30,75,150,.12), 0 2px 8px rgba(30,75,150,.07);
+  --ansbg:rgba(70,130,220,.10);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--fg);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100dvh;background:
+  radial-gradient(80% 50% at 10% 0%, rgba(255,255,255,.8) 0%, transparent 60%),
+  linear-gradient(160deg, #edf6ff 0%, #d8eaff 48%, #c3dcff 100%);
+  background-attachment:fixed;}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(45,100,180,.04) 31px 32px);
+  opacity:.8;}
+body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 28%,transparent 38%,rgba(20,60,120,.08) 100%);}
+#app{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:18px 14px calc(28px + env(safe-area-inset-bottom))}
+.screen{display:none;animation:fade .28s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-family:var(--serif);font-size:27px;line-height:1.35;font-weight:400;letter-spacing:5px;
+  text-align:center;margin:20px 0 6px;color:#142c4c;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.brandsub{font-family:var(--serif);text-align:center;font-size:12px;letter-spacing:7px;text-indent:7px;
+  color:#416a9e;font-style:italic;margin:0 0 16px}
+.sub{color:var(--dim);font-size:13px;margin:0 0 20px;text-align:center;line-height:1.9}
+.lbl{font-size:12px;color:#6a80a0;margin:22px 0 9px;font-weight:500;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--chip);color:#27415f;border-radius:999px;
+  padding:7px 13px;font-size:13px;cursor:pointer;transition:.2s;white-space:nowrap}
+.chip em{font-style:normal;font-size:11px;opacity:.55;margin-left:2px}
+.chip:active{transform:scale(.97)}
+.chip.on{background:#d8e9ff;border-color:#7fb0f5;color:#17478f}
+.chip.small{padding:5px 10px;font-size:12px}
+.row{display:flex;gap:8px}
+.row .chip{flex:1;text-align:center}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-size:15.5px;font-weight:600;
+  letter-spacing:1px;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#f8fbff;
+  margin-top:24px;cursor:pointer;box-shadow:0 12px 26px rgba(30,75,150,.18),inset 0 1px 0 rgba(255,255,255,.18);transition:.2s}
+.btn:active{opacity:.88;transform:translateY(1px)}
+.btn.ghost{background:rgba(255,255,255,.72);color:#24415f;border:1px solid rgba(45,95,165,.22);box-shadow:none;margin-top:10px}
+.btn.small{margin-top:0;padding:11px;font-size:14px;border-radius:12px}
+.btn:disabled{opacity:.35;cursor:default;box-shadow:none}
+.meta{display:flex;gap:12px;font-size:12px;color:#6a80a0;margin-top:14px;flex-wrap:wrap}
+.meta.center{justify-content:center;text-align:center;line-height:1.8}
+.prog{margin:6px 0 4px}
+.progbar{height:6px;background:rgba(45,95,165,.12);border-radius:99px;overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(59,130,246,.15),#3b82f6);border-radius:99px;transition:width .4s}
+.progtx{display:flex;justify-content:space-between;font-size:11.5px;color:#6a80a0;margin-top:5px}
+.bar{display:flex;align-items:center;gap:9px;position:sticky;top:0;background:rgba(232,242,255,.9);
+  backdrop-filter:blur(8px);padding:8px 0 11px;z-index:5;border-bottom:1px solid rgba(45,95,165,.08)}
+.track{flex:1;height:5px;background:rgba(45,95,165,.12);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,rgba(59,130,246,.2),#3b82f6);border-radius:99px;transition:width .35s}
+.nums{font-variant-numeric:tabular-nums;font-size:12px;color:#6a80a0;white-space:nowrap}
+.x{border:0;background:none;color:#6a80a0;font-size:21px;line-height:1;padding:2px 4px;cursor:pointer}
+.qcard{background:var(--card);border:1px solid rgba(45,95,165,.13);border-radius:18px;padding:19px 16px;
+  box-shadow:var(--shadow);margin-bottom:14px;backdrop-filter:blur(6px)}
+.qhead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tag{display:inline-block;font-size:11.5px;color:#1f4f96;background:rgba(59,130,246,.12);
+  border:1px solid rgba(59,130,246,.15);padding:3px 9px;border-radius:8px;line-height:1.75;word-break:break-word}
+.tag .sep{color:#6f8ab0;margin:0 4px;opacity:.7}
+.bd{font-style:normal;font-size:10.5px;padding:1px 6px;border-radius:5px;background:rgba(45,95,165,.08);color:#6a80a0;margin-left:6px;font-weight:600;white-space:nowrap}
+.bd.adv{background:rgba(194,75,75,.12);color:#b04545}
+.bd.base{background:rgba(43,138,94,.12);color:#2b8a5e}
+.bd.seen{background:rgba(43,138,94,.14);color:#2b8a5e}
+.stem{font-size:17px;line-height:1.9;white-space:pre-wrap;word-break:break-word;color:#1b3150}
+.ans{margin-top:17px;background:var(--ansbg);border:1px solid rgba(59,130,246,.14);border-radius:12px;
+  padding:12px 13px;font-size:14.5px;line-height:1.8;word-break:break-word;color:#24415f}
+.ans .al{font-size:11.5px;color:#416a9e;font-weight:600;display:block;margin-bottom:5px;letter-spacing:1px}
+.exp{margin-top:14px;border-top:1px dashed rgba(59,130,246,.2);padding-top:12px;font-size:13.5px;
+  line-height:1.85;color:#5d7695;word-break:break-word}
+.exp b{color:#1b3150;font-weight:600;margin-right:5px}
+.bodytx{white-space:pre-wrap;word-break:break-word}
+#revealBtn{margin-top:14px}
+#markBtn{margin-top:14px}
+#markBtn.marked{background:linear-gradient(180deg,#2b8a5e,#1e6b46)}
+.bottombar{display:flex;gap:10px;margin-top:4px}
+.bottombar .btn{flex:1}
+.mood{font-family:var(--serif);font-size:12.5px;color:#416a9e;text-align:center;margin:22px 6px 0;line-height:1.9;
+  font-style:italic;letter-spacing:.6px;opacity:.95;cursor:pointer;min-height:24px}
+.byline{text-align:center;color:#6a80a0;font-size:11.5px;margin-top:26px;letter-spacing:.5px}
+.hint{font-size:12px;color:#5d7695;line-height:1.9;margin:14px 4px 0;text-align:center}
+.srcnote{font-size:11px;color:#6a80a0;line-height:1.9;text-align:center;margin:18px 8px 0;opacity:.9}
+.linkbtn{display:block;margin:18px auto 0;border:0;background:none;color:#5d7695;font-size:11.5px;
+  text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#splash{position:fixed;inset:0;z-index:9999;background:radial-gradient(120% 95% at 50% 0%,#121c28 0%,#080d14 52%,#020304 100%);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;transition:opacity .9s ease}
+#splash.out{opacity:0;pointer-events:none}
+#splash::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(48% 32% at 50% 64%,rgba(68,94,128,.13),transparent 72%)}
+#spCv{position:absolute;inset:0;width:100%;height:100%}
+.sp-horizon{position:absolute;left:0;right:0;top:66%;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(145,170,200,.14) 50%,transparent);
+  box-shadow:0 0 34px 8px rgba(70,100,140,.05);pointer-events:none}
+.sp-inner{position:relative;text-align:center;padding:0 30px}
+.sp-kicker{margin-bottom:22px;font-size:9.5px;letter-spacing:4px;text-indent:4px;color:#506176;opacity:0;
+  animation:spIn 1.2s ease .25s forwards}
+.sp-title{font-family:var(--serif);font-size:33px;letter-spacing:12px;color:#dce5f1;font-weight:400;text-indent:12px;
+  text-shadow:0 0 34px rgba(120,150,190,.18);opacity:0;animation:spIn 1.5s ease .55s forwards}
+.sp-sub{margin-top:12px;font-size:12px;letter-spacing:8px;color:#6f8096;text-indent:8px;
+  opacity:0;animation:spIn 1.4s ease 1.15s forwards}
+.sp-line{margin-top:44px;min-height:24px;font-family:var(--serif);font-size:14px;letter-spacing:1.3px;
+  color:#8495aa;font-style:italic;opacity:0;animation:spIn 1.1s ease 1.75s forwards;transition:opacity .8s}
+.sp-line.fade{opacity:0 !important}
+.sp-bar{width:150px;height:1px;background:rgba(140,165,195,.14);margin:34px auto 0;overflow:hidden}
+.sp-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(140,165,195,.04),#8499b2);
+  animation:spBar 4.4s cubic-bezier(.25,.1,.25,1) .5s forwards}
+.sp-foot{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom));display:flex;
+  flex-direction:column;align-items:center;gap:9px;font-size:11px;color:#3f4c5e;letter-spacing:1.5px}
+.sp-skip{opacity:0;animation:spIn 1.1s ease 2.4s forwards;font-size:10.5px;color:#5a6b81;letter-spacing:2px}
+@keyframes spIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes spBar{from{width:0}to{width:100%}}
+@media (prefers-reduced-motion: reduce){
+  .sp-kicker,.sp-title,.sp-sub,.sp-line,.sp-skip{animation-duration:.01s}
+  .sp-bar i{animation-duration:.01s}
+}
+
+/* ---------- 题库界面 ---------- */
+.ptitle{flex:1;font-family:var(--serif);font-size:16px;letter-spacing:1px;color:#142c4c}
+.ans{display:none}
+.ans.on{display:block}
+.exp{display:none}
+.exp.on{display:block}
+.moodline{font-size:12px;color:var(--dim);margin-top:7px;font-style:italic;opacity:.85;display:none}
+.moodline.on{display:block}
+.qcard .tag{margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.opt{display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;cursor:pointer;
+  background:var(--card);border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;
+  font:inherit;font-size:15px;color:var(--fg);line-height:1.55;transition:.15s}
+.opt .k{flex:0 0 22px;height:22px;border-radius:7px;background:rgba(45,95,165,.12);color:#6a80a0;
+  font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.opt .t{white-space:pre-wrap;word-break:break-word;font-family:inherit}
+.opt:active{transform:scale(.995)}
+.opt.right{border-color:#6fb08a;background:rgba(43,138,94,.12)}
+.opt.right .k{background:#2b8a5e;color:#fff}
+.opt.wrong{border-color:#d18a8a;background:rgba(194,75,75,.12)}
+.opt.wrong .k{background:#c24b4b;color:#fff}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.opt.static{cursor:default}
+.fb{margin-top:14px;font-size:14px;font-weight:600;display:none}
+.fb.on{display:block}
+.fb.ok{color:var(--good)}
+.fb.no{color:var(--bad)}
+.score{font-size:56px;font-weight:800;letter-spacing:-1px;line-height:1.1;margin:6px 0;color:#142c4c}
+.score small{font-size:18px;font-weight:600;color:var(--dim)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid rgba(45,95,165,.12);border-radius:14px;padding:12px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums;color:#1b3150}
+.stat span{font-size:12px;color:var(--dim)}
+.wlist{margin-top:20px}
+.witem{background:var(--card);border:1px solid rgba(45,95,165,.12);border-radius:14px;padding:13px 14px;margin-bottom:9px;box-shadow:var(--shadow);font-size:14px}
+.witem .q{white-space:pre-wrap;word-break:break-word;margin-bottom:6px;color:#1b3150}
+.witem .a{font-size:12.5px;color:var(--dim)}
+.witem .a b{color:var(--good)}
+.witem .a i{color:var(--bad);font-style:normal}
+.empty{color:var(--dim);font-size:14px;text-align:center;padding:26px 0}
+.progbar{background:rgba(45,95,165,.12)}
+.progbar i{background:linear-gradient(90deg,rgba(59,130,246,.15),#3b82f6)}
+.recrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line);font-size:14px;cursor:pointer}
+.recrow .nm{flex:1;color:#1b3150}
+.recrow .mini{width:70px;height:5px;background:rgba(45,95,165,.12);border-radius:99px;overflow:hidden}
+.recrow .mini i{display:block;height:100%;background:var(--acc)}
+.recrow .num{font-size:12px;color:var(--dim);min-width:52px;text-align:right}
+.seen{display:flex;gap:8px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13px;line-height:1.5;cursor:pointer}
+.seen .st{flex:0 0 auto;font-size:11px;padding:1px 6px;border-radius:5px;height:18px;line-height:16px}
+.seen .st.ok{background:var(--goodbg);color:var(--good)}
+.seen .st.no{background:var(--badbg);color:var(--bad)}
+.seen .tx{flex:1;color:var(--fg)}
+.seen .tx small{display:block;color:var(--dim);font-size:11px}
+.selfrow{display:flex;gap:9px;margin-top:12px}
+.selfrow button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px;font:inherit;font-size:14.5px;font-weight:600;color:var(--fg);cursor:pointer}
+.selfrow button.ok{border-color:var(--good);color:var(--good)}
+.selfrow button.no{border-color:var(--bad);color:var(--bad)}
+.pick{display:flex;gap:9px;align-items:flex-start;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer;font-size:14px;line-height:1.5}
+.pick.sel{background:rgba(59,130,246,.08)}
+.pick .box{flex:0 0 18px;height:18px;margin-top:2px;border:1.5px solid var(--line);border-radius:5px}
+.pick.sel .box{background:var(--acc);border-color:var(--acc);position:relative}
+.pick.sel .box::after{content:"✓";position:absolute;left:2px;top:-3px;color:#fff;font-size:13px}
+.pick .tx{flex:1;color:var(--fg)}
+.pick .tx small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+.pickbar{position:sticky;bottom:0;background:var(--bg);display:flex;gap:9px;padding:10px 0 calc(6px + env(safe-area-inset-bottom))}
+.pickhdr{font-size:13px;color:var(--dim);font-weight:600;margin:14px 0 4px}
+.bd.x{background:rgba(59,130,246,.14);color:#1f4f96}
+#homeKinds .chip,#stKinds .chip,#kinds .chip{padding:7px 10px}
+</style>
+</head>
+<body>
+<noscript>
+  <div style="max-width:560px;margin:0 auto;padding:28px 18px;font:16px/1.8 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#1b3150">
+    <h2 style="font-size:20px;margin:0 0 10px;color:#142c4c;font-weight:400">这个页面需要浏览器执行脚本</h2>
+    <p style="color:#5d7695">你现在的打开方式（多半是微信/QQ 的文件预览）只显示静态内容，不能答题。</p>
+    <p style="color:#5d7695">请这样打开：</p>
+    <ol style="color:#5d7695">
+      <li>点右上角「···」或「用其他应用打开」</li>
+      <li>选择「浏览器」（Chrome / 夸克 / Safari / 系统浏览器）</li>
+      <li>页面会正常出现「开始刷题」按钮</li>
+    </ol>
+    <p style="color:#6a80a0;font-size:13px;margin-top:20px">Java 基础 · 期末基础题库 · 编著 忧郁的薄荷</p>
+  </div>
+</noscript>
+<div id="splash" style="display:none">
+  <canvas id="spCv"></canvas>
+  <div class="sp-horizon"></div>
+  <div class="sp-inner">
+    <div class="sp-kicker">代 码 · 夜 色 · 无 人 调 用</div>
+    <div class="sp-title">Java 基础</div>
+    <div class="sp-sub">忧 郁 刷 题</div>
+    <div class="sp-line" id="spLine">对象还在，引用已经为空。</div>
+    <div class="sp-bar"><i></i></div>
+  </div>
+  <div class="sp-foot">
+    <span>编著 · 忧郁的薄荷</span>
+    <span class="sp-skip">轻触任意处进入</span>
+  </div>
+</div>
+<div id="wxbar" style="display:none;position:relative;z-index:2;background:#1d1710;color:#bc9a6a;font-size:13px;padding:10px 14px;line-height:1.6;border-bottom:1px solid #2f2618">
+  当前在微信/QQ 内置页面里打开，可能无法答题。请点右上角「···」→「在浏览器打开」。
+</div>
+<div id="app" style="display:none">
+
+<section id="s-start" class="screen on">
+  <h1>Java 基础</h1>
+  <p class="brandsub">基 础 题 库</p>
+  <p class="sub" id="subCounts">187 道题：选择 79 · 判断 47 · 填空 23 · 简答 26 · 计算 12</p>
+  <div class="prog">
+    <div class="progbar"><i id="progFill"></i></div>
+    <div class="progtx"><span id="progTxt">已刷 0 / 0</span><span id="progPct"></span></div>
+  </div>
+
+  <div class="lbl">选章节</div>
+  <div class="chips" id="chs"></div>
+
+  <div class="lbl">题型</div>
+  <div class="chips" id="homeKinds">
+    <button class="chip on" data-k="all">全部</button>
+    <button class="chip" data-k="c">选择</button>
+    <button class="chip" data-k="j">判断</button>
+    <button class="chip" data-k="f">填空</button>
+    <button class="chip" data-k="b">简答</button>
+    <button class="chip" data-k="calc">计算</button>
+  </div>
+
+  <div class="lbl">出题顺序</div>
+  <div class="row" id="mode">
+    <button class="chip on" data-mode="seq">按章节顺序</button>
+    <button class="chip" data-mode="rand">随机打乱</button>
+  </div>
+
+  <div class="lbl">题库范围</div>
+  <div class="row" id="scope">
+    <button class="chip on" data-scope="new">只刷新题</button>
+    <button class="chip" data-scope="all">全部题目</button>
+  </div>
+
+  <div class="lbl">这一轮做几道</div>
+  <div class="row" id="cnt">
+    <button class="chip" data-n="10">10</button>
+    <button class="chip on" data-n="20">20</button>
+    <button class="chip" data-n="40">40</button>
+    <button class="chip" data-n="0">全部</button>
+  </div>
+
+  <button class="btn" id="go">开始刷题</button>
+  <button class="btn ghost" id="pick">自选题目 · 想刷哪道刷哪道</button>
+  <button class="btn ghost" id="study">背题模式 · 看题背答案</button>
+  <button class="btn ghost" id="records">刷题记录（0 / 0）</button>
+  <button class="btn ghost" id="wrongbook">错题本（0）</button>
+  <p class="hint">覆盖 Java SE 基础核心：语法 · OOP · 异常 · 集合 · 泛型 · Lambda/Stream · IO · 并发 · JVM · 新特性</p>
+  <div class="meta" id="homeStats"></div>
+  <div class="byline">编著 · 忧郁的薄荷</div>
+  <p class="mood" id="mood"></p>
+  <p class="mood" style="opacity:.6;margin-top:8px;cursor:pointer" id="shareTip">把这一页发给同学：整个 Java 题库和解析都在这个文件里，断网也能刷。</p>
+</section>
+
+<section id="s-quiz" class="screen">
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="nums" id="nums">1/20</div>
+    <div class="nums" id="clock">0:00</div>
+    <button class="x" id="quit">✕</button>
+  </div>
+  <div class="qcard">
+    <div class="tag" id="tag">第1章 Java 概述与环境</div>
+    <div class="stem" id="stem"></div>
+    <div class="opts" id="opts"></div>
+    <div class="ans" id="ans"></div>
+    <div class="fb" id="fb"></div>
+    <div class="moodline" id="moodline"></div>
+    <div class="exp" id="exp"></div>
+  </div>
+  <div class="bottombar">
+    <button class="btn ghost small" id="skip" style="flex:1">不会，看答案</button>
+    <button class="btn small" id="next" style="flex:2" disabled>下一题</button>
+  </div>
+</section>
+
+<section id="s-study" class="screen">
+  <div class="bar">
+    <div class="ptitle">背题模式</div>
+    <div class="nums" id="stNums">1/1</div>
+    <button class="chip" id="stRand" style="margin:0 6px 0 0;font-size:12px;padding:5px 10px">随机</button>
+    <button class="x" id="stClose">✕</button>
+  </div>
+  <div class="chips" id="stChs" style="margin-bottom:10px"></div>
+  <div class="chips" id="stKinds" style="margin-bottom:10px"></div>
+  <div class="qcard">
+    <div class="tag" id="stTag"></div>
+    <div class="stem" id="stStem"></div>
+    <div class="opts" id="stOpts"></div>
+    <div class="ans on" id="stAns"></div>
+    <div class="exp on" id="stExp"></div>
+  </div>
+  <div class="bottombar">
+    <button class="btn ghost small" id="stPrev" style="flex:1">上一题</button>
+    <button class="btn small" id="stNext" style="flex:2">下一题</button>
+  </div>
+  <div class="meta" style="justify-content:center">答案已展开，滚一滚、背一背；键盘 ← → 也能翻</div>
+</section>
+
+<section id="s-rec" class="screen">
+  <div class="bar">
+    <div class="ptitle">刷题记录</div>
+    <button class="x" id="recClose">✕</button>
+  </div>
+  <div class="statgrid">
+    <div class="stat"><b id="recDone">0</b><span>已刷题数</span></div>
+    <div class="stat"><b id="recRate">0%</b><span>正确率</span></div>
+  </div>
+  <div class="lbl">按章节（点一下重刷该章已刷题）</div>
+  <div id="recCh"></div>
+  <div class="lbl">已刷过的题（点一下单题重做）</div>
+  <div id="recList"></div>
+  <button class="btn" id="redoAllWrong">重刷所有错题</button>
+  <button class="btn ghost" id="clearSeen">清空刷题记录</button>
+  <button class="btn ghost" id="recHome">返回首页</button>
+</section>
+
+<section id="s-pick" class="screen">
+  <div class="bar">
+    <div class="ptitle">自选题目</div>
+    <div class="nums" id="pickedN">已选 0</div>
+    <button class="x" id="pickClose">✕</button>
+  </div>
+  <p class="mood" style="text-align:left;margin:0 0 10px">挑几道吧，反正都要考。</p>
+  <div class="chips" id="kinds" style="margin-bottom:10px"></div>
+  <div id="pickList"></div>
+  <div class="pickbar">
+    <button class="btn ghost small" id="pickClear" style="flex:1;margin:0">清空</button>
+    <button class="btn small" id="pickGo" style="flex:2;margin:0">开始（0 题）</button>
+  </div>
+</section>
+
+<section id="s-end" class="screen">
+  <h1 id="endTitle">这一轮结束</h1>
+  <div class="score" id="score">0<small>%</small></div>
+  <p class="sub" id="endSub"></p>
+  <div class="statgrid">
+    <div class="stat"><b id="okN">0</b><span>答对</span></div>
+    <div class="stat"><b id="noN">0</b><span>答错</span></div>
+    <div class="stat"><b id="timeN">0:00</b><span>用时</span></div>
+    <div class="stat"><b id="rateN">0%</b><span>正确率</span></div>
+  </div>
+  <div class="wlist" id="wlist"></div>
+  <button class="btn" id="share">分享战绩</button>
+  <button class="btn ghost" id="again">再来一轮</button>
+  <button class="btn ghost" id="redoWrong">只刷本轮错题</button>
+  <button class="btn ghost" id="home">返回首页</button>
+</section>
+
+</div>
+<script>
+const BANK = [{"id":"java-1-01","ch":"第1章 Java 概述与环境","k":"c","stem":"下列关于 Java 语言特点的叙述中，错误的是（ ）。","opts":[{"k":"A","t":"Java 是一种面向对象的程序设计语言"},{"k":"B","t":"Java 具有自动垃圾回收机制，程序员通常不需要手动释放对象内存"},{"k":"C","t":"Java 通过 JVM 实现“一次编写，到处运行”"},{"k":"D","t":"Java 源程序经编译后直接生成目标平台专用的机器码"}],"a":"D","e":"Java 源程序先由 javac 编译成与平台无关的字节码（.class 文件），运行时再由 JVM 解释执行或即时编译为本地机器指令，不会直接生成目标平台机器码，故 D 错。A、B、C 都是 Java 的常见特点；需要注意，Java 仍需编译，只是编译产物是字节码。","d":"base"},{"id":"java-1-02","ch":"第1章 Java 概述与环境","k":"c","stem":"下列关于 JDK、JRE 和 JVM 关系的描述中，正确的是（ ）。","opts":[{"k":"A","t":"JDK 包含 JRE，JRE 包含 JVM"},{"k":"B","t":"JRE 包含 JDK，JDK 包含 JVM"},{"k":"C","t":"JVM 包含 JRE，JRE 包含 JDK"},{"k":"D","t":"三者相互独立，没有包含关系"}],"a":"A","e":"JDK 是 Java 开发工具包，包含编译器 javac、调试工具和 JRE；JRE 是运行时环境，包含 JVM 和核心类库；JVM 是执行字节码的虚拟机。因此包含关系为 JDK ⊃ JRE ⊃ JVM，开发用 JDK，仅运行程序用 JRE 即可。","d":"base"},{"id":"java-1-03","ch":"第1章 Java 概述与环境","k":"c","stem":"下列关于 Java 编译与运行过程的叙述中，正确的是（ ）。","opts":[{"k":"A","t":"java 命令把 .java 源文件编译成字节码，javac 命令负责运行字节码"},{"k":"B","t":"javac 把 .java 源文件编译成 .class 字节码文件，java 命令启动 JVM 运行该字节码"},{"k":"C","t":"javac 直接生成当前平台专用的机器码，不需要 JVM"},{"k":"D","t":"一个 .java 文件无论其中定义了多少个类，编译后都只生成一个 .class 文件"}],"a":"B","e":"javac 编译 .java 源文件生成 .class 字节码文件，java 命令启动 JVM 加载并运行字节码，故 B 对、A 把两个命令说反。字节码与平台无关，需由 JVM 执行，C 错。一个源文件中每个顶层类（以及内部类等）通常会分别生成独立的 .class 文件，D 错。","d":"base"},{"id":"java-1-04","ch":"第1章 Java 概述与环境","k":"c","stem":"下列 Java 应用程序的 main 方法声明中，能被 JVM 作为入口识别的是（ ）。","opts":[{"k":"A","t":"public void main(String[] args)"},{"k":"B","t":"static void main(String args)"},{"k":"C","t":"public static void main(String[] args)"},{"k":"D","t":"public static int main(String[] args)"}],"a":"C","e":"入口方法的标准签名为 public static void main(String[] args)（也可写成 String... args）。必须同时满足 public、static、void 和 String 数组参数：A 少了 static；B 少了 public；D 返回值不是 void，均不能被 JVM 识别。","d":"base"},{"id":"java-1-05","ch":"第1章 Java 概述与环境","k":"c","stem":"Java 能够实现“一次编写，到处运行”，其根本原因是（ ）。","opts":[{"k":"A","t":"Java 编译生成与平台无关的字节码，由各平台的 JVM 负责执行"},{"k":"B","t":"Java 源程序不需要编译，直接由操作系统执行"},{"k":"C","t":"Java 编译器为每种操作系统生成不同的机器码"},{"k":"D","t":"Java 程序只能在装有 JDK 的机器上运行"}],"a":"A","e":"javac 生成的字节码遵循统一规范，与具体操作系统和硬件无关；不同平台只需提供对应的 JVM，由 JVM 把字节码解释执行或即时编译为本地机器指令，因此同一份字节码可跨平台运行。Java 仍需要编译；运行 Java 程序只需 JRE，不必安装完整 JDK，故 B、C、D 错。","d":"base"},{"id":"java-1-06","ch":"第1章 Java 概述与环境","k":"c","stem":"下列关于 package 和 classpath 的说法中，错误的是（ ）。","opts":[{"k":"A","t":"package 语句用于声明当前类所在的包，必须位于源文件所有类型声明之前"},{"k":"B","t":"编译时可用 -d 指定字节码输出目录，输出目录结构会与包名对应"},{"k":"C","t":"一个源文件中可以同时声明多个 package 语句，以表示多重包名"},{"k":"D","t":"classpath 用于指定 JVM 查找类（.class 文件）和依赖库的路径"}],"a":"C","e":"一个源文件最多只能有一条 package 语句，且必须位于所有类型声明之前，包名的层级用点分隔，如 package com.example;，不能用多条 package 表示多重包名，故 C 错。A、B、D 正确：package 声明包，javac -d 按包名生成目录结构，classpath 指定类加载查找路径。","d":"base"},{"id":"java-1-07","ch":"第1章 Java 概述与环境","k":"c","stem":"关于 Java 垃圾回收（GC）的说法，正确的是（ ）。","opts":[{"k":"A","t":"垃圾回收器会自动回收堆中不再被引用（不可达）的对象所占用的内存"},{"k":"B","t":"程序员必须手动调用 free 方法释放对象内存"},{"k":"C","t":"调用 System.gc() 后，垃圾回收一定会立即执行"},{"k":"D","t":"垃圾回收主要回收方法栈中的局部变量"}],"a":"A","e":"Java 对象在堆上分配，垃圾回收器会自动识别并回收不再可达的对象，程序员通常无需手动释放，A 对、B 错。System.gc() 只是建议 JVM 执行垃圾回收，不保证立即执行，C 错。局部变量保存在方法栈帧中，方法结束后随栈帧销毁，不由 GC 管理，D 错。","d":"base"},{"id":"java-1-91","ch":"第1章 Java 概述与环境","k":"j","stem":"Java 源程序经 javac 编译后直接生成目标平台的机器码。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"javac 生成的是与平台无关的字节码（.class），由 JVM 解释或即时编译执行，所以 Java 才能跨平台。","d":"base"},{"id":"java-1-92","ch":"第1章 Java 概述与环境","k":"j","stem":"JDK 包含 JRE，JRE 包含 JVM。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"JDK 是开发工具包，包含 JRE；JRE 是运行环境，包含 JVM 和核心类库。","d":"base"},{"id":"java-1-93","ch":"第1章 Java 概述与环境","k":"j","stem":"Java 应用程序入口 main 方法必须声明为 public static void main(String[] args) 或等价形式。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"main 必须是 public、static、void，参数为字符串数组（String[] 或 String... 均可）。","d":"base"},{"id":"java-1-08","ch":"第1章 Java 概述与环境","k":"f","stem":"Java 源程序文件的后缀名是 ______，经 javac 编译后生成的字节码文件后缀名是 ______。","a_text":".java；.class","e":"Java 源文件以 .java 结尾，javac 编译产生平台无关的 .class 字节码文件，再由 java 命令启动 JVM 执行。一个 .java 文件中可以定义多个类，通常会生成多个 .class 文件。","d":"base"},{"id":"java-1-09","ch":"第1章 Java 概述与环境","k":"f","stem":"Java 应用程序入口 main 方法的返回类型是 ______，且必须用 ______ 修饰符声明为静态方法。","a_text":"void；static","e":"main 方法的标准签名是 public static void main(String[] args)。void 表示方法不返回值；static 表示方法属于类，JVM 无需创建对象即可调用。这两个修饰符缺一不可，且方法必须是 public 的。","d":"base"},{"id":"java-1-10","ch":"第1章 Java 概述与环境","k":"f","stem":"Java 平台通常分为三个主要版本，其中面向桌面和通用应用开发的标准版是 ______，面向企业级应用、后来更名为 Jakarta EE 的版本是 ______，面向嵌入式设备的版本是 ______。","a_text":"Java SE；Java EE；Java ME","e":"Java SE（Standard Edition）是标准版，包含核心类库，用于桌面和通用应用开发；Java EE（Enterprise Edition）是企业版，后来更名为 Jakarta EE；Java ME（Micro Edition）面向嵌入式和移动设备等资源受限环境。版本方面，Java 8 引入 Lambda 表达式和 Stream，Java 10 引入局部变量类型推断 var，Java 16 正式引入 record，Java 17 是常见的 LTS 版本。","d":"base"},{"id":"java-1-11","ch":"第1章 Java 概述与环境","k":"b","stem":"简述 JDK、JRE 和 JVM 的区别与联系。","a_text":"JDK 是 Java 开发工具包，包含编译工具 javac、调试工具以及 JRE；JRE 是 Java 运行时环境，包含 JVM 和核心类库；JVM 是执行字节码的虚拟机。联系：JDK 包含 JRE，JRE 包含 JVM；开发 Java 程序需安装 JDK，仅运行已编译的 Java 程序安装 JRE 即可。","e":"三者是层层包含关系：JDK ⊃ JRE ⊃ JVM。JDK 多了编译、打包、调试等开发工具；JRE 提供运行时必需的 JVM 与类库；JVM 负责执行 .class 字节码，屏蔽底层平台差异。","d":"base"},{"id":"java-1-12","ch":"第1章 Java 概述与环境","k":"b","stem":"简述 Java 程序“一次编写，到处运行”的跨平台原理，并说明从源程序到运行的主要步骤。","a_text":"Java 源程序（.java）先由 javac 编译成与平台无关的字节码文件（.class）。运行时由对应平台的 JVM 加载字节码，解释执行或即时编译为本地机器指令。不同操作系统只需提供符合规范的 JVM，同一份字节码就能在各平台运行。主要步骤：编写 .java 源文件 → 用 javac 编译为 .class 字节码 → 用 java 命令启动 JVM，加载类并执行 main 方法。","e":"跨平台的关键是“字节码 + JVM”：字节码不直接面向某一操作系统，由 JVM 充当中间层。需要注意 Java 是“一次编译，到处运行”，而不是不编译；安装 JDK 不是运行程序的必要条件，JRE 即可。","d":"base"},{"id":"java-2-01","ch":"第2章 数据类型与运算符","k":"c","stem":"下列关于 Java 基本数据类型的说法中，正确的是（ ）。","opts":[{"k":"A","t":"String 和 Integer 也是基本类型"},{"k":"B","t":"int 占 4 个字节，取值范围是 -32768～32767"},{"k":"C","t":"Java 的 8 种基本类型是 byte、short、int、long、float、double、char、boolean"},{"k":"D","t":"long 占 4 个字节，float 占 8 个字节"}],"a":"C","e":"Java 的 8 种基本类型为 byte、short、int、long、float、double、char、boolean，C 对。String 是引用类型，Integer 是 int 的包装类，A 错。int 占 4 字节，范围为 -2^31～2^31-1，B 错；long 占 8 字节，float 占 4 字节，double 占 8 字节，D 错。","d":"base"},{"id":"java-2-02","ch":"第2章 数据类型与运算符","k":"c","stem":"下列关于 char 和 boolean 类型的说法中，正确的是（ ）。","opts":[{"k":"A","t":"boolean 类型只有 true 和 false 两个取值，可以和 int 相互转换"},{"k":"B","t":"char 是 16 位无符号类型，char c = '中'; 是合法的"},{"k":"C","t":"char 类型的取值范围是 -32768～32767"},{"k":"D","t":"字符字面量 \"A\" 等价于 'A'，都表示 char 类型"}],"a":"B","e":"char 是 16 位无符号类型，取值范围 0～65535，表示 Unicode 字符，可直接用 char c = 'A'; 或 char c = 65; 赋值，B 对、C 错。boolean 只有 true 和 false，不能与数值类型相互转换，A 错。用双引号括起来的是 String（\"A\"），单引号括起来的是 char（'A'），D 错。","d":"base"},{"id":"java-2-03","ch":"第2章 数据类型与运算符","k":"c","stem":"下列 Java 字面量写法中，合法的是（ ）。","opts":[{"k":"A","t":"float f = 3.14;"},{"k":"B","t":"long x = 10000000000;"},{"k":"C","t":"byte b = 200;"},{"k":"D","t":"double d = 1_000.5;"}],"a":"D","e":"浮点字面量默认是 double，赋给 float 需加 f/F，A 编译错误。整数字面量默认是 int，10000000000 超出 int 范围，赋给 long 应写成 10000000000L，B 编译错误。byte 的范围是 -128～127，200 超出范围且未强制转换，C 编译错误。下划线作为数字分隔符从 Java 7 开始支持，1_000.5 等价于 1000.5，D 合法。","d":"base"},{"id":"java-2-04","ch":"第2章 数据类型与运算符","k":"c","stem":"下列语句中，存在编译错误的是（ ）。","opts":[{"k":"A","t":"int a = 'A';"},{"k":"B","t":"byte b = 10;"},{"k":"C","t":"double d = 3;"},{"k":"D","t":"short s = 1; s = s + 1;"}],"a":"D","e":"D 中 s + 1 会把 s 提升为 int，结果是 int，不能直接赋给 short，必须强转 s = (short)(s + 1) 或使用隐含强制转换的复合赋值 s += 1，故 D 编译错误。A 中 char 可自动提升为 int；B 中编译期常量 10 在 byte 范围内，可直接赋值；C 中 int 可自动提升为 double。","d":"base"},{"id":"java-2-05","ch":"第2章 数据类型与运算符","k":"c","stem":"下列代码执行后，输出结果是（ ）。\nint a = 5;\nint b = a++ + 3;\nint c = a % 3;\nSystem.out.println(a + \",\" + b + \",\" + c);","opts":[{"k":"A","t":"6,9,0"},{"k":"B","t":"5,8,2"},{"k":"C","t":"6,8,0"},{"k":"D","t":"6,8,1"}],"a":"C","e":"a++ 是后置自增：先取 a 的旧值 5 参与运算，然后 a 自增为 6，所以 b = 5 + 3 = 8。此时 a 为 6，c = 6 % 3 = 0（% 是取余）。输出 6,8,0，选 C。易错：若写成 ++a，则先自增再参与运算，结果会不同。","d":"base"},{"id":"java-2-06","ch":"第2章 数据类型与运算符","k":"c","stem":"下列代码执行后，输出结果是（ ）。\nint x = 0, y = 0;\nif (x++ > 0 && ++y > 0) {\n}\nSystem.out.println(x + \",\" + y);","opts":[{"k":"A","t":"1,1"},{"k":"B","t":"1,0"},{"k":"C","t":"0,0"},{"k":"D","t":"0,1"}],"a":"B","e":"x++ 先取旧值 0 与 0 比较，结果为 false，随后 x 自增为 1。&& 是短路与，左侧为 false 时右侧 ++y 根本不执行，所以 y 仍为 0，输出 1,0。若使用非短路的 &，右侧会执行，y 变为 1；&& 与 || 都具有短路特性。","d":"base"},{"id":"java-2-07","ch":"第2章 数据类型与运算符","k":"c","stem":"下列关于 Java 位运算和移位的说法中，正确的是（ ）。","opts":[{"k":"A","t":"5 & 3 的结果是 1"},{"k":"B","t":"5 | 2 的结果是 3"},{"k":"C","t":"5 ^ 5 的结果是 5"},{"k":"D","t":"-1 >>> 1 的结果是 -1"}],"a":"A","e":"5 的二进制为 0101，3 为 0011，按位与得 0001，即 1，A 对。5 | 2 得 0111，即 7，B 错；5 ^ 5 相同位异或为 0，C 错。-1 的 32 位补码全为 1，>>> 是无符号右移，高位补 0，结果为 0111...111（0x7FFFFFFF，即 2147483647）；而 -1 >> 1 才是 -1，D 错。","d":"base"},{"id":"java-2-91","ch":"第2章 数据类型与运算符","k":"j","stem":"byte 类型的取值范围是 -128 到 127。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"byte 占 1 个字节（8 位），是带符号整数，范围 -2^7 到 2^7-1，即 -128 到 127。","d":"base"},{"id":"java-2-92","ch":"第2章 数据类型与运算符","k":"j","stem":"表达式 5 / 2 的结果是 2.5。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"5 和 2 都是 int，整数除法会截断小数部分，结果是 2；要得到 2.5 应写成 5 / 2.0 或 (double)5 / 2。","d":"base"},{"id":"java-2-93","ch":"第2章 数据类型与运算符","k":"j","stem":"使用 + 进行字符串连接时，只要有一个操作数是 String，结果就是 String。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"字符串连接运算中只要有一边是 String，另一边的值会被转换为字符串，再拼接成新的 String。","d":"base"},{"id":"java-2-08","ch":"第2章 数据类型与运算符","k":"f","stem":"表达式 a > b ? a : b 使用的是 Java 的 ______ 运算符（又称三目运算符），其中第一个操作数必须是 ______ 类型。","a_text":"条件（三目）；boolean","e":"? : 是条件（三目）运算符，格式为“条件 ? 表达式1 : 表达式2”。条件必须为 boolean 类型，不能像 C/C++ 那样用 0/1 代替；运算时只计算被选中的那个分支。它的优先级高于赋值运算符、低于逻辑运算符，且从右向左结合。","d":"base"},{"id":"java-2-09","ch":"第2章 数据类型与运算符","k":"f","stem":"Java 中用于表示任意精度小数、常用来避免浮点精度问题的类是 ______；用于表示任意精度整数的类是 ______。","a_text":"BigDecimal；BigInteger","e":"BigDecimal 和 BigInteger 都位于 java.math 包，是不可变类。BigDecimal 可精确表示和运算十进制小数，常用于金额计算；BigInteger 支持任意精度的整数。float/double 采用二进制浮点表示，0.1 + 0.2 并不精确等于 0.3，比较时需注意精度。","d":"base"},{"id":"java-2-10","ch":"第2章 数据类型与运算符","k":"b","stem":"简述自动类型转换和强制类型转换的规则，并说明强制转换可能带来的问题。","a_text":"自动类型转换（隐式）：容量小的类型自动转换为容量大的类型，如 byte→short→int→long→float→double，char→int 等；boolean 不参与转换；byte、short、char 参与算术运算时会先提升为 int。强制类型转换（显式）：从容量大的类型转换为容量小的类型时需使用 (目标类型) 进行强转。可能的问题：整数截断（只保留低位）导致溢出或数值改变；浮点转整数会舍弃小数部分；大范围转小范围可能丢失精度。","e":"例如 (byte) 130 的结果是 -126，因为 130 超出 byte 范围，强转按低 8 位截取；而 byte 与 byte 相加的结果类型是 int，赋值给 byte 时需强转或使用 +=。另要注意 int→float、long→float 等虽然“范围变大”，但可能因尾数位不足而损失精度。","d":"base"},{"id":"java-2-11","ch":"第2章 数据类型与运算符","k":"b","stem":"什么是运算符优先级？请按从高到低的顺序列出常见的几类运算符（至少包括 ++、算术、关系、逻辑与、三目、赋值），并说明三目运算符的结合性。","a_text":"运算符优先级决定表达式中不同运算符的运算顺序。常见从高到低：后缀一元（a++、a--）→ 前缀一元（++a、--a、!、~）→ 乘除取余（* / %）→ 加减（+ -）→ 移位（<< >> >>>）→ 关系（< > <= >= instanceof）→ 相等（== !=）→ 按位与（&）→ 按位异或（^）→ 按位或（|）→ 逻辑与（&&）→ 逻辑或（||）→ 三目（?:）→ 赋值（=、+= 等）。同级运算符多数从左到右结合；三目运算符和赋值运算符从右到左结合。不确定时可用括号明确顺序。","e":"优先级高的先算，例如 a + b * c 先算 b * c；逻辑与 && 的优先级高于逻辑或 ||，因此 a || b && c 等价于 a || (b && c)。三目运算符右结合，a ? b : c ? d : e 等价于 a ? b : (c ? d : e)。","d":"base"},{"id":"java-2-12","ch":"第2章 数据类型与运算符","k":"calc","stem":"写出下列代码的输出结果，并给出计算步骤：\nint a = 7, b = 2;\ndouble r = a / b + a / 2.0 + (a % b == 1 ? 0.5 : 1.5);\nSystem.out.println(r);","a_text":"输出：7.0。步骤：a / b 是两个 int 相除，结果为 3（不是 3.5）；a / 2.0 中 2.0 是 double，a 被提升，结果为 3.5；a % b 等于 1，条件 a % b == 1 为 true，三目取 0.5；最后 3 + 3.5 + 0.5 = 7.0，赋给 double 类型 r 并输出 7.0。","e":"易错点：int / int 做整数除法会截断小数；只要操作数中有一个 double，运算就按 double 进行。三目运算符的条件必须是 boolean，且只计算选中分支；本题所有分支类型兼容。","d":"base"},{"id":"java-3-01","ch":"第3章 流程控制与数组","k":"c","stem":"下列代码执行后，输出结果是（ ）。\nint x = 15;\nif (x > 3)\n    if (x < 10)\n        System.out.println(\"A\");\n    else\n        System.out.println(\"B\");","opts":[{"k":"A","t":"A"},{"k":"B","t":"无输出"},{"k":"C","t":"B"},{"k":"D","t":"A B"}],"a":"C","e":"else 与最近的未配对 if 配对（就近原则），本题中 else 属于内层 if (x < 10)。x = 15 时 x > 3 为 true，进入内层；x < 10 为 false，执行内层 else，输出 B。实际编写时建议使用大括号明确层次，避免悬空 else 歧义。","d":"base"},{"id":"java-3-02","ch":"第3章 流程控制与数组","k":"c","stem":"关于传统 switch 语句的表达式类型，下列说法正确的是（ ）（以 Java 8/17 常见考点为准）。","opts":[{"k":"A","t":"从 Java 7 开始，switch 的表达式可以是 String 类型"},{"k":"B","t":"switch 的表达式可以是 long、float、double 或 boolean 类型"},{"k":"C","t":"case 后的标签可以是任意变量"},{"k":"D","t":"switch 的每个 case 执行完都会自动跳出，不需要 break"}],"a":"A","e":"传统 switch 支持 byte、short、char、int 及其对应包装类、enum（Java 5 起）和 String（Java 7 起），不支持 long、float、double、boolean，B 错。case 标签必须是常量表达式，不能是任意变量，C 错。若 case 后没有 break，会发生 case 穿透，继续执行后续分支，D 错。Java 14 起 switch 表达式标准化（可使用 ->、yield），Java 17 也支持，但本题针对传统 switch 语句。","d":"base"},{"id":"java-3-03","ch":"第3章 流程控制与数组","k":"c","stem":"下列关于循环结构的说法中，正确的是（ ）。","opts":[{"k":"A","t":"while 循环的循环体至少执行一次"},{"k":"B","t":"do-while 循环先执行循环体再判断条件，因此至少执行一次"},{"k":"C","t":"for 循环的三个表达式都不能省略"},{"k":"D","t":"do-while 循环末尾的 while(...) 后面可以不加分号"}],"a":"B","e":"while 循环先判断条件，条件一开始就为 false 时循环体一次也不执行，A 错。do-while 先执行循环体、后判断条件，因此循环体至少执行一次，且末尾必须加分号，B 对、D 错。for 循环的三个表达式均可省略，省略条件时默认视为 true（如 for(;;) 是死循环），C 错。","d":"base"},{"id":"java-3-04","ch":"第3章 流程控制与数组","k":"c","stem":"下列关于 break、continue 和标签的说法中，正确的是（ ）。","opts":[{"k":"A","t":"continue 用于结束整个循环，break 用于跳过本次循环剩余语句"},{"k":"B","t":"break 只能用于循环，不能用于 switch"},{"k":"C","t":"带标签的 break 可以跳出指定的外层循环"},{"k":"D","t":"continue 带标签时可以跳出整个方法"}],"a":"C","e":"break 用于结束当前循环或 switch 分支；continue 只跳过本次循环剩余语句，进入下一次迭代，A 说反了。break 也可用于 switch，B 错。带标签的 break 可结束标签所指的循环/语句块（包括外层循环），C 对。带标签的 continue 只能跳到指定循环的下一次迭代，不能跳出方法；跳出方法用 return，D 错。","d":"base"},{"id":"java-3-05","ch":"第3章 流程控制与数组","k":"c","stem":"下列数组声明与初始化语句中，正确的是（ ）。","opts":[{"k":"A","t":"int[] c = {1, 2, 3};"},{"k":"B","t":"int a[5] = new int[5];"},{"k":"C","t":"int[] b = new int[3]{1, 2, 3};"},{"k":"D","t":"int[] d; d = {1, 2, 3};"}],"a":"A","e":"Java 数组声明时不能在变量名后写长度，B 错；使用 new 创建数组时，不能同时给出长度和初始化列表，C 错；声明时可用简写 “{1, 2, 3}” 初始化，A 对；简写初始化只能用于声明处，不能单独用于赋值语句，D 需写成 d = new int[]{1, 2, 3};。","d":"base"},{"id":"java-3-06","ch":"第3章 流程控制与数组","k":"c","stem":"执行下列代码，输出结果是（ ）。\nint[][] a = new int[2][3];\nSystem.out.println(a.length + \",\" + a[0].length + \",\" + a[1][2]);","opts":[{"k":"A","t":"3,2,0"},{"k":"B","t":"2,3,null"},{"k":"C","t":"2,3,false"},{"k":"D","t":"2,3,0"}],"a":"D","e":"Java 的二维数组本质上是“数组的数组”，a.length 是第一维长度 2（两行），a[0].length 是第二维长度 3（每行 3 个元素）。用 new 创建后，int 元素自动初始化为 0，所以 a[1][2] = 0。默认值规则：整数类型为 0，浮点类型为 0.0，char 为编码 0 的空字符，boolean 为 false，引用类型为 null。","d":"base"},{"id":"java-3-07","ch":"第3章 流程控制与数组","k":"c","stem":"关于 java.util.Arrays 类的常用方法，下列说法正确的是（ ）。","opts":[{"k":"A","t":"Arrays.sort(arr) 默认把 int[] 按降序排序"},{"k":"B","t":"Arrays.toString(arr) 返回表示数组内容的字符串，便于直接打印"},{"k":"C","t":"Arrays.binarySearch(arr, key) 可以在任意未排序数组上正确查找"},{"k":"D","t":"Arrays.copyOf(arr, newLength) 只能复制原数组长度的元素，不能截取或扩容"}],"a":"B","e":"Arrays.sort 对基本类型数组默认按升序排序，A 错；binarySearch 要求数组已按升序排好序，未排序时结果不确定，C 错；Arrays.copyOf(arr, newLength) 可指定新长度，不足补默认值、超出截断，D 错；Arrays.toString 返回形如 [元素, 元素, ...] 的字符串，B 对。","d":"base"},{"id":"java-3-91","ch":"第3章 流程控制与数组","k":"j","stem":"Java 的 switch 语句可以作用于 long 类型。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"switch 支持 byte、short、char、int、String（Java 7+）和枚举，不支持 long、float、double、boolean。","d":"base"},{"id":"java-3-92","ch":"第3章 流程控制与数组","k":"j","stem":"数组一旦创建，它的长度就不能再改变。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"数组是定长的；需要更长的数组时只能创建新数组并复制元素，或者使用 ArrayList 等可变容器。","d":"base"},{"id":"java-3-93","ch":"第3章 流程控制与数组","k":"j","stem":"增强 for 循环（for-each）可以用来遍历数组和实现了 Iterable 的集合。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"增强 for 适用于数组和实现 Iterable 接口的集合；它按顺序遍历，不能直接通过循环变量修改基本类型数组元素或删除集合元素。","d":"base"},{"id":"java-3-08","ch":"第3章 流程控制与数组","k":"f","stem":"Java 中数组对象的长度属性是 ______；执行 int[][] a = new int[2][3]; 后，a.length 的值为 ______，a[0].length 的值为 ______。","a_text":"length；2；3","e":"数组是对象，length 是数组的 public final 字段，不是方法，不能写成 length()。二维数组是数组的数组：a.length 表示第一维（行数）为 2，a[0].length 表示第一行第二维长度为 3。","d":"base"},{"id":"java-3-09","ch":"第3章 流程控制与数组","k":"f","stem":"java.util.Arrays 类中，对数组进行升序排序的方法是 ______，在已按升序排序的数组中用二分法查找元素的方法是 ______。","a_text":"Arrays.sort()；Arrays.binarySearch()","e":"Arrays.sort 可对基本类型数组按升序排序，对对象数组按自然顺序或传入 Comparator 排序；Arrays.binarySearch 要求数组已经按升序排列，找到时返回下标，找不到时返回负数（插入点的相反数减一）。","d":"base"},{"id":"java-3-10","ch":"第3章 流程控制与数组","k":"b","stem":"简述 Java 数组元素的默认初始化规则，并说明局部变量与数组元素在初始化上的区别。","a_text":"用 new 创建数组后，数组元素会自动初始化为默认值：byte、short、int、long 为 0，float、double 为 0.0，char 为编码 0 的空字符，boolean 为 false，引用类型为 null。局部变量（包括局部数组变量）不会自动初始化，必须先赋值或指向有效数组后才能使用；而数组一旦创建，其元素就已具备上述默认值。","e":"数组是对象，new 创建时元素按类型赋默认值；局部变量只是栈上的引用/基本值，Java 不为其设置默认值。常见错误是声明局部变量后未初始化就读取，或把“数组元素有默认值”误认为“局部变量有默认值”。","d":"base"},{"id":"java-3-11","ch":"第3章 流程控制与数组","k":"b","stem":"简述增强 for 循环（for-each）的语法和适用对象，并说明它相比普通 for 循环的限制。","a_text":"语法：for (元素类型 变量名 : 数组或集合) { 循环体 }。适用于数组和实现了 Iterable 接口的集合。限制：不能直接获得当前元素的下标；循环变量保存的是元素值（基本类型为副本，引用类型为引用的副本），不能通过给循环变量重新赋值来修改数组或集合中的元素；不适合需要按索引跳跃、反向遍历或同时删除元素的场景；遍历过程中直接对集合进行结构性修改可能抛出 ConcurrentModificationException。普通 for 循环可通过下标灵活控制。","e":"增强 for 是“只读遍历”的便捷写法；遍历数组时底层按下标取值，遍历集合时底层使用 Iterator。需要删除元素时应使用 Iterator.remove() 等安全方式，而不能直接修改集合结构。","d":"base"},{"id":"java-3-12","ch":"第3章 流程控制与数组","k":"calc","stem":"写出下列代码的输出结果，并说明执行过程：\nint sum = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) continue;\n    if (i == 5) break;\n    sum += i;\n}\nSystem.out.println(sum);","a_text":"输出：4。执行过程：i = 1 时，不是偶数，也不是 5，sum = 0 + 1 = 1；i = 2 时，i % 2 == 0，执行 continue，跳过本次循环剩余语句；i = 3 时，sum = 1 + 3 = 4；i = 4 时执行 continue；i = 5 时，先判断不是偶数，再执行 if (i == 5) break，直接结束整个循环，不执行 sum += 5。因此最终 sum = 4，输出 4。","e":"continue 只结束本次迭代，循环变量的自增仍会进行；break 结束整个循环。若没有 break 语句，i = 5 会被累加，sum 将变为 9。注意 if (i == 5) break 位于 sum += i 之前，因此 5 没有被加上。","d":"base"},{"id":"java-3-13","ch":"第3章 流程控制与数组","k":"calc","stem":"已知已导入 java.util.Arrays，写出下列代码的输出结果，并说明执行过程：\nint[] a = {3, 1, 4, 1, 5};\nArrays.sort(a);\nint sum = 0;\nfor (int i = 0; i < a.length; i += 2) {\n    sum += a[i];\n}\nSystem.out.println(Arrays.toString(a));\nSystem.out.println(sum);","a_text":"输出：\n[1, 1, 3, 4, 5]\n9\n执行过程：Arrays.sort(a) 将数组升序排序为 [1, 1, 3, 4, 5]；循环从 i = 0 开始，每次 i 增加 2，依次访问下标 0、2、4，对应元素 1、3、5，sum = 1 + 3 + 5 = 9；Arrays.toString(a) 按 “[元素, 元素, ...]” 格式输出数组内容，最后输出 sum 的值 9。","e":"排序会改变原数组元素的顺序。i += 2 使循环只访问偶数下标，a.length 为 5，因此访问 0、2、4 三次；Arrays.toString(int[]) 的输出包含方括号、逗号和空格。","d":"base"},{"id":"java-4-01","ch":"第4章 方法与递归","k":"c","stem":"关于 Java 方法的定义和返回值，下列说法正确的是（ ）。","opts":[{"k":"A","t":"声明为 int 返回值的方法，所有正常结束的执行路径都必须返回与 int 兼容的值"},{"k":"B","t":"返回值类型为 void 的方法中不能出现 return 语句"},{"k":"C","t":"普通方法名必须与类名相同"},{"k":"D","t":"一个类中只能定义一个方法"}],"a":"A","e":"有返回值的方法必须保证每条正常结束路径都有 return，返回值类型要与声明类型兼容（或可自动转换），A 对。void 方法可以使用 return; 提前结束方法，B 错。构造方法名才必须与类名相同，普通方法不必，C 错。一个类可以定义多个方法（包括重载），D 错。","d":"base"},{"id":"java-4-02","ch":"第4章 方法与递归","k":"c","stem":"下列方法中，能与 public void calc(int a) 构成重载的是（ ）。","opts":[{"k":"A","t":"public int calc(int a)"},{"k":"B","t":"public void calc(int a, int b)"},{"k":"C","t":"public void calc(int x)"},{"k":"D","t":"private void calc(int a)"}],"a":"B","e":"重载要求方法名相同、参数列表不同（参数个数、类型或顺序不同），与返回值类型、访问修饰符和异常声明无关。A 只是返回值类型不同，不构成重载且会编译错误；C、D 的参数列表与 calc(int a) 相同，属于重复定义；B 的参数个数不同，构成重载。","d":"base"},{"id":"java-4-03","ch":"第4章 方法与递归","k":"c","stem":"下列关于可变参数（varargs）的说法中，正确的是（ ）。","opts":[{"k":"A","t":"一个方法中可以有多个可变参数"},{"k":"B","t":"可变参数声明为 int... nums 时，调用方法必须至少传入一个 int 参数"},{"k":"C","t":"可变参数在方法内部会被当作单个 int 变量使用"},{"k":"D","t":"可变参数必须放在参数列表的最后，且一个方法最多只能有一个可变参数"}],"a":"D","e":"可变参数必须位于参数列表最后，一个方法最多只能有一个，D 对、A 错。调用时可传 0 个或多个实参，例如 add() 也合法，B 错。方法内部可变参数被当作数组处理（int... nums 等价于 int[] nums），C 错。","d":"base"},{"id":"java-4-04","ch":"第4章 方法与递归","k":"c","stem":"下列代码执行后，输出结果是（ ）。\npublic class Test {\n    static void change(int x) {\n        x = 100;\n    }\n    public static void main(String[] args) {\n        int a = 5;\n        change(a);\n        System.out.println(a);\n    }\n}","opts":[{"k":"A","t":"5"},{"k":"B","t":"100"},{"k":"C","t":"0"},{"k":"D","t":"编译错误"}],"a":"A","e":"Java 只有值传递。基本类型参数传递的是实参值的副本，方法内的形参 x 是另一个变量；x = 100 只修改形参，不影响 main 中的 a，因此输出 5。","d":"base"},{"id":"java-4-06","ch":"第4章 方法与递归","k":"c","stem":"关于 Java 局部变量的作用域，下列说法正确的是（ ）。","opts":[{"k":"A","t":"在 for 循环初始化部分声明的变量，循环结束后仍可在循环外使用"},{"k":"B","t":"在方法中定义的局部变量，其作用域从声明位置开始，到所在代码块结束为止"},{"k":"C","t":"局部变量与成员变量同名时，局部变量会遮蔽成员变量，且无法再访问成员变量"},{"k":"D","t":"局部变量可以不加初始化直接使用，其值默认为 0"}],"a":"B","e":"局部变量的作用域从声明处开始，到声明所在的代码块（{ }）结束，B 对。for 初始化部分声明的变量只在该 for 循环内有效，A 错。局部变量与成员变量同名时，局部变量优先，但仍可在实例方法中用 this.成员名 访问成员变量（静态成员可用类名访问），C 错。局部变量不会自动初始化，必须赋值后才能使用，D 错；只有成员变量和数组元素有默认值。","d":"base"},{"id":"java-4-91","ch":"第4章 方法与递归","k":"j","stem":"方法重载要求方法名相同，参数列表不同。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"重载看方法名和参数列表（参数类型、个数、顺序）；返回类型和访问权限不同不能单独构成重载。","d":"base"},{"id":"java-4-92","ch":"第4章 方法与递归","k":"j","stem":"Java 方法参数传递是值传递；传递对象时传递的是对象引用的副本。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"Java 没有“引用传递”参数。传递对象时，复制的是引用值；方法内可以通过它修改对象内容，但方法内重新赋值不影响调用方的引用。","d":"base"},{"id":"java-4-07","ch":"第4章 方法与递归","k":"f","stem":"Java 入口方法 main 必须用 ______ 修饰符声明，才能由 JVM 在不创建对象的情况下调用；在 static 方法中不能直接使用 ______ 关键字引用当前对象。","a_text":"static；this","e":"main 方法签名是 public static void main(String[] args)，static 表示方法属于类，JVM 无需创建对象即可调用。static 方法中没有隐式的 this 参数，不能使用 this/super，也不能直接访问实例成员；访问实例成员需要先创建对象。","d":"base"},{"id":"java-4-08","ch":"第4章 方法与递归","k":"f","stem":"一个递归方法如果没有 ______（基例），递归将无法结束，最终抛出 ______ 错误；方法的调用信息保存在 ______ 中，每次调用对应一个栈帧。","a_text":"递归出口；StackOverflowError；调用栈","e":"递归必须包含递归出口（终止条件）和逐步逼近出口的递归调用，否则会无限递归。每次方法调用都会在 JVM 的调用栈（虚拟机栈）中压入一个栈帧；递归过深导致栈空间耗尽时，抛出 StackOverflowError（错误，不是普通异常）。","d":"base"},{"id":"java-4-09","ch":"第4章 方法与递归","k":"b","stem":"请结合基本类型参数和对象引用参数，说明 Java 方法参数传递的机制（重点说明对象引用是否也是值传递）。","a_text":"Java 中所有方法参数都是值传递。基本类型参数传递的是实参值的副本，方法内修改形参不影响实参。对象引用参数传递的是引用（地址）值的副本，副本与实参指向同一个对象，因此通过形参修改对象的属性会影响原对象；但如果在方法内把形参重新赋值指向新对象，不会改变实参所指向的对象。因此对象引用同样是值传递，而不是引用传递。","e":"常见误解是把“能通过形参修改对象属性”当成引用传递；关键在于形参只是实参引用的副本。方法内重新赋值形参（b = new Box()）只改变副本的指向；只有通过副本操作同一对象（b.value = 10）才会影响原对象。","d":"base"},{"id":"java-4-10","ch":"第4章 方法与递归","k":"b","stem":"简述 static 方法的特点，并说明为什么 main 方法必须声明为 static。","a_text":"static 方法属于类，不依赖对象，可通过“类名.方法名”直接调用；static 方法中不能使用 this 和 super，不能直接访问实例变量和实例方法，只能直接访问 static 成员；访问实例成员需先创建对象。实例方法必须通过对象调用，可直接访问实例成员和静态成员。main 方法是 JVM 启动程序时的入口，JVM 调用它时还没有创建任何对象，因此 main 必须声明为 static，才能由 JVM 通过类直接调用；标准签名为 public static void main(String[] args)。","e":"main 的 public 保证 JVM 可访问，static 保证无需对象即可调用，void 表示无返回值。static 方法可以被对象调用，但推荐用类名调用；static 方法不能被重写，子类中的同名 static 方法只是隐藏父类方法。","d":"base"},{"id":"java-4-11","ch":"第4章 方法与递归","k":"calc","stem":"写出下列代码的输出结果，并简述方法调用过程：\npublic class Test {\n    static int sum(int n) {\n        return n == 0 ? 0 : n + sum(n - 1);\n    }\n    public static void main(String[] args) {\n        System.out.println(sum(4));\n    }\n}","a_text":"输出：10。调用过程：sum(4) = 4 + sum(3)，sum(3) = 3 + sum(2)，sum(2) = 2 + sum(1)，sum(1) = 1 + sum(0)；sum(0) 满足 n == 0，递归出口返回 0。随后逐层返回：sum(1) = 1、sum(2) = 3、sum(3) = 6、sum(4) = 10，所以输出 10。","e":"递归先不断调用自身，直到递归出口，再沿调用栈逐层返回结果。调用栈中依次保存 sum(4)、sum(3)、sum(2)、sum(1)、sum(0) 的栈帧；如果没有 n == 0 的递归出口，会一直递归并最终抛出 StackOverflowError。","d":"base"},{"id":"java-5-01","ch":"第5章 字符串与常用类","k":"c","stem":"以下代码的输出是？\nString a = \"java\";\nString b = \"java\";\nString c = new String(\"java\");\nString d = c.intern();\nSystem.out.println((a == b) + \" \" + (a == c) + \" \" + (a == d));","opts":[{"k":"A","t":"true false true"},{"k":"B","t":"true true false"},{"k":"C","t":"false false true"},{"k":"D","t":"true false false"}],"a":"A","e":"字面量 \"java\" 来自字符串常量池，a 与 b 指向同一对象，故 a == b 为 true；new String(\"java\") 会在堆中创建新对象，a == c 为 false；c.intern() 返回常量池中的规范实例，a == d 为 true。== 比较的是引用是否指向同一对象。","d":"base"},{"id":"java-5-02","ch":"第5章 字符串与常用类","k":"c","stem":"以下代码的输出是？\nString s = \"  Hello.java  \";\nString t = s.trim();\nSystem.out.println(t.substring(0, 5) + t.indexOf('.') + t.replace(\".java\", \".class\"));","opts":[{"k":"A","t":"Hello5Hello.class"},{"k":"B","t":"Hello.java5Hello.class"},{"k":"C","t":"Hello5Hello.java"},{"k":"D","t":"Hello5.class"}],"a":"A","e":"trim() 去掉首尾空格得到 \"Hello.java\"；substring(0, 5) 取下标 0～4 的子串 \"Hello\"（结束下标不包含）；indexOf('.') 返回 5；replace 返回替换后的新字符串 \"Hello.class\"。字符串拼接后为 \"Hello5Hello.class\"。","d":"base"},{"id":"java-5-03","ch":"第5章 字符串与常用类","k":"c","stem":"关于包装类与自动装箱、自动拆箱，下列说法正确的是？","opts":[{"k":"A","t":"自动装箱是把基本类型转换为包装类，如 Integer i = 10; 编译后会调用 Integer.valueOf(10)"},{"k":"B","t":"自动拆箱时若包装类对象为 null，会得到 0 而不会抛出异常"},{"k":"C","t":"两个 Integer 对象使用 == 比较时，比较的是它们包装的数值"},{"k":"D","t":"int 是基本类型，可以直接调用 toString() 方法而无需包装类"}],"a":"A","e":"自动装箱由编译器插入 valueOf 调用；自动拆箱调用 intValue 等方法，包装类为 null 时会抛出 NullPointerException。两个 Integer 的 == 比较引用，不是数值；基本类型没有方法，需通过包装类或 String.valueOf 转换。","d":"base"},{"id":"java-5-05","ch":"第5章 字符串与常用类","k":"c","stem":"关于 Object 类的 equals、hashCode 和 toString 方法，下列说法正确的是？","opts":[{"k":"A","t":"Object 的 equals 默认比较是否为同一对象；重写 equals 时通常必须同时重写 hashCode，以保持二者的一致性契约"},{"k":"B","t":"两个对象 equals 返回 true，则它们的 hashCode 可以不同"},{"k":"C","t":"Object 的 toString 默认返回“类名@哈希值”，其中的哈希值就是对象的真实内存地址"},{"k":"D","t":"所有类都必须显式重写 toString，否则不能调用 toString"}],"a":"A","e":"Object.equals 默认等价于 ==，即比较对象身份；Java 契约要求 equals 为 true 的两个对象 hashCode 必须相同，所以重写 equals 通常要重写 hashCode。默认 toString 返回“类名@十六进制哈希值”，该值通常由 identity hash 生成，不等同于真实内存地址；所有类都继承了 Object.toString，无需强制重写。","d":"base"},{"id":"java-5-06","ch":"第5章 字符串与常用类","k":"c","stem":"以下代码的输出是？\nSystem.out.println(Math.abs(-3.5) + Math.floor(2.6) + Math.round(2.5) + Math.max(1, 4));","opts":[{"k":"A","t":"12.5"},{"k":"B","t":"12"},{"k":"C","t":"13"},{"k":"D","t":"11.5"}],"a":"A","e":"Math.abs(-3.5) 为 3.5，Math.floor(2.6) 为 2.0，Math.round(2.5) 为 3，Math.max(1, 4) 为 4。相加得到 double 类型的 12.5；Math.floor 返回 double，Math.round 返回 long，混算时按 double 输出。","d":"base"},{"id":"java-5-07","ch":"第5章 字符串与常用类","k":"c","stem":"关于 java.util.Random，下列说法正确的是？","opts":[{"k":"A","t":"用相同种子（如 new Random(100)）创建的两个 Random 对象，在调用顺序相同时会产生相同的随机数序列"},{"k":"B","t":"nextInt(10) 返回 0～10 的整数，包含 10"},{"k":"C","t":"Math.random() 返回 0～1 的 double，包含 1"},{"k":"D","t":"Random 的实例是线程安全的，因此多线程下比 ThreadLocalRandom 更推荐共享使用"}],"a":"A","e":"Random 的伪随机序列由种子决定，相同种子和调用顺序可复现；nextInt(bound) 的范围是 [0, bound)，不含上界；Math.random() 的范围是 [0.0, 1.0)，不含 1.0。Random 是线程安全的，但共享实例会有竞争，多线程中通常优先 ThreadLocalRandom。","d":"base"},{"id":"java-5-91","ch":"第5章 字符串与常用类","k":"j","stem":"String 对象一旦创建，其内容就不可改变。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"String 的内部字符数组是 final 的，字符串方法返回的是新对象；频繁修改应使用 StringBuilder/StringBuffer。","d":"base"},{"id":"java-5-92","ch":"第5章 字符串与常用类","k":"j","stem":"使用 == 比较两个 String 对象，一定等价于比较它们的字符串内容。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"== 比较的是引用（是否为同一个对象）；比较字符串内容应使用 equals()。字符串常量池可能使部分 == 结果偶然为 true。","d":"base"},{"id":"java-5-93","ch":"第5章 字符串与常用类","k":"j","stem":"StringBuilder 是线程安全的，StringBuffer 不是线程安全的。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"正好相反：StringBuffer 的方法有同步，线程安全；StringBuilder 不同步，单线程性能更好。","d":"base"},{"id":"java-5-08","ch":"第5章 字符串与常用类","k":"f","stem":"要在多线程环境下安全地拼接字符串，并且需要频繁修改字符串内容，通常应优先使用 ____ 类（填一个类名）。","a_text":"StringBuffer","e":"StringBuffer 的方法带有同步，多线程共享实例时更安全；StringBuilder 不保证线程安全，但单线程下性能更好；String 不可变，每次拼接都会产生新对象。应根据是否需要线程安全在 StringBuffer 和 StringBuilder 之间选择。","d":"base"},{"id":"java-5-09","ch":"第5章 字符串与常用类","k":"f","stem":"System 类中，用于返回当前时间与 1970-01-01 00:00:00 UTC 之间毫秒差值的静态方法是 System.____()。","a_text":"currentTimeMillis","e":"System.currentTimeMillis() 返回 long 类型的毫秒时间戳；它测量的是从 Unix 纪元到现在的毫秒数，不是本地时间字符串。计算代码耗时更适合用 System.nanoTime()，因为它不受系统时钟调整影响。","d":"base"},{"id":"java-5-10","ch":"第5章 字符串与常用类","k":"b","stem":"简述 String 的不可变性及其带来的主要影响。","a_text":"String 对象一旦创建，其表示的字符序列就不能改变；调用 concat、replace、substring 等方法会返回新的 String 对象，而不是修改原对象。主要影响：字符串可以安全共享，适合作为 HashMap 的键，多线程读取时无需额外同步；相同字面量可复用字符串常量池中的对象；但频繁修改会产生大量临时对象，循环拼接时通常应改用 StringBuilder（多线程环境可用 StringBuffer）。","e":"不可变是 String 的核心设计，也是常量池和哈希缓存等特性的前提；注意“不可变”指对象对外可观察状态不能变，不是指引用不能被重新赋值。","d":"base"},{"id":"java-5-11","ch":"第5章 字符串与常用类","k":"b","stem":"Java 中 == 与 equals 有什么区别？比较字符串内容时应注意什么？","a_text":"== 是运算符：对基本类型比较数值，对引用类型比较是否指向同一个对象（地址）。equals 是 Object 类的方法，默认实现与 == 相同；String、Integer 等类重写了 equals，用来比较内容是否相等。比较字符串内容应调用 equals（或 Objects.equals 做空安全比较），不要用 ==。使用 == 对比字符串时，常量池中的字面量可能恰好相同，但 new String(...) 或运行时拼接会产生新对象，结果不可靠。","e":"equals 可以在子类中重写；调用时注意防止空指针，例如 \"java\".equals(s) 或 Objects.equals(a, b)。== 比较引用，null 判断也只能用 == 或 !=。","d":"base"},{"id":"java-5-13","ch":"第5章 字符串与常用类","k":"calc","stem":"写出下面代码的输出结果：\nStringBuilder sb = new StringBuilder(\"Java\");\nsb.append(8).append('-').insert(0, \"学\").deleteCharAt(sb.length() - 1);\nSystem.out.println(sb);\nSystem.out.println(sb.length());","a_text":"学Java8\n6","e":"依次执行：\"Java\" → \"Java8\" → \"Java8-\" → \"学Java8-\"；此时长度为 7，deleteCharAt(6) 删除最后的 '-'，得到 \"学Java8\"。第一行输出该字符串；\"学\"、\"J\"、\"a\"、\"v\"、\"a\"、\"8\" 共 6 个字符，所以第二行输出 6。append/insert/deleteCharAt 都返回 this，支持链式调用。","d":"base"},{"id":"java-5-14","ch":"第5章 字符串与常用类","k":"calc","stem":"写出下面代码的输出结果：\nLocalDate d = LocalDate.of(2024, 2, 28);\nd = d.plusDays(2);\nSystem.out.println(d);\nSystem.out.println(d.getDayOfWeek());","a_text":"2024-03-01\nFRIDAY","e":"LocalDate 是不可变类，plusDays 返回新对象；2024 年是闰年，2 月有 29 天，2 月 28 日加 2 天为 3 月 1 日。LocalDate.toString() 输出 ISO 格式 2024-03-01；getDayOfWeek() 返回 DayOfWeek.FRIDAY，println 默认调用其名称，输出 FRIDAY。相比可变的 Date/Calendar 和线程不安全的 SimpleDateFormat，java.time 更适合现代代码。","d":"base"},{"id":"java-6-01","ch":"第6章 面向对象基础","k":"c","stem":"关于构造方法，下列说法正确的是？","opts":[{"k":"A","t":"构造方法名必须与类名相同，且不能声明返回值类型（连 void 也不能写）"},{"k":"B","t":"构造方法可以声明 void 返回值类型，但只能写 void"},{"k":"C","t":"如果类中只定义了有参构造方法，编译器仍会自动生成无参构造方法"},{"k":"D","t":"一个类只能有一个构造方法，不能重载"}],"a":"A","e":"构造方法是创建对象时初始化对象的特殊方法，名称必须与类名一致且没有返回值类型；一旦显式声明了任何构造方法，编译器就不再自动生成默认无参构造方法；构造方法可以重载。若写成 void 类名(...)，它就变成普通方法而不是构造方法。","d":"base"},{"id":"java-6-02","ch":"第6章 面向对象基础","k":"c","stem":"关于 Java 的访问权限修饰符，下列说法正确的是？","opts":[{"k":"A","t":"private 修饰的成员只能在本类中访问"},{"k":"B","t":"默认（不写修饰符）的成员可以被不同包中的子类访问"},{"k":"C","t":"protected 修饰的成员只能被本类及其子类访问，与是否同包无关"},{"k":"D","t":"public 修饰的成员只能被本类访问"}],"a":"A","e":"访问范围从小到大为 private（本类）< 默认/包访问（同包）< protected（同包及不同包的子类）< public（所有位置）。默认权限没有跨包访问能力；protected 在同包内也可访问，跨包时通常只能通过子类继承访问；public 对所有类开放。","d":"base"},{"id":"java-6-03","ch":"第6章 面向对象基础","k":"c","stem":"关于 static 成员，下列说法正确的是？","opts":[{"k":"A","t":"static 方法可以直接访问本类的实例变量和实例方法"},{"k":"B","t":"static 成员属于类，被该类的所有对象共享，可以通过类名调用"},{"k":"C","t":"在方法内部可以声明 static 局部变量"},{"k":"D","t":"static 方法中可以使用 this 和 super 关键字"}],"a":"B","e":"static 成员在类加载时初始化，属于类而不是某个对象，所有实例共享同一份；可通过类名调用。static 方法没有隐式的 this，不能直接访问实例成员，也不能使用 this/super，但可通过对象引用访问实例成员。Java 不允许在方法内声明 static 局部变量（static 块是类初始化块，与局部变量不同）。","d":"base"},{"id":"java-6-04","ch":"第6章 面向对象基础","k":"c","stem":"关于 final 关键字，下列说法正确的是？","opts":[{"k":"A","t":"final 修饰的类不能被继承，final 修饰的方法不能被重写"},{"k":"B","t":"final 修饰的成员变量可以在构造方法中被反复重新赋值"},{"k":"C","t":"final 修饰的方法不能被重载"},{"k":"D","t":"final 修饰引用类型变量后，该变量所指向对象的内容也不能修改"}],"a":"A","e":"final 类不可被继承（如 String），final 方法不可被重写，但可以被重载；final 变量只能赋值一次（空白 final 可在构造方法或初始化块中赋值一次），不能反复改写。final 引用只是不能重新指向其他对象，对象内部的可变状态仍可修改。","d":"base"},{"id":"java-6-07","ch":"第6章 面向对象基础","k":"c","stem":"关于 Java 垃圾回收（GC），下列说法正确的是？","opts":[{"k":"A","t":"调用 System.gc() 会立即强制执行一次垃圾回收，并保证回收所有不可达对象"},{"k":"B","t":"垃圾回收器会自动回收不再可达对象所占的内存；System.gc() 只是建议，不保证立即执行"},{"k":"C","t":"对象引用被置为 null 后，该对象会立刻被回收，finalize() 一定会被执行"},{"k":"D","t":"一个对象只要曾经被引用过，就永远不会被回收"}],"a":"B","e":"JVM 的垃圾回收器通过可达性分析等机制自动回收不可达对象，程序员无法精确控制回收时机。System.gc() 只是向 JVM 提出执行 GC 的建议，不保证马上执行。引用置 null 只是使对象可能变得不可达，何时回收由 GC 决定；finalize() 不保证被调用，且在 Java 9 起已被废弃。对象曾经被引用不影响其之后被回收。","d":"base"},{"id":"java-6-91","ch":"第6章 面向对象基础","k":"j","stem":"构造方法没有返回值类型，也不能用 void 声明。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"构造方法名与类名相同，没有返回值类型；如果写了 void，它就变成普通方法，不再能以构造方法方式使用。","d":"base"},{"id":"java-6-92","ch":"第6章 面向对象基础","k":"j","stem":"static 方法可以直接访问本类的非 static 成员变量。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"static 方法属于类，不依赖对象；访问实例变量必须先有对象，或通过对象引用访问。","d":"base"},{"id":"java-6-93","ch":"第6章 面向对象基础","k":"j","stem":"final 修饰的类不能被继承，final 修饰的方法不能被重写。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"final 类不能被继承；final 方法不能被子类重写；final 变量只能赋值一次。","d":"base"},{"id":"java-6-94","ch":"第6章 面向对象基础","k":"j","stem":"Java 中面向对象的三大特征是封装、继承、多态。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"面向对象的三大特征通常指封装、继承、多态；有的教材把抽象也列入，形成四大特征。","d":"base"},{"id":"java-6-95","ch":"第6章 面向对象基础","k":"j","stem":"抽象类不能实例化，但可以有构造方法。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"抽象类不能通过 new 直接创建对象，但它的构造方法会在子类对象创建时被调用，用于初始化父类部分。","d":"base"},{"id":"java-6-08","ch":"第6章 面向对象基础","k":"f","stem":"在构造方法中调用本类的另一个构造方法，必须使用关键字 ____，且该语句必须位于构造方法的第一行。","a_text":"this","e":"使用 this(...) 可以在构造方法之间进行链式调用，且必须是构造方法的第一条语句。this 还可用于区分同名的成员变量和参数，如 this.name = name；static 方法和 static 块中不能使用 this。","d":"base"},{"id":"java-6-09","ch":"第6章 面向对象基础","k":"f","stem":"Java 源文件中用于声明当前类所属包的关键字是 ____；若要使用其他包中的类，通常使用 ____ 关键字导入。","a_text":"package；import","e":"package 语句声明当前类所在包，必须位于源文件顶部（注释之外的首个语句）；import 用于引入其他包中的类或静态成员，import static 可导入静态成员。注意 package 声明的是当前文件所属包，不会自动导入其他类。","d":"base"},{"id":"java-6-14","ch":"第6章 面向对象基础","k":"f","stem":"面向对象的三大特征是封装、____ 和 ____。","a_text":"继承；多态","e":"面向对象的三大特征通常指封装、继承、多态；有的教材把抽象也列入，形成四大特征。","d":"base"},{"id":"java-6-10","ch":"第6章 面向对象基础","k":"b","stem":"什么是封装？Java 中如何实现封装？","a_text":"封装是面向对象的三大特征之一，指把对象的属性（状态）和行为（方法）结合为一个整体，隐藏内部实现细节，只通过公开的接口与外部交互。Java 中通过访问权限修饰符实现：通常把成员变量声明为 private，提供 public 的 getter/setter 进行受控访问，并可在方法中校验数据；类、方法等也可根据需要选择 public、protected、默认或 private。封装能保护数据合法性、减少耦合、使内部实现变化不影响调用方。","e":"封装不等于把所有成员都设为 private，而是“隐藏实现、暴露必要接口”；getter/setter 中可加入校验逻辑，避免外部直接破坏对象状态。","d":"base"},{"id":"java-6-11","ch":"第6章 面向对象基础","k":"b","stem":"什么是类与对象？它们之间是什么关系？","a_text":"类是对某一类事物共有的属性和行为的抽象描述，是创建对象的模板；对象是类的一个具体实例，拥有自己的状态。关系：类是对象的抽象，对象是类的具体化；通常先定义类，再通过 new 调用构造方法创建对象。创建对象时会为对象分配内存、初始化成员变量、执行实例初始化块和构造方法；一个类可以创建多个对象，实例成员各自独立，static 成员由所有对象共享。","e":"类是类型，对象是实例。对象创建过程涉及类加载与初始化（首次使用类时执行静态初始化）、实例成员初始化、实例初始化块、构造方法；这些顺序也是常见考点。","d":"base"},{"id":"java-6-13","ch":"第6章 面向对象基础","k":"b","stem":"什么是面向对象？面向对象的三大特征是什么？","a_text":"面向对象（OOP）是一种以对象为中心的编程思想：把数据和操作数据的方法封装为对象，以类作为对象的模板，通过封装、继承、多态等机制组织程序，强调代码复用、可扩展性和可维护性。\n面向对象的三大特征是：\n① 封装：隐藏对象的内部实现细节，只暴露必要的接口；\n② 继承：子类复用并扩展父类的属性和方法；\n③ 多态：同一个父类引用指向不同的子类对象时，调用被重写的方法会表现出不同行为。\n有的教材把“抽象”也列为面向对象的特征之一，形成四大特征。","e":"答题时先给定义，再分别解释封装、继承、多态，并各带一句说明。不要只写“面向对象就是使用类和对象”。","d":"base"},{"id":"java-7-01","ch":"第7章 继承、多态与接口","k":"c","stem":"关于 Java 的继承，下列说法正确的是？","opts":[{"k":"A","t":"Java 中类支持单继承，一个类只能有一个直接父类，但可以通过实现多个接口扩展功能"},{"k":"B","t":"子类可以继承父类所有成员，包括父类的 private 成员"},{"k":"C","t":"子类继承父类后，父类的构造方法也会被继承"},{"k":"D","t":"使用 final 修饰的类可以作为父类被继承"}],"a":"A","e":"Java 中类只能 extends 一个直接父类，但类可以实现多个接口。父类的 private 成员不会被子类继承（虽然对象内存中可能包含父类字段，但子类无法直接访问）；构造方法不是成员方法，不能被继承，子类通过 super 调用父类构造方法。final 类不能被继承。","d":"base"},{"id":"java-7-02","ch":"第7章 继承、多态与接口","k":"c","stem":"关于抽象类，下列说法正确的是？","opts":[{"k":"A","t":"抽象类不能有构造方法，也不能包含普通方法"},{"k":"B","t":"抽象类可以有构造方法、普通方法和抽象方法，也可以一个抽象方法都没有"},{"k":"C","t":"抽象方法可以同时使用 abstract 和 private 修饰"},{"k":"D","t":"抽象类可以直接用 new 创建对象，只要在创建时重写抽象方法即可"}],"a":"B","e":"抽象类用 abstract 修饰，不能直接实例化，但可以有构造方法供子类调用；可以包含普通成员变量、普通方法和抽象方法，也可以没有抽象方法。抽象方法没有方法体，不能是 private、static 或 final（否则无法被子类实现）。new 抽象类() 编译不通过；使用匿名内部类 new 抽象类() { ... } 是创建其匿名子类实例，不是直接实例化抽象类。","d":"base"},{"id":"java-7-04","ch":"第7章 继承、多态与接口","k":"c","stem":"以下代码中，Animal a = new Dog(); 之后，下列说法正确的是？\nclass Animal {\n    void speak() { System.out.println(\"animal\"); }\n}\nclass Dog extends Animal {\n    @Override void speak() { System.out.println(\"dog\"); }\n    void fetch() { System.out.println(\"fetch\"); }\n}\nclass Test {\n    public static void main(String[] args) {\n        Animal a = new Dog();\n        // 以下哪项正确？\n    }\n}","opts":[{"k":"A","t":"a.speak() 输出 animal，a.fetch() 可以编译通过"},{"k":"B","t":"a.speak() 输出 dog，a.fetch() 可以编译通过"},{"k":"C","t":"a.speak() 输出 dog，a.fetch() 不能编译通过"},{"k":"D","t":"a.speak() 输出 animal，a.fetch() 不能编译通过"}],"a":"C","e":"Animal a = new Dog() 是向上转型。编译期看引用类型 Animal：Animal 中没有 fetch()，所以 a.fetch() 编译失败；要调用 fetch() 必须先向下转型并检查类型。运行期看实际对象 Dog：speak() 被重写，动态绑定调用 Dog.speak()，输出 dog。字段不具有这种多态性，但方法具有动态分派。","d":"base"},{"id":"java-7-05","ch":"第7章 继承、多态与接口","k":"c","stem":"已知 Animal a 可能为 null、Dog 或 Cat 实例，以下哪段代码能够安全地向下转型为 Dog 并调用 Dog 特有的 fetch() 方法？","opts":[{"k":"A","t":"Dog d = (Dog) a; d.fetch();"},{"k":"B","t":"if (a instanceof Dog) { Dog d = (Dog) a; d.fetch(); }"},{"k":"C","t":"if (a != null) { Dog d = (Dog) a; d.fetch(); }"},{"k":"D","t":"Dog d = a; d.fetch();"}],"a":"B","e":"向下转型前应先用 instanceof 判断运行期类型；a instanceof Dog 在 a 为 null 时返回 false，为 Dog 时返回 true。A 在 a 为 Cat 时抛 ClassCastException，在 a 为 null 时调用 fetch 会抛 NullPointerException；C 只排除了 null，仍有 Cat 转型失败风险；D 是父类引用直接赋给子类变量，缺少强制类型转换，编译失败。Java 16+ 也可用模式匹配 instanceof Dog d，但本题按传统写法。","d":"base"},{"id":"java-7-06","ch":"第7章 继承、多态与接口","k":"c","stem":"关于 final 修饰类和方法，下列说法正确的是？","opts":[{"k":"A","t":"final 类可以被继承，但 final 方法不能被重写"},{"k":"B","t":"final 方法可以被重写，只要参数列表不同"},{"k":"C","t":"final 类不能被继承；final 方法不能被重写，但可以被重载"},{"k":"D","t":"final 类中的所有方法都自动成为 final 方法"}],"a":"C","e":"final 类不能被继承（如 String）；final 方法不能被重写，但可以重载（参数列表不同就是新方法）。final 类中的方法由于没有子类，效果上不会被重写，但并不会自动获得 final 修饰符；final 类也可以有普通方法供自身使用。","d":"base"},{"id":"java-7-07","ch":"第7章 继承、多态与接口","k":"c","stem":"关于 Java 的 Object 类，下列说法正确的是？","opts":[{"k":"A","t":"Object 是所有类的直接或间接父类；类如果没有显式写 extends，就默认继承 Object"},{"k":"B","t":"Object 的 getClass() 方法可以被重写，以返回自定义的类名"},{"k":"C","t":"Object 类中所有方法都是 final 的"},{"k":"D","t":"接口也显式继承 Object 类，因此接口可以定义构造方法"}],"a":"A","e":"Object 是类继承体系的根，所有类直接或间接继承它；接口并不显式继承 Object，接口也不能定义构造方法。getClass() 是 final 方法，返回对象运行期所属的 Class 对象，不能重写；Object 中只有部分方法（如 getClass、wait、notify 等）是 final，equals、hashCode、toString 等可以被重写。","d":"base"},{"id":"java-7-08","ch":"第7章 继承、多态与接口","k":"c","stem":"关于继承与组合，下列说法正确的是？","opts":[{"k":"A","t":"继承表示 has-a 关系，组合表示 is-a 关系"},{"k":"B","t":"组合通过将已有类的对象作为成员变量来复用功能，通常比继承耦合更低，是“组合优于继承”的体现"},{"k":"C","t":"Java 中一个类可以同时继承多个类，以提高代码复用"},{"k":"D","t":"继承会破坏封装，因此任何场景都不应使用继承"}],"a":"B","e":"继承表达 is-a（是一个）关系，子类继承父类的属性和方法；组合表达 has-a（有一个）关系，通过成员对象复用其功能。组合更灵活、耦合更低，常优先考虑；但继承仍是实现多态和真正 is-a 关系的合理手段。Java 类只支持单继承，接口可以多实现。","d":"base"},{"id":"java-7-91","ch":"第7章 继承、多态与接口","k":"j","stem":"Java 类支持多继承。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"Java 类只支持单继承；接口可以多继承/一个类可以实现多个接口，用来弥补类的单继承限制。","d":"base"},{"id":"java-7-92","ch":"第7章 继承、多态与接口","k":"j","stem":"子类重写父类方法时，访问权限不能比父类更严格。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"重写方法不能降低可见性，例如父类是 public，子类不能改成 protected/private；可以保持不变或放宽。","d":"base"},{"id":"java-7-93","ch":"第7章 继承、多态与接口","k":"j","stem":"父类引用指向子类对象时，可以直接调用子类新增的方法，不需要类型转换。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"编译期看引用类型，只能调用父类中声明的方法；调用子类新增的方法需要先向下转型。","d":"base"},{"id":"java-7-94","ch":"第7章 继承、多态与接口","k":"j","stem":"一个类可以实现多个接口，但只能继承一个类。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"Java 类单继承、接口多实现；接口本身也可以多继承接口。","d":"base"},{"id":"java-7-09","ch":"第7章 继承、多态与接口","k":"f","stem":"在子类中调用父类被重写的方法或访问父类成员时，使用关键字 ____；子类构造方法中调用父类构造方法也使用它。","a_text":"super","e":"super 用于在子类中访问父类成员：super.方法() 调用父类版本，super.字段 访问父类字段，super() 或 super(参数) 调用父类构造方法。super() 必须是子类构造方法的第一条语句；若未显式写 this(...) 或 super(...)，编译器会隐式插入 super()。","d":"base"},{"id":"java-7-10","ch":"第7章 继承、多态与接口","k":"f","stem":"Java 中类使用 ____ 关键字实现接口，并且一个类可以同时实现多个接口。","a_text":"implements","e":"类通过 implements 实现接口，多个接口用逗号分隔；接口之间通过 extends 可以继承多个接口。实现类必须实现接口中所有抽象方法（除非类本身是抽象类），接口的 default 方法可直接继承或重写，static 方法则通过接口名调用。","d":"base"},{"id":"java-7-11","ch":"第7章 继承、多态与接口","k":"b","stem":"方法重写（override）和方法重载（overload）有什么区别？","a_text":"重写发生在子类与父类之间：方法名和参数列表必须相同，返回类型可以协变（Java 5+ 允许子类返回更具体的类型），访问权限不能比父类更严格，不能抛出更宽泛的受检异常；运行期根据实际对象动态绑定，是运行时多态的基础。重载发生在同一个类或继承链中：方法名相同而参数列表不同（类型、个数或顺序不同），与返回类型和访问权限无关；编译期根据实参选择具体方法，属于静态多态。private、static、final 方法不能被重写。","e":"常见易错点：仅返回类型不同不能构成重载；重写时访问权限不能缩小；@Override 注解可以让编译器帮助检查是否真正重写了父类方法。","d":"base"},{"id":"java-7-12","ch":"第7章 继承、多态与接口","k":"b","stem":"接口与抽象类有哪些主要区别？各自适合什么场景？","a_text":"抽象类是类，可以有构造方法、实例字段、普通方法和抽象方法，成员可使用不同访问权限；一个类只能继承一个抽象类，体现 is-a 关系，适合共享状态和复用实现（模板方法等）。接口在 Java 8 前主要包含 public static final 常量和 public abstract 方法；Java 8 增加了 default/static 方法，Java 9 增加了 private 方法；接口不能有构造方法和实例字段，方法默认 public，类可以 implements 多个接口，体现行为契约。需要代码复用和共享状态时用抽象类，需要定义行为规范、多实现和解耦时用接口。","e":"接口的 default 方法不改变接口“无实例状态”的本质，也不能用来声明构造方法；抽象类可以有抽象方法也可以没有。Java 8/9 的版本差异要区分清楚。","d":"base"},{"id":"java-7-14","ch":"第7章 继承、多态与接口","k":"calc","stem":"写出下面程序的输出：\nclass A {\n    A() { System.out.print(\"A\"); }\n    void show() { System.out.print(\"a\"); }\n}\nclass B extends A {\n    B() { super(); System.out.print(\"B\"); }\n    @Override void show() { super.show(); System.out.print(\"b\"); }\n}\npublic class Test {\n    public static void main(String[] args) {\n        new B().show();\n    }\n}","a_text":"ABab","e":"创建 B 对象时先调用 A 构造方法输出 A，再执行 B 构造方法输出 B；调用 show() 时动态绑定到 B.show()，其中 super.show() 调用 A.show() 输出 a，随后输出 b。因此结果为 ABab。注意 super()/super.方法() 只在 B 类内部可见，外部仍通过 B 对象调用重写后的方法。","d":"base"},{"id":"java-8-01","ch":"第8章 异常处理","k":"c","stem":"关于 Java 的异常体系，下列说法正确的是？","opts":[{"k":"A","t":"Throwable 的直接子类包括 Error 和 Exception；Exception 中又包含受检异常和 RuntimeException 等"},{"k":"B","t":"所有异常都必须在编译时被 catch，否则程序无法编译"},{"k":"C","t":"Error 和 Exception 都继承自 Throwable，Error 通常也需要用 catch 处理"},{"k":"D","t":"RuntimeException 是受检异常，必须显式捕获或声明"}],"a":"A","e":"Throwable 位于异常体系顶层，直接子类为 Error 和 Exception。Exception 下的 RuntimeException 及其子类是非受检异常；其他 Exception 子类通常是受检异常，必须捕获或用 throws 声明。Error 表示严重错误（如 OutOfMemoryError），通常不应由程序捕获处理。","d":"base"},{"id":"java-8-02","ch":"第8章 异常处理","k":"c","stem":"下列异常中，属于受检异常（checked exception）的是？","opts":[{"k":"A","t":"NullPointerException"},{"k":"B","t":"ArrayIndexOutOfBoundsException"},{"k":"C","t":"IOException"},{"k":"D","t":"ArithmeticException"}],"a":"C","e":"IOException 继承自 Exception 且不是 RuntimeException 的子类，属于受检异常，编译器强制要求捕获或声明。NullPointerException、ArrayIndexOutOfBoundsException、ArithmeticException 都是 RuntimeException 的子类，属于非受检异常，编译器不强制处理。","d":"base"},{"id":"java-8-03","ch":"第8章 异常处理","k":"c","stem":"关于 Error 与 Exception，下列说法正确的是？","opts":[{"k":"A","t":"Error 表示程序通常无法处理的严重问题，如 OutOfMemoryError；Exception 表示程序可以处理的异常情况"},{"k":"B","t":"Error 和 Exception 都需要在方法签名中用 throws 声明"},{"k":"C","t":"OutOfMemoryError 属于受检异常，必须用 catch 捕获"},{"k":"D","t":"Exception 都是受检异常，RuntimeException 是 Error 的子类"}],"a":"A","e":"Error 和 Exception 都继承 Throwable，但 Error 通常表示 JVM 层面的严重错误（内存耗尽、栈溢出等），不要求程序捕获；Exception 表示程序层面的异常，其中 RuntimeException 及其子类是非受检异常，其余多数为受检异常。RuntimeException 继承 Exception，不是 Error。","d":"base"},{"id":"java-8-04","ch":"第8章 异常处理","k":"c","stem":"关于 try-with-resources（Java 7 引入），下列说法正确的是？","opts":[{"k":"A","t":"try 中声明的资源必须实现 java.lang.AutoCloseable（或 Closeable），try 块结束时自动调用 close()"},{"k":"B","t":"try 中声明的资源变量在 try 块结束后仍然可以在外部使用"},{"k":"C","t":"使用 try-with-resources 时不能同时编写 catch 或 finally 块"},{"k":"D","t":"只有文件输入输出流能使用该语法，其他资源不能使用"}],"a":"A","e":"try (Resource r = ...) 中的资源必须实现 AutoCloseable 或其子接口 Closeable；无论 try 正常结束还是异常退出，都会在离开时自动关闭资源，多个资源按声明顺序的逆序关闭。资源变量只在 try 块中可见；try-with-resources 仍可搭配 catch/finally。Java 9 还支持把已声明的 effectively final 变量作为资源。","d":"base"},{"id":"java-8-06","ch":"第8章 异常处理","k":"c","stem":"关于自定义异常，下列说法正确的是？","opts":[{"k":"A","t":"自定义异常类必须直接或间接继承 Throwable；若希望它是受检异常，通常继承 Exception"},{"k":"B","t":"自定义异常类必须继承 Error"},{"k":"C","t":"自定义异常不能使用 throw 抛出，只能用 throws 声明"},{"k":"D","t":"自定义异常类只能有一个无参构造方法，不能提供带消息的构造方法"}],"a":"A","e":"自定义受检异常通常继承 Exception，非受检异常通常继承 RuntimeException；二者都直接或间接继承 Throwable。自定义异常可以像普通类一样定义多个构造方法，例如接收 String message 并调用 super(message)。抛出异常使用 throw 语句，方法签名中声明可能抛出的异常使用 throws。","d":"base"},{"id":"java-8-07","ch":"第8章 异常处理","k":"c","stem":"下列异常与其常见触发场景对应错误的是？","opts":[{"k":"A","t":"NullPointerException —— 调用 null 引用的方法"},{"k":"B","t":"ArrayIndexOutOfBoundsException —— 访问数组时下标为负或越界"},{"k":"C","t":"ClassCastException —— 强制类型转换不兼容"},{"k":"D","t":"NumberFormatException —— 整数除法中除数为 0"}],"a":"D","e":"NumberFormatException 是解析非法数字字符串时抛出的异常，如 Integer.parseInt(\"abc\")；整数除以 0 抛出的是 ArithmeticException。其余对应正确：NPE 常见于访问 null 对象成员，数组越界抛出 ArrayIndexOutOfBoundsException，不兼容的强制转换抛出 ClassCastException。","d":"base"},{"id":"java-8-91","ch":"第8章 异常处理","k":"j","stem":"受检异常必须捕获或声明抛出。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"受检异常（除 RuntimeException 及其子类、Error 之外的 Exception 子类）由编译器强制处理，必须 try-catch 或 throws。","d":"base"},{"id":"java-8-92","ch":"第8章 异常处理","k":"j","stem":"finally 块在 try 块执行 return 后一定不会执行。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"finally 通常都会执行，即使 try 中 return；只有 JVM 退出（如 System.exit）等极端情况例外。","d":"base"},{"id":"java-8-93","ch":"第8章 异常处理","k":"j","stem":"Error 是 Exception 的子类。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"Error 和 Exception 都直接继承 Throwable，是兄弟关系；Error 表示严重错误，通常不应捕获。","d":"base"},{"id":"java-8-08","ch":"第8章 异常处理","k":"f","stem":"无论 try 块是否发生异常，通常都会执行的代码块是 ____ 块（填关键字）。","a_text":"finally","e":"finally 块常用来释放资源等收尾操作，无论 try 块正常完成还是抛出异常，通常都会执行；即使 try 或 catch 中有 return/break/continue，finally 也会在返回或跳转前执行（极端情况如 System.exit(0) 导致 JVM 退出、线程被终止等除外）。如果 finally 自身也 return，会覆盖 try/catch 中的 return 值。","d":"base"},{"id":"java-8-09","ch":"第8章 异常处理","k":"b","stem":"受检异常和非受检异常有什么区别？分别举例说明。","a_text":"受检异常（checked exception）是 Exception 中除 RuntimeException 及其子类之外的异常，如 IOException、SQLException、ClassNotFoundException。编译器要求程序必须处理：要么用 try-catch 捕获，要么在方法上用 throws 声明，否则编译失败。非受检异常（unchecked exception）是 RuntimeException 及其子类，如 NullPointerException、ArrayIndexOutOfBoundsException、ArithmeticException；编译器不强制捕获或声明。Error 也不受编译器强制处理，但它属于严重错误，通常不应由程序捕获。","e":"判断受检异常看继承关系：RuntimeException 及其子类为非受检，Error 也不受检；其余 Exception 子类为受检异常。受检异常由编译器在编译期检查。","d":"base"},{"id":"java-8-10","ch":"第8章 异常处理","k":"b","stem":"throw 和 throws 有什么区别？","a_text":"throw 是语句，用于在方法体内主动抛出一个异常对象，例如 throw new IllegalArgumentException(\"x\"); 一次只能抛出一个异常。throws 用在方法或构造方法的声明后，用于声明该方法可能抛出的异常类型，可以列出多个，例如 void f() throws IOException, SQLException；它只是声明，本身并不会抛出异常。方法体抛出的受检异常如果不在方法内捕获，就必须通过 throws 声明，交由调用者处理。","e":"throw 后跟异常实例，throws 后跟异常类名；运行时异常和 Error 可以不声明。调用一个声明了受检异常的方法时，调用者仍需要捕获或继续声明。","d":"base"},{"id":"java-8-12","ch":"第8章 异常处理","k":"calc","stem":"写出下面程序的输出：\nclass MyException extends Exception {\n    MyException(String msg) { super(msg); }\n}\npublic class Test {\n    static void check(int n) throws MyException {\n        if (n < 0) throw new MyException(\"负数\");\n    }\n    public static void main(String[] args) {\n        try {\n            check(-1);\n            System.out.print(\"A\");\n        } catch (MyException e) {\n            System.out.println(e.getMessage());\n        } finally {\n            System.out.print(\"B\");\n        }\n    }\n}","a_text":"负数\nB","e":"MyException 继承 Exception，是自定义受检异常；check(-1) 通过 throw 抛出异常，因方法用 throws MyException 声明，异常传播给调用者 main。main 的 try 中 check(-1) 后的 System.out.print(\"A\") 不会执行，控制流进入 catch，输出 \"负数\" 并换行；随后 finally 执行，输出 B。因此结果为“负数”后换行再输出 B。","d":"base"},{"id":"java-9-01","ch":"第9章 集合框架","k":"c","stem":"在 Java 集合框架中，下面哪个接口不属于 Collection 体系的子接口？","opts":[{"k":"A","t":"List"},{"k":"B","t":"Set"},{"k":"C","t":"Queue"},{"k":"D","t":"Map"}],"a":"D","e":"Collection 是 List、Set、Queue 等接口的父接口，提供 add、remove、iterator 等单列集合操作；Map 以键值对（key-value）存储数据，是独立于 Collection 的顶层接口，因此 D 不属于 Collection 体系。","d":"base"},{"id":"java-9-02","ch":"第9章 集合框架","k":"c","stem":"某业务需要频繁在列表头部插入、删除元素，很少按索引随机访问。从性能角度考虑，应优先选择哪个实现类？","opts":[{"k":"A","t":"ArrayList"},{"k":"B","t":"LinkedList"},{"k":"C","t":"HashSet"},{"k":"D","t":"TreeMap"}],"a":"B","e":"ArrayList 基于动态数组，头部插入/删除需要移动后续元素；LinkedList 基于双向链表，头部增删只需修改指针，时间复杂度 O(1)，但它按索引访问需要从头或尾遍历，随机访问性能不如 ArrayList。","d":"base"},{"id":"java-9-03","ch":"第9章 集合框架","k":"c","stem":"HashSet 中已经存入元素 \"A\"，再执行 set.add(\"A\")（该元素的 hashCode 与 equals 一致），下列说法正确的是？","opts":[{"k":"A","t":"add 返回 true，集合大小加 1"},{"k":"B","t":"add 返回 false，集合大小不变"},{"k":"C","t":"add 返回 false，集合中出现两个 \"A\""},{"k":"D","t":"抛出 DuplicateElementException"}],"a":"B","e":"HashSet 底层基于 HashMap，元素作为 key，所有 value 共享同一个静态的 PRESENT 对象。add 时先比较 hashCode，再比较 equals，已存在则不插入并返回 false，所以集合大小不变。相同 hashCode 的不同元素会以链表/红黑树形式存储，但重复元素不会保存两份。","d":"base"},{"id":"java-9-06","ch":"第9章 集合框架","k":"c","stem":"以下代码执行结果是？\nList<String> list = Arrays.asList(\"a\", \"b\");\nlist.add(\"c\");\nSystem.out.println(list);","opts":[{"k":"A","t":"输出 [a, b, c]"},{"k":"B","t":"输出 [a, b]"},{"k":"C","t":"抛出 UnsupportedOperationException"},{"k":"D","t":"编译错误"}],"a":"C","e":"Arrays.asList 返回 Arrays 内部的固定大小列表，只支持 set 修改元素，不支持 add/remove，调用会抛出 UnsupportedOperationException。需要可变列表时可写 new ArrayList<>(Arrays.asList(...))。","d":"base"},{"id":"java-9-08","ch":"第9章 集合框架","k":"c","stem":"要得到一个线程安全的 List 包装对象，可以使用 Collections 工具类的哪个方法？","opts":[{"k":"A","t":"Collections.emptyList()"},{"k":"B","t":"Collections.synchronizedList(list)"},{"k":"C","t":"Collections.sort(list)"},{"k":"D","t":"Collections.copy(dest, src)"}],"a":"B","e":"Collections.synchronizedList 返回线程同步的 List 包装，但遍历时仍需要手动加锁；emptyList 返回不可变的空列表，sort 用于排序，copy 用于复制列表。并发场景也可使用 java.util.concurrent 包中的 CopyOnWriteArrayList。","d":"base"},{"id":"java-9-10","ch":"第9章 集合框架","k":"c","stem":"以下代码执行结果是？\nList<String> list = new ArrayList<>(Arrays.asList(\"a\", \"b\", \"c\"));\nfor (String s : list) {\n    if (\"a\".equals(s)) {\n        list.remove(s);\n    }\n}\nSystem.out.println(list);","opts":[{"k":"A","t":"[b, c]"},{"k":"B","t":"[a, b, c]"},{"k":"C","t":"抛出 ConcurrentModificationException"},{"k":"D","t":"编译错误"}],"a":"C","e":"for-each 底层使用集合的迭代器。第一次 next() 取出 \"a\" 后，循环体里直接调用 list.remove 会修改集合的 modCount，但迭代器并不知道；下一次 next() 发现 expectedModCount 不一致，抛出 ConcurrentModificationException（fail-fast 机制）。正确做法是在 Iterator 循环中使用 it.remove()。","d":"base"},{"id":"java-9-91","ch":"第9章 集合框架","k":"j","stem":"ArrayList 基于数组实现，LinkedList 基于双向链表实现。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"ArrayList 底层是动态数组，按索引访问快；LinkedList 底层是双向链表，头部增删快。","d":"base"},{"id":"java-9-92","ch":"第9章 集合框架","k":"j","stem":"HashMap 是线程安全的，Hashtable 不是线程安全的。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"HashMap 不是线程安全的；Hashtable 的方法有同步，是线程安全的，但性能较低。","d":"base"},{"id":"java-9-93","ch":"第9章 集合框架","k":"j","stem":"List 允许重复元素，Set 不允许重复元素。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"List 是有序可重复集合；Set 不保存重复元素，是否有序取决于具体实现（如 HashSet/LinkedHashSet/TreeSet）。","d":"base"},{"id":"java-9-11","ch":"第9章 集合框架","k":"f","stem":"HashSet 的底层实现是基于 ______，添加元素时以元素作为该结构的 ______ 存储，所有元素共享同一个静态的 PRESENT 对象。","a_text":"HashMap；key","e":"HashSet 内部维护一个 HashMap 实例，add(e) 实际调用 map.put(e, PRESENT)。元素的去重由 key 的 hashCode 和 equals 决定；HashSet 不允许重复元素，但不保证遍历顺序。","d":"base"},{"id":"java-9-12","ch":"第9章 集合框架","k":"f","stem":"HashMap 的默认初始容量是 ______，默认负载因子是 ______；当元素个数超过“容量 × 负载因子”时会触发扩容。","a_text":"16；0.75","e":"HashMap 默认初始容量为 16（始终保留为 2 的幂），默认负载因子 0.75，阈值 threshold = 16 × 0.75 = 12。元素个数超过阈值时进行扩容，容量变为原来的 2 倍，并重新分布元素。","d":"base"},{"id":"java-9-13","ch":"第9章 集合框架","k":"b","stem":"简述 ArrayList 与 LinkedList 的主要区别。","a_text":"ArrayList 底层是动态数组，内存连续，按索引随机访问为 O(1)，尾部追加快；中间或头部插入、删除需要移动元素，扩容时还要复制数组。LinkedList 底层是双向链表，按索引访问需要遍历，为 O(n)；在头部或已知节点位置插入、删除只需修改指针，但每个节点额外保存前后指针，内存开销更大。LinkedList 还实现了 Deque，可当队列/双端队列使用。","e":"两者都实现 List。按索引频繁访问选 ArrayList；头部频繁增删可选 LinkedList。实际开发中 ArrayList 使用更广泛，LinkedList 的随机访问慢是易错点。","d":"base"},{"id":"java-9-14","ch":"第9章 集合框架","k":"b","stem":"简述 HashMap 与 Hashtable 的主要区别。","a_text":"1) 线程安全：Hashtable 的方法大多带 synchronized，是线程安全的但性能较低；HashMap 非线程安全，多线程下应使用 ConcurrentHashMap。2) null：HashMap 允许一个 null key 和多个 null value；Hashtable 的 key 和 value 都不能为 null，否则抛 NullPointerException。3) 继承关系：Hashtable 继承 Dictionary 并实现 Map，HashMap 继承 AbstractMap 并实现 Map。4) 默认容量与扩容：Hashtable 默认容量 11，扩容为 2n+1；HashMap 默认容量 16，扩容为 2 倍。5) Hashtable 是早期遗留类，现不推荐使用。","e":"二者都实现 Map 接口，最常考的是线程安全与 null 支持。Java 5 起并发场景可用 ConcurrentHashMap 替代 Hashtable。","d":"base"},{"id":"java-9-15","ch":"第9章 集合框架","k":"b","stem":"简述 Comparable 与 Comparator 的区别，并说明 TreeMap 如何按自定义规则对 key 排序。","a_text":"Comparable 位于 java.lang，是“自然排序”接口，类实现它并重写 compareTo(T o)，比较规则内嵌在类中；Comparator 位于 java.util，是外部比较器，重写 compare(T o1, T o2)，可以在不修改类的情况下定义多种排序规则。TreeMap 默认按 key 的 Comparable 自然顺序排序；也可以在构造时传入 Comparator，例如 new TreeMap<>((a, b) -> b.compareTo(a)) 或匿名内部类实现降序。compare/compareTo 返回负、0、正分别表示前者小于、等于、大于后者。","e":"一个类只能有一种 Comparable 自然顺序，但可以有多个 Comparator。若 key 既未实现 Comparable 又未提供 Comparator，TreeMap 的 put 会抛 ClassCastException。","d":"base"},{"id":"java-9-16","ch":"第9章 集合框架","k":"calc","stem":"写出以下程序输出结果：\nList<Integer> list = new ArrayList<>(List.of(3, 1, 2, 1));\nSet<Integer> set = new HashSet<>(list);\nlist.add(4);\nSystem.out.println(list.size() + \" \" + set.size());","a_text":"5 3","e":"List.of 是 Java 9 引入的工厂方法，这里用它初始化可变 ArrayList；随后 list.add(4) 合法，list 变为 [3, 1, 2, 1, 4]，大小为 5。HashSet 会去除重复元素 1，set 为 {1, 2, 3}，大小为 3；set 是独立集合，之后修改 list 不影响 set。","d":"base"},{"id":"java-9-17","ch":"第9章 集合框架","k":"calc","stem":"HashMap 使用默认构造（初始容量 16、负载因子 0.75），向其中依次 put 不同的 key。假设哈希分布均匀、不考虑树化等其他细节，放入第几个元素时会触发第一次扩容？扩容后的容量是多少？","a_text":"第 13 个元素时触发；扩容后容量为 32。","e":"阈值 threshold = 容量 × 负载因子 = 16 × 0.75 = 12。HashMap 在 put 后判断 ++size > threshold，因此前 12 个元素不扩容，放入第 13 个元素时 size=13>12，触发扩容，容量翻倍为 32。","d":"base"},{"id":"java-10-01","ch":"第10章 泛型","k":"c","stem":"关于泛型类 class Box<T> { private T value; public Box(T value) { this.value = value; } public T get() { return value; } }，下列说法正确的是？","opts":[{"k":"A","t":"T 是运行时保存实际 Class 对象的变量"},{"k":"B","t":"T 是类型参数，创建对象时由具体类型确定，如 Box<String> 中 T 为 String"},{"k":"C","t":"Box 会为每个 T 生成多个类定义"},{"k":"D","t":"T 只能取 Object 类型"}],"a":"B","e":"T 是泛型类型参数（类型变量），本身不是具体类型，使用时通过泛型实参确定，如 Box<String> 表示 T=String。泛型在编译期做类型检查，运行时类型参数被擦除。","d":"base"},{"id":"java-10-91","ch":"第10章 泛型","k":"j","stem":"Java 泛型在运行时会被类型擦除，List<String> 和 List<Integer> 在运行时是同一个类型。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"泛型是编译期检查，运行时类型参数被擦除，List<String> 和 List<Integer> 的运行时类型都是 List。","d":"base"},{"id":"java-10-92","ch":"第10章 泛型","k":"j","stem":"泛型类型参数可以是基本类型 int。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"泛型类型参数只能是引用类型，不能直接写 List<int>，应使用 List<Integer>。","d":"base"},{"id":"java-10-07","ch":"第10章 泛型","k":"f","stem":"Java 泛型的类型参数只能是 ______ 类型，因此 List<int> 是错误的，应写成 List<______>。","a_text":"引用；Integer","e":"泛型类型参数必须是引用类型，不能是 int、double 等基本类型，需要使用对应的包装类 Integer、Double 等。自动装箱使 List<Integer> 使用起来像在存 int。","d":"base"},{"id":"java-11-01","ch":"第11章 Lambda、Stream 与 Optional","k":"c","stem":"关于函数式接口，下列说法正确的是？","opts":[{"k":"A","t":"接口中没有任何方法时才是函数式接口"},{"k":"B","t":"函数式接口是只有一个抽象方法的接口，可以包含 default、static 方法以及 Object 的 public 方法"},{"k":"C","t":"函数式接口必须标注 @FunctionalInterface 才能使用 Lambda"},{"k":"D","t":"函数式接口不能有 default 方法"}],"a":"B","e":"函数式接口指有且仅有一个抽象方法的接口，default、static 方法以及 equals 等 Object 的 public 方法不计入抽象方法数量。@FunctionalInterface 只是编译期检查，并非必须；Lambda 只能用于函数式接口。","d":"base"},{"id":"java-11-05","ch":"第11章 Lambda、Stream 与 Optional","k":"c","stem":"Java 8 四大内置函数式接口中，接收一个参数并返回 boolean 结果的是？","opts":[{"k":"A","t":"Function<T, R>"},{"k":"B","t":"Consumer<T>"},{"k":"C","t":"Predicate<T>"},{"k":"D","t":"Supplier<T>"}],"a":"C","e":"Predicate<T> 的抽象方法是 test(T)，返回 boolean；Function<T, R> 的 apply(T) 返回 R；Consumer<T> 的 accept(T) 无返回值；Supplier<T> 的 get() 不接收参数并返回结果。","d":"base"},{"id":"java-11-06","ch":"第11章 Lambda、Stream 与 Optional","k":"c","stem":"关于 Stream 的中间操作与终止操作，下列说法正确的是？","opts":[{"k":"A","t":"filter、map 调用后立刻遍历并处理集合元素"},{"k":"B","t":"没有终止操作的流不会执行中间操作，这体现了惰性求值"},{"k":"C","t":"count() 是中间操作，collect() 是终止操作"},{"k":"D","t":"同一个流可以对其多次执行终止操作"}],"a":"B","e":"Stream 惰性求值：filter、map、sorted 等中间操作只是构建流水线，遇到 collect、forEach、count、reduce 等终止操作才开始执行；流只能被消费一次，再次执行终止操作会抛 IllegalStateException。count 是终止操作。","d":"base"},{"id":"java-11-91","ch":"第11章 Lambda、Stream 与 Optional","k":"j","stem":"Lambda 表达式可以实现只有一个抽象方法的函数式接口。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"函数式接口只有一个抽象方法（可以有默认/静态方法），Lambda 表达式可以直接实现它。","d":"base"},{"id":"java-11-92","ch":"第11章 Lambda、Stream 与 Optional","k":"j","stem":"Stream 的中间操作会立即执行并产生结果。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"中间操作是惰性的，只有执行终止操作时才会真正遍历和计算；例如 filter、map 只是构建流水线。","d":"base"},{"id":"java-11-09","ch":"第11章 Lambda、Stream 与 Optional","k":"b","stem":"什么是函数式接口？请列举 Java 8 的四大内置函数式接口及各自的作用。","a_text":"函数式接口是只包含一个抽象方法的接口（default、static 方法及 Object 的 public 方法不计），可用 Lambda、方法引用或匿名内部类实现。四大内置函数式接口：1) Function<T, R>：apply(T) 接收一个参数并返回一个结果，用于转换；2) Consumer<T>：accept(T) 接收参数但无返回值，用于消费；3) Supplier<T>：get() 不接收参数并返回结果，用于提供/创建对象；4) Predicate<T>：test(T) 接收参数并返回 boolean，用于判断。它们位于 java.util.function 包，还有 BiFunction、UnaryOperator 等扩展。","e":"记住方法名：Function-apply、Consumer-accept、Supplier-get、Predicate-test。@FunctionalInterface 可用于编译期检查。","d":"base"},{"id":"java-12-01","ch":"第12章 枚举、注解与反射","k":"c","stem":"关于 enum 枚举，下列说法错误的是？","opts":[{"k":"A","t":"枚举类型默认继承 java.lang.Enum"},{"k":"B","t":"枚举常量默认是 public static final 的"},{"k":"C","t":"枚举类型可以再继承其他类"},{"k":"D","t":"枚举类型可以实现接口"}],"a":"C","e":"Java 中所有枚举都隐式继承 java.lang.Enum，因此不能再继承其他类（单继承已被占用），但可以实现接口。每个枚举常量都是 public static final 的实例；枚举可以有私有构造器、成员变量和方法。","d":"base"},{"id":"java-12-02","ch":"第12章 枚举、注解与反射","k":"c","stem":"执行以下代码，输出结果是？\nenum Week { MON, TUE, WED }\nSystem.out.println(Week.TUE.ordinal());","opts":[{"k":"A","t":"0"},{"k":"B","t":"1"},{"k":"C","t":"2"},{"k":"D","t":"TUE"}],"a":"B","e":"ordinal() 返回枚举常量在声明中的序号，从 0 开始，因此 MON 为 0、TUE 为 1、WED 为 2。name() 返回常量名 \"TUE\"；values() 返回所有常量的数组；valueOf(String) 根据名称获取常量。","d":"base"},{"id":"java-12-91","ch":"第12章 枚举、注解与反射","k":"j","stem":"Java 枚举类型默认继承 java.lang.Enum 类。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"所有枚举类型都隐式继承 java.lang.Enum；枚举不能用 extends 继承其他类。","d":"base"},{"id":"java-12-92","ch":"第12章 枚举、注解与反射","k":"j","stem":"反射可以访问类的私有成员，但通常需要先调用 setAccessible(true)。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"通过 Class 获取 Field/Method 后，若要访问私有成员，需要 setAccessible(true) 关闭访问检查（受模块/安全管理器限制）。","d":"base"},{"id":"java-12-07","ch":"第12章 枚举、注解与反射","k":"f","stem":"Java 枚举类型默认继承 java.lang.______ 类；枚举的构造器只能是 ______ 访问权限。","a_text":"Enum；private","e":"枚举在编译后等价于继承 Enum<T> 的类，因此不能再继承其他类；枚举构造器默认且只能是 private（不写时也是 private），用于初始化枚举常量。枚举还提供 values()、valueOf(String)、name()、ordinal()、compareTo() 等方法。","d":"base"},{"id":"java-13-01","ch":"第13章 IO 与 NIO","k":"c","stem":"关于 Java IO 中的字节流和字符流，下列说法正确的是：","opts":[{"k":"A","t":"InputStream 和 Reader 都是字节流的抽象基类"},{"k":"B","t":"OutputStream 和 Writer 都可以直接写出字符数据"},{"k":"C","t":"字节流以字节为单位读写，字符流以字符为单位读写，字符流底层仍通过字节流和字符集完成编解码"},{"k":"D","t":"字符流只能处理 ASCII 字符，不能处理中文"}],"a":"C","e":"InputStream/OutputStream 是字节流的抽象基类，Reader/Writer 是字符流的抽象基类；Reader 读入字符、Writer 写出字符，内部使用指定字符集对字节解码/编码，能处理中文等字符。字符流是字符层面的抽象，底层仍依赖字节流，因此 C 正确、A/B 错误；字符流并非只能处理 ASCII。","d":"base"},{"id":"java-13-02","ch":"第13章 IO 与 NIO","k":"c","stem":"使用 BufferedInputStream 包装 FileInputStream 的主要目的是什么？","opts":[{"k":"A","t":"自动把字节解码为字符"},{"k":"B","t":"通过内存缓冲区减少对底层设备的频繁读写，提高 IO 效率"},{"k":"C","t":"使普通文件自动具备序列化能力"},{"k":"D","t":"保证多次读取之间的事务一致性"}],"a":"B","e":"缓冲流在内存中维护缓冲区，批量读写数据，减少系统调用和磁盘访问次数；BufferedInputStream 只做字节缓冲，不做字节到字符的解码（那是 InputStreamReader 的职责）；缓冲流不能赋予文件序列化能力，也不提供事务语义。","d":"base"},{"id":"java-13-03","ch":"第13章 IO 与 NIO","k":"c","stem":"要从文件按 UTF-8 编码读取文本，并把字节流转换为字符流，下列写法正确的是：","opts":[{"k":"A","t":"new FileReader(\"a.txt\")"},{"k":"B","t":"new BufferedReader(new FileReader(\"a.txt\"), \"UTF-8\")"},{"k":"C","t":"new InputStreamReader(new FileInputStream(\"a.txt\"), StandardCharsets.UTF_8)"},{"k":"D","t":"new OutputStreamWriter(new FileOutputStream(\"a.txt\"), StandardCharsets.UTF_8)"}],"a":"C","e":"InputStreamReader 是转换流，把字节输入流按指定字符集解码为字符输入流，构造器可传入 Charset；OutputStreamWriter 方向相反，用于字符到字节的输出。BufferedReader 没有接收字符集字符串的构造器；FileReader 不指定字符集时使用平台默认字符集（Java 17 及以前不保证是 UTF-8，Java 18 起默认 UTF-8），因此在 Java 8/17 中处理 UTF-8 文本应显式指定字符集。","d":"base"},{"id":"java-13-04","ch":"第13章 IO 与 NIO","k":"c","stem":"关于 Java 对象序列化，下列说法正确的是：","opts":[{"k":"A","t":"任何类的对象都能直接被 ObjectOutputStream 序列化"},{"k":"B","t":"被 transient 修饰的实例字段在序列化时会被忽略"},{"k":"C","t":"transient 字段反序列化后会恢复为序列化前的原值"},{"k":"D","t":"实现 Serializable 接口必须重写 writeObject 方法"}],"a":"B","e":"对象序列化要求其类实现 Serializable（或 Externalizable）接口；Serializable 是标记接口，没有要求实现的方法，可由 JVM 自动序列化。transient 字段不参与序列化，反序列化后得到对应类型的默认值（如 null、0、false），而不是原值；static 字段也不参与序列化。可用 serialVersionUID 控制版本兼容性。","d":"base"},{"id":"java-13-05","ch":"第13章 IO 与 NIO","k":"c","stem":"关于 java.io.File 类，下列说法正确的是：","opts":[{"k":"A","t":"创建 File 对象就会立即在磁盘上创建对应的文件"},{"k":"B","t":"file.mkdirs() 可以创建多级目录，创建成功返回 true"},{"k":"C","t":"file.delete() 删除非空目录时会连同其中的文件一起删除"},{"k":"D","t":"File 对象可以直接调用 read() 读取文件内容"}],"a":"B","e":"File 主要表示路径和文件元数据，new File(...) 不会创建文件，读写内容需使用对应的流或 Files 工具类。mkdirs() 创建缺失的父目录和当前目录，成功返回 true，已存在则返回 false；delete() 只能删除空目录或文件，非空目录返回 false；File 没有 read() 这样的内容读取方法。","d":"base"},{"id":"java-13-91","ch":"第13章 IO 与 NIO","k":"j","stem":"字节流以字节为单位读写，字符流以字符为单位读写。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"InputStream/OutputStream 是字节流；Reader/Writer 是字符流，字符流内部仍依赖字节流和字符集编解码。","d":"base"},{"id":"java-13-92","ch":"第13章 IO 与 NIO","k":"j","stem":"BufferedReader 可以按行读取文本。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"BufferedReader 提供 readLine()，可一次读取一行文本；FileReader 等字符流可包装在 BufferedReader 中使用。","d":"base"},{"id":"java-13-93","ch":"第13章 IO 与 NIO","k":"j","stem":"try-with-resources 会自动关闭实现了 AutoCloseable 接口的资源。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"try-with-resources 在 try 结束时自动调用资源的 close()，适合 InputStream、Reader、Connection 等实现 AutoCloseable 的对象。","d":"base"},{"id":"java-13-08","ch":"第13章 IO 与 NIO","k":"f","stem":"使用 BufferedReader 读取文本时，通常调用 ______ 方法一次读取一行；读到文件末尾时该方法返回 null。","a_text":"readLine()","e":"BufferedReader 继承 Reader，对字符输入流提供缓冲，readLine() 读取一行并返回不含行尾换行符的字符串，末尾返回 null。使用 newLine() 可写出与平台相关的换行；读取时应使用 try-with-resources 自动关闭，并在创建 Reader 时指定字符集（例如配合 InputStreamReader）。","d":"base"},{"id":"java-13-09","ch":"第13章 IO 与 NIO","k":"b","stem":"简述 try-with-resources 的作用、基本语法和使用条件，并说明它相比传统 try-finally 关闭资源的优点。","a_text":"作用：在 try 代码块结束时（无论正常结束还是发生异常）自动关闭在 try 括号中声明的资源。基本语法：try (Resource r = new Resource()) { ... } catch (...) { ... } finally { ... }，其中括号里可以声明一个或多个资源，多个资源用分号分隔；Java 9 起还可以直接放入已声明且 effectively final 的变量。使用条件：资源类型必须实现 java.lang.AutoCloseable 接口（java.io.Closeable 继承自 AutoCloseable）；资源变量默认隐式为 final，不能重新赋值。优点：自动关闭资源，即使发生异常也不会遗漏，代码更简洁；多个资源按声明顺序的逆序关闭，若关闭时抛出异常会通过 addSuppressed 附加到主异常上，不会覆盖原始异常；相比手写 finally，减少了 null 判断和忘记 close 导致的资源泄漏。","e":"try-with-resources 是 Java 7 引入的语法糖，编译后会生成类似 try-finally 的关闭逻辑。注意它只能保证调用 close()，不保证业务逻辑成功；关闭异常以 suppressed 形式附加到主异常上，这是常见考点。","d":"base"},{"id":"java-13-10","ch":"第13章 IO 与 NIO","k":"calc","stem":"某文件长度为 10 字节。使用 FileInputStream 的 read(byte[] b) 方法，令 b = new byte[4]，连续调用 read(b) 3 次，第 3 次调用的返回值是多少？这 3 次调用一共从文件中读取了多少字节？","a_text":"第 3 次返回 2；这 3 次共读取 10 字节。","e":"read(byte[]) 每次最多读取 b.length 个字节，返回本次实际读取的字节数，到达文件末尾时返回 -1。前两次各读取 4 字节，第三次只剩 2 字节，因此返回 2；累计 4 + 4 + 2 = 10 字节。易错点：返回值不是数组长度，也不是剩余文件长度，可能小于 b.length。","d":"base"},{"id":"java-14-01","ch":"第14章 多线程与并发","k":"c","stem":"关于 Java 线程的状态，下列说法正确的是：","opts":[{"k":"A","t":"线程调用 sleep() 后进入 BLOCKED 状态"},{"k":"B","t":"线程因等待获取 synchronized 锁而阻塞时处于 BLOCKED 状态"},{"k":"C","t":"线程调用 wait() 后总是处于 TIMED_WAITING 状态"},{"k":"D","t":"线程执行完 run() 后进入 WAITING 状态"}],"a":"B","e":"Thread.State 包括 NEW、RUNNABLE、BLOCKED、WAITING、TIMED_WAITING、TERMINATED。sleep() 使线程处于 TIMED_WAITING；等待 monitor 锁进入 BLOCKED；无参 wait()/join() 等进入 WAITING；带超时的 wait(timeout)/sleep(timeout)/join(timeout) 进入 TIMED_WAITING；run() 结束进入 TERMINATED。注意 start() 之后线程为 RUNNABLE，是否运行由操作系统调度。","d":"base"},{"id":"java-14-02","ch":"第14章 多线程与并发","k":"c","stem":"关于 Thread.sleep()、Object.wait() 和 Thread.join()，下列说法正确的是：","opts":[{"k":"A","t":"sleep() 和 wait() 都会释放当前线程持有的锁"},{"k":"B","t":"wait() 必须在同步方法或同步块中调用，调用后会释放对象监视器锁"},{"k":"C","t":"join() 会使被调用 join() 的目标线程立即结束"},{"k":"D","t":"sleep() 不抛出受检异常，wait() 才会抛出 InterruptedException"}],"a":"B","e":"sleep() 不释放锁；wait() 必须在持有对象监视器的情况下调用（否则抛 IllegalMonitorStateException），调用后释放锁并进入等待，被 notify/notifyAll 唤醒后重新竞争锁；join() 是让调用 join() 的当前线程等待目标线程结束，并不会终止目标线程。sleep()、wait()、join() 都会抛出受检的 InterruptedException，需要处理。","d":"base"},{"id":"java-14-03","ch":"第14章 多线程与并发","k":"c","stem":"关于线程中断（interrupt），下列说法正确的是：","opts":[{"k":"A","t":"调用 interrupt() 会立即强制终止目标线程"},{"k":"B","t":"线程在 sleep、wait 或 join 阻塞时被中断，会抛出 InterruptedException，并清除中断状态"},{"k":"C","t":"调用 isInterrupted() 会清除线程的中断标志"},{"k":"D","t":"被 interrupt() 的线程一定会立即停止运行"}],"a":"B","e":"interrupt() 是一种协作式中断：它设置线程的中断标志，不会强行杀死线程。线程若正阻塞在 sleep/wait/join，会抛出 InterruptedException，并在抛出前清除中断标志；isInterrupted() 只查询、不清除，静态方法 Thread.interrupted() 查询并清除当前线程的中断状态。线程应通过检查中断状态并退出循环来响应中断；阻塞或耗时操作也可以用中断实现取消。","d":"base"},{"id":"java-14-04","ch":"第14章 多线程与并发","k":"c","stem":"关于守护线程，下列说法正确的是：","opts":[{"k":"A","t":"守护线程必须通过继承 Thread 的方式创建"},{"k":"B","t":"setDaemon(true) 必须在 start() 之前调用，否则会抛出 IllegalThreadStateException"},{"k":"C","t":"只要还有守护线程在运行，JVM 就不会退出"},{"k":"D","t":"JVM 会等待所有守护线程执行完毕后才会退出"}],"a":"B","e":"setDaemon 必须在 start 前调用，否则抛 IllegalThreadStateException；守护线程用于后台辅助任务（如垃圾回收），当所有非守护线程结束后 JVM 会直接退出，不会等待守护线程完成，因此守护线程可能被突然终止。main 线程是非守护线程；守护线程与是否继承 Thread 无关。","d":"base"},{"id":"java-14-05","ch":"第14章 多线程与并发","k":"c","stem":"关于 synchronized 和 volatile，下列说法正确的是：","opts":[{"k":"A","t":"volatile 能保证可见性和禁止相关重排序，但不能保证复合操作的原子性"},{"k":"B","t":"volatile 等价于给整个方法加锁"},{"k":"C","t":"synchronized 只能保证可见性，不能保证原子性"},{"k":"D","t":"volatile 变量的 count++ 是原子操作，不需要额外同步"}],"a":"A","e":"synchronized 通过互斥锁保证原子性、可见性和有序性；volatile 通过内存屏障保证可见性并禁止指令重排，但不保证“读—改—写”这类复合操作的原子性，count++ 仍可能丢失更新。volatile 不是给方法加锁，也不等价于 synchronized；synchronized 不只是可见性。","d":"base"},{"id":"java-14-06","ch":"第14章 多线程与并发","k":"c","stem":"多个线程对 int count 执行 count++ 操作时，若不使用 synchronized，下列哪种方式能保证最终结果正确？","opts":[{"k":"A","t":"把 count 声明为 volatile"},{"k":"B","t":"使用 AtomicInteger 并调用 incrementAndGet()"},{"k":"C","t":"把 count 声明为 static"},{"k":"D","t":"把 count 放入 ThreadLocal<Integer> 中各自累加"}],"a":"B","e":"count++ 包含读取、修改、写回三个步骤，volatile 只能保证可见性，无法保证原子性；AtomicInteger 基于 CAS 实现原子自增；static 只改变变量归属，不提供线程安全；ThreadLocal 让每个线程持有自己的副本，彼此不共享，无法得到全局的总计数（除非再合并）。也可以使用 synchronized 或 LongAdder 等方式。","d":"base"},{"id":"java-14-10","ch":"第14章 多线程与并发","k":"c","stem":"关于死锁，下列说法正确的是：","opts":[{"k":"A","t":"死锁是两个或多个线程互相持有对方需要的资源并永久等待的现象"},{"k":"B","t":"使用 synchronized 就不会发生死锁"},{"k":"C","t":"死锁只能重启 JVM 解决，无法预防或检测"},{"k":"D","t":"死锁产生的必要条件之一是资源可以被强行剥夺"}],"a":"A","e":"死锁的四个必要条件是：互斥、占有且等待、不可剥夺、循环等待。预防可统一锁获取顺序、避免持锁等待、使用 tryLock 超时或 lockInterruptibly 等；可用 jstack、ThreadMXBean.findDeadlockedThreads() 等检测死锁。synchronized 同样可能因锁顺序不当导致死锁；资源不可剥夺是死锁条件之一，而不是“可剥夺”。","d":"base"},{"id":"java-14-91","ch":"第14章 多线程与并发","k":"j","stem":"调用线程对象的 run() 方法就会启动一个新线程。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"启动新线程必须调用 start()；start() 会创建新线程并调用其 run()。直接调用 run() 只是在当前线程中执行普通方法。","d":"base"},{"id":"java-14-92","ch":"第14章 多线程与并发","k":"j","stem":"volatile 可以保证变量操作的原子性。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"volatile 保证可见性和禁止部分重排序，但不保证复合操作的原子性；count++ 仍可能并发出错。","d":"base"},{"id":"java-14-93","ch":"第14章 多线程与并发","k":"j","stem":"wait() 必须在 synchronized 块或 synchronized 方法中调用。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"调用 wait()/notify() 的前提是已经持有该对象的监视器锁，否则会抛出 IllegalMonitorStateException。","d":"base"},{"id":"java-14-94","ch":"第14章 多线程与并发","k":"j","stem":"线程调用 sleep() 后会释放它持有的锁。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"sleep() 只是让当前线程暂停，不会释放锁；wait() 才会释放对象监视器锁。","d":"base"},{"id":"java-14-13","ch":"第14章 多线程与并发","k":"b","stem":"请简述进程与线程的主要区别，并说明 Java 中创建线程的两种基本方式及各自的写法要点。","a_text":"进程是操作系统资源分配的基本单位，线程是 CPU 调度的基本单位。一个进程可包含多个线程，线程共享所属进程的内存地址空间和资源；不同进程的地址空间相互独立。进程切换开销较大，线程切换开销较小；线程共享数据时需要同步，进程间通信需要专门机制。Java 创建线程的两种基本方式：① 继承 Thread 类并重写 run() 方法，创建子类对象后调用 start()；② 实现 Runnable（或 Callable）接口并实现 run()（或 call()）方法，再把实例传给 Thread 构造器或提交给线程池。两种方式真正启动新线程都需要调用 start()，直接调用 run() 只是当前线程中的普通方法调用；实现 Runnable 更灵活，不受单继承限制，也便于配合线程池；Callable 可以有返回值、可抛异常，通过 Future 获取结果。","e":"常见错误：把任务代码直接写在 main 中；只调用 run() 而没有调用 start()；混淆 start() 与 run() 的线程归属；对同一个 Thread 对象调用两次 start() 会抛 IllegalThreadStateException。","d":"base"},{"id":"java-14-14","ch":"第14章 多线程与并发","k":"calc","stem":"阅读代码，写出程序运行后控制台输出的内容：\nclass T extends Thread {\n    public void run() { System.out.print(\"run \"); }\n    public static void main(String[] args) throws Exception {\n        T t = new T();\n        t.run();\n        t.start();\n        t.join();\n        System.out.print(\"main\");\n    }\n}","a_text":"run run main","e":"t.run() 是普通方法调用，由 main 线程同步执行，立即输出“run ”；t.start() 才真正启动新线程，由新线程执行 run()，再输出“run ”；t.join() 使 main 线程等待 t 执行结束，因此 main 线程的“main”一定在两次“run ”之后输出，结果是“run run main”。易错点：start() 与 run() 的区别、join() 的等待对象；若不写 join，main 与 t 的输出顺序不确定。","d":"base"},{"id":"java-15-01","ch":"第15章 JVM 基础","k":"c","stem":"关于 JVM 运行时数据区域，下列说法正确的是：","opts":[{"k":"A","t":"堆和虚拟机栈都是所有线程共享的"},{"k":"B","t":"方法区（Java 8 起 HotSpot 用元空间 Metaspace 实现）主要保存类元信息、运行时常量池等，是线程共享区域"},{"k":"C","t":"程序计数器是线程共享的"},{"k":"D","t":"字符串常量池位于每个线程私有的虚拟机栈中"}],"a":"B","e":"JVM 运行时数据区通常分为线程私有的程序计数器、虚拟机栈、本地方法栈，以及线程共享的堆和方法区。方法区在 JDK 8 之前由永久代实现，JDK 8 起 HotSpot 改用元空间，元空间使用本地内存；字符串常量池实际位于堆中（JDK 7 起从永久代移入堆），不是线程栈中的内容。","d":"base"},{"id":"java-15-05","ch":"第15章 JVM 基础","k":"c","stem":"关于垃圾回收（GC）基础，下列说法正确的是：","opts":[{"k":"A","t":"JVM 主要通过引用计数判断对象存活，因此循环引用对象一定无法回收"},{"k":"B","t":"JVM 主要使用可达性分析，从 GC Roots 出发搜索，不可达对象可能被回收"},{"k":"C","t":"对象一旦变为不可达，就会立即被回收"},{"k":"D","t":"调用 System.gc() 后 JVM 保证立即执行一次完整 GC"}],"a":"B","e":"主流 JVM 用可达性分析而非引用计数：从 GC Roots（如栈中局部变量引用、静态字段、JNI 引用等）开始搜索，不可达对象才会被判定为可回收；循环引用对象若整体不可达，也可以被回收。对象不可达后不保证立即回收，GC 时机由收集器决定；System.gc() 只是建议，不保证执行，也不保证是完整 GC。","d":"base"},{"id":"java-15-91","ch":"第15章 JVM 基础","k":"j","stem":"JVM 是 Java 程序运行的虚拟机，负责加载字节码并解释或即时编译执行。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"JVM 加载 .class 字节码，执行时采用解释执行和 JIT 即时编译等方式，是 Java 跨平台的运行基础。","d":"base"},{"id":"java-15-92","ch":"第15章 JVM 基础","k":"j","stem":"JRE 包含 JVM，JDK 包含 JRE。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"JDK = 开发工具 + JRE；JRE = JVM + 核心类库。","d":"base"},{"id":"java-15-93","ch":"第15章 JVM 基础","k":"j","stem":"System.gc() 会立即强制执行垃圾回收。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"B","e":"System.gc() 只是建议 JVM 执行 GC，是否立即执行由 JVM 决定，不能保证。","d":"base"},{"id":"java-15-09","ch":"第15章 JVM 基础","k":"f","stem":"当线程请求的栈深度超过 JVM 允许的最大深度时，通常会抛出 ______；当堆内存不足、垃圾回收后仍无法为新对象分配空间时，会抛出 ______。（均填异常或错误类名）","a_text":"StackOverflowError；OutOfMemoryError","e":"两者都是 Throwable 的子类 Error，不是 Exception，因此 catch (Exception e) 捕获不到；StackOverflowError 常见于无限递归，可通过 -Xss 调整栈大小（但更应修复递归）；OutOfMemoryError 可能出现在堆（Java heap space）、元空间（Metaspace）或直接内存等区域，可通过 -Xmx、-XX:MaxMetaspaceSize 等参数调整并排查内存泄漏。","d":"base"},{"id":"java-15-11","ch":"第15章 JVM 基础","k":"b","stem":"简述 JDK、JRE、JVM 之间的关系。","a_text":"JVM（Java Virtual Machine）是 Java 虚拟机，负责加载并执行字节码，是“一次编译，到处运行”的基础，使 Java 字节码可以在不同平台上运行。JRE（Java Runtime Environment）是 Java 运行时环境，包含 JVM 和运行 Java 程序所需的核心类库等，只能运行程序，不包含编译器等开发工具。JDK（Java Development Kit）是 Java 开发工具包，包含 JRE 以及 javac 编译器、调试器、jshell 等开发工具。包含关系：JDK ⊃ JRE ⊃ JVM，即 JDK 包含 JRE，JRE 包含 JVM。开发时需要 JDK，部署运行时理论上只需 JRE；从 Java 11 开始，Oracle/OpenJDK 的发行方式有所变化，不再单独提供传统的 JRE 安装包，可用 jlink 按需生成精简运行时镜像。","e":"注意：JVM 本身不是“类库”，JRE 也不是“编译器”；Java SE、Java EE 等是平台/规范。不同版本对 JRE 的打包方式不同，见 Java 11 的变化。","d":"base"},{"id":"java-16-04","ch":"第16章 Java 新特性与综合","k":"c","stem":"关于 Java 8 接口的 default 方法，下列说法正确的是：","opts":[{"k":"A","t":"default 方法用 default 修饰，必须有方法体，实现类可以直接继承，也可以重写"},{"k":"B","t":"接口中的 static 方法可以被实现类继承，并通过实现类实例调用"},{"k":"C","t":"一个类同时实现两个接口，且两个接口有相同的 default 方法时，编译器会自动选择第一个接口的方法"},{"k":"D","t":"default 方法必须是 public static，且不能有方法体"}],"a":"A","e":"default 方法为接口提供默认实现，必须有方法体，实现类可继承或重写；若两个父接口有同名同参数的 default 方法，实现类必须重写并通过 InterfaceName.super.method() 指定调用哪一个，否则编译报错。接口的 static 方法属于接口本身，不被实现类继承，只能通过接口名调用；default 方法不能是 static/final。","d":"base"},{"id":"java-16-06","ch":"第16章 Java 新特性与综合","k":"c","stem":"关于 Java 10 引入的 var 局部变量类型推断，下列说法正确的是：","opts":[{"k":"A","t":"var 是新的基本数据类型，可写 int var = 10"},{"k":"B","t":"var 只能用于带初始化器的局部变量（包括 for 循环变量、try-with-resources），声明时必须初始化，不能用于字段、方法参数和返回值"},{"k":"C","t":"var 是动态类型，声明后可以重新赋值为不同类型的值"},{"k":"D","t":"var 可以声明为 null，例如 var x = null"}],"a":"B","e":"var 是 Java 10 的局部变量类型推断（JEP 286），不是新类型也不是关键字，编译后变量类型仍是静态确定的；只能用于局部变量（如带初始化器的变量、for 循环变量、try-with-resources 变量），不能用于字段、方法参数、返回类型；必须显式初始化，不能用 null 推断，也不能用于没有显式类型的数组初始化器等场景。var count = 1; count = \"x\"; 不能通过编译。","d":"base"},{"id":"java-16-13","ch":"第16章 Java 新特性与综合","k":"c","stem":"关于 JDBC 事务，下列说法正确的是：","opts":[{"k":"A","t":"Connection 默认 autoCommit 为 true，每条 SQL 执行后立即提交，无法改为手动提交"},{"k":"B","t":"调用 setAutoCommit(false) 开启事务后，成功时调用 commit()，异常时调用 rollback() 回滚；可配合 savepoint 做部分回滚"},{"k":"C","t":"JDBC 事务只支持 Oracle，MySQL 不支持"},{"k":"D","t":"一旦设置了 savepoint，调用 rollback() 就一定只会回滚到最近的保存点"}],"a":"B","e":"Connection 默认自动提交；setAutoCommit(false) 后需要显式 commit() 或 rollback()。保存点用 setSavepoint() 创建，rollback(savepoint) 回滚到指定保存点，rollback() 回滚整个事务；savepoint 在提交后失效。关闭连接时未提交事务通常会被回滚。事务应在同一个 Connection 上执行，使用连接池时归还连接前应确保事务已提交/回滚。主流数据库（MySQL、Oracle、PostgreSQL 等）均支持 JDBC 事务，只是语法和隔离级别支持有差异。","d":"base"},{"id":"java-16-91","ch":"第16章 Java 新特性与综合","k":"j","stem":"Java 8 引入了 Lambda 表达式和 Stream API。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"Lambda、函数式接口、Stream、Optional、新的日期时间 API、接口默认方法等都是 Java 8 的重要特性。","d":"base"},{"id":"java-16-92","ch":"第16章 Java 新特性与综合","k":"j","stem":"JDBC 中 PreparedStatement 可以防止 SQL 注入。","opts":[{"k":"A","t":"正确"},{"k":"B","t":"错误"}],"a":"A","e":"PreparedStatement 先用 ? 占位，再单独设置参数，能把参数当作数据而非 SQL 语句的一部分，通常可有效防止 SQL 注入。","d":"base"},{"id":"java-16-11","ch":"第16章 Java 新特性与综合","k":"b","stem":"简述使用 JDBC 访问数据库的基本步骤，并说明 DriverManager、Connection、Statement 和 ResultSet 的作用。","a_text":"基本步骤：① 加载/注册驱动（JDBC 4 起驱动通常可通过 SPI 自动加载，传统写法是 Class.forName(\"com.mysql.cj.jdbc.Driver\")）；② 通过 DriverManager.getConnection(url, user, password) 获取 Connection；③ 通过 Connection 的 createStatement() 或 prepareStatement(sql) 创建语句对象；④ 执行 SQL：executeQuery 返回 ResultSet，executeUpdate 返回受影响行数，execute 可执行任意 SQL；⑤ 遍历 ResultSet：游标初始在第一条记录之前，调用 next() 向后移动，用 getInt/getString 等按列序号或列名取值；⑥ 关闭资源，推荐使用 try-with-resources 自动关闭 ResultSet、Statement、Connection。DriverManager 管理 JDBC 驱动并根据 URL 创建连接；Connection 表示数据库连接，可创建语句、设置事务和隔离级别；Statement 执行静态 SQL，其子接口 PreparedStatement 支持预编译和参数设置；ResultSet 表示查询结果集。","e":"JDBC 只是接口规范，具体实现由数据库厂商驱动提供；URL 的格式由驱动决定；ResultSet 默认只能前向滚动，关闭顺序与打开顺序相反。","d":"base"},{"id":"java-16-12","ch":"第16章 Java 新特性与综合","k":"b","stem":"与 Statement 相比，PreparedStatement 有哪些优点？","a_text":"① 预编译：SQL 在创建 PreparedStatement 时预编译，可重复执行，减少重复编译开销，性能通常更好（具体取决于数据库和驱动）；② 参数化：用 ? 占位符配合 setXxx 设置参数，驱动会正确处理类型和转义，可有效防止 SQL 注入；③ 可读性和可维护性更好，避免大量字符串拼接；④ 支持 addBatch()/executeBatch() 批量执行；⑤ 能处理带参数的查询和更新，减少因引号、类型转换等拼接错误；⑥ 作为 Statement 的子接口，使用方式兼容。","e":"易错点：PreparedStatement 同样继承 Statement；? 只能代表参数值，不能代表表名、列名等 SQL 结构；setXxx 的索引从 1 开始，每个 ? 都要赋值；预编译并不绝对保证更快，不能夸大其性能优势；防止 SQL 注入的真正原因是参数化绑定而不是简单的字符串转义。","d":"base"}];
+</script>
+<script>
+(function(){
+
+  /* ---------- 启动界面 ---------- */
+  (function(){
+    const el=document.getElementById('splash');
+    if(!el) return;
+    let seen=false;
+    try{ seen = sessionStorage.getItem('jvq_splash')==='1'; }catch(e){}
+    if(seen){ el.remove(); return; }
+    try{ sessionStorage.setItem('jvq_splash','1'); }catch(e){}
+    el.style.display='flex';
+
+    const LINES=[
+      '对象还在，引用已经为空。',
+      'GC 会回收内存，回收不了遗憾。',
+      '所有线程，最后都要结束。',
+      '类加载了，心还没初始化。',
+      '有些异常，抛出了就没人捕获。',
+      '字符串不可变，有些事也是。',
+      '方法可以重载，时间不能。',
+      '一次运行时异常，打断整个程序。',
+      '递归到最后，总要有人返回。',
+      '有些对象，从来没有被 new 出来。'
+    ];
+    const lineEl=document.getElementById('spLine');
+    let li=Math.floor(Math.random()*LINES.length);
+    if(lineEl) lineEl.textContent=LINES[li];
+    const rot=setInterval(()=>{
+      if(!lineEl) return;
+      lineEl.classList.add('fade');
+      setTimeout(()=>{ li=(li+1)%LINES.length; lineEl.textContent=LINES[li]; lineEl.classList.remove('fade'); },680);
+    },2400);
+
+    const cv=document.getElementById('spCv');
+    let raf=0;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{ if(cv && cv.getContext){
+      const ctx=cv.getContext('2d');
+      const dpr=Math.min(window.devicePixelRatio||1,2);
+      let W=cv.clientWidth||window.innerWidth, H=cv.clientHeight||window.innerHeight;
+      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      const drops=Array.from({length:Math.max(26,Math.round(W/11))},()=>({
+        x:Math.random()*W, y:Math.random()*H, len:6+Math.random()*11,
+        sp:12+Math.random()*26, a:.05+Math.random()*.15 }));
+      let last=0;
+      const frame=(ts)=>{
+        const dt=Math.min(60, ts-(last||ts))/1000; last=ts;
+        ctx.clearRect(0,0,W,H); ctx.lineCap='round'; ctx.lineWidth=1;
+        for(const d of drops){
+          d.y+=d.sp*dt; if(d.y>H+14){ d.y=-14; d.x=Math.random()*W; }
+          ctx.strokeStyle='rgba(143,166,196,'+d.a+')';
+          ctx.beginPath(); ctx.moveTo(d.x,d.y); ctx.lineTo(d.x,d.y+d.len); ctx.stroke();
+        }
+        raf=requestAnimationFrame(frame);
+      };
+      if(!reduce) raf=requestAnimationFrame(frame);
+    } }catch(e){}
+
+    let closed=false;
+    const close=()=>{
+      if(closed) return; closed=true;
+      clearInterval(rot);
+      if(raf) cancelAnimationFrame(raf);
+      el.classList.add('out');
+      setTimeout(()=>{ el.remove(); },960);
+    };
+    el.addEventListener('click',close);
+    setTimeout(close,5200);
+  })();
+
+  const app=document.getElementById('app'); if(app) app.style.display='block';
+  const $=s=>document.querySelector(s);
+  const store={
+    get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+    set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+  };
+  const chapters=[...new Set(BANK.map(q=>q.ch))];
+  const isOpen=q=>q.k==='f'||q.k==='b'||q.k==='calc';
+  const kindOf=q=>q.k==='f'?'填空':q.k==='b'?'简答':q.k==='calc'?'计算':q.k==='j'?'判断':'选择';
+  const sel=new Set(chapters);
+  let mode='seq', count=20, list=[], idx=0, answered=false, roundWrong=[], okN=0, t0=0, timer=null, inWrongBook=false;
+  let picked=new Set(), kindFilter='all';
+  let scope='new';
+  let level='all', lvFilter='all', homeKind='all', stKind='all', stLv='all';
+  const baseN=BANK.filter(q=>q.d==='base').length, advN=BANK.filter(q=>q.d==='adv').length;
+
+  const MOODS=[
+    '对象还在，引用已经为空。',
+    'GC 会回收内存，回收不了遗憾。',
+    '每个异常，都有一段没人捕获的栈。',
+    '递归到最后，总要有人返回。',
+    '字符串不可变，有些事也是。',
+    '接口定义了方法，却定义不了结局。',
+    '抽象类可以没有抽象方法，你也可以什么都不说。',
+    '父类的引用指向子类的对象，你等的却不是那个对象。',
+    '方法可以重载，时间不能。',
+    '线程会结束，main 也会。',
+    '有些包，import 了也不会用。',
+    '异常被 finally 吞掉，就像有些话没说出口。',
+    '弱引用还在，对象已被回收。',
+    '你以为是值传递，其实传的是引用的副本。',
+    '所有对象都继承 Object，除了孤独。',
+    '编译期很安静，运行期全是异常。',
+    '空指针不是错，是对象缺席。',
+    'finally 总会执行，除了某些 System.exit。',
+    '你 new 了很多对象，没有一个属于你。',
+    'JVM 给每个线程一个栈，没人给你一个出口。',
+    '从入口到出口，main 只走一次。',
+    '有些锁，等不到释放。',
+  ];
+  const mood=()=>MOODS[Math.random()*MOODS.length|0];
+  const say=(el,txt)=>{ el.textContent=txt; el.classList.add('on'); };
+
+  /* ---------- 首页 ---------- */
+  const chBox=$('#chs');
+  chBox.innerHTML = `<button class="chip on" data-all="1">全部</button>` +
+    chapters.map(c=>`<button class="chip on" data-ch="${c}">${c.replace(/^第\d+章\s*/,'')}</button>`).join('');
+  chBox.addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    if(b.dataset.all){
+      const on=!b.classList.contains('on');
+      b.classList.toggle('on',on); sel.clear();
+      chBox.querySelectorAll('[data-ch]').forEach(x=>{x.classList.toggle('on',on); if(on)sel.add(x.dataset.ch)});
+      return;
+    }
+    const c=b.dataset.ch;
+    if(sel.has(c)){sel.delete(c);b.classList.remove('on')}else{sel.add(c);b.classList.add('on')}
+    chBox.querySelector('[data-all]').classList.toggle('on', sel.size===chapters.length);
+  });
+  $('#homeKinds').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    homeKind=b.dataset.k;
+    $('#homeKinds').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  $('#mode').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    mode=b.dataset.mode;
+    $('#mode').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  $('#scope').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    scope=b.dataset.scope;
+    $('#scope').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  $('#cnt').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    count=+b.dataset.n;
+    $('#cnt').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  const getSeen=()=>store.get('jvq_seen',{});
+  function markSeen(q,right){
+    const s=getSeen();
+    s[q.id]={ok:!!right, t:Date.now(), n:((s[q.id]&&s[q.id].n)||0)+1};
+    store.set('jvq_seen', s);
+    try{ refreshHome(); }catch(e){}
+  }
+  function refreshHome(){
+    const s=getSeen(), done=Object.keys(s).length;
+    const ok=Object.values(s).filter(x=>x.ok).length;
+    $('#progFill').style.width=(done/BANK.length*100)+'%';
+    $('#progTxt').textContent=`已刷 ${done} / ${BANK.length}（剩 ${BANK.length-done} 道新题）`;
+    $('#progPct').textContent=done?`正确率 ${Math.round(ok/done*100)}%`:'';
+    $('#records').textContent=`刷题记录（${done} / ${BANK.length}）`;
+  }
+
+  function refreshWrongBtn(){
+    const w=store.get('jvq_wrong',[]);
+    $('#wrongbook').textContent = w.length ? `错题本（${w.length}）· 点击重刷` : '错题本（0）';
+    const hist=store.get('jvq_hist',[]);
+    if(hist.length){
+      const last=hist[hist.length-1];
+      $('#homeStats').innerHTML=`<span>上次：${last.ok}/${last.total} 正确 · ${last.date}</span>`;
+    }
+  }
+  if(/MicroMessenger|QQ\/|DingTalk|Weibo/i.test(navigator.userAgent) && !/WindowsWechat/i.test(navigator.userAgent)){
+    const b=$('#wxbar'); if(b) b.style.display='block';
+  }
+  refreshWrongBtn(); refreshHome();
+  $('#mood').textContent=mood();
+  $('#mood').onclick=()=>{$('#mood').textContent=mood();};
+
+  function shuffled(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+  function show(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+    window.scrollTo({top:0});
+  }
+
+  /* ---------- 背题模式 ---------- */
+  let stCh='全部', stRandom=false, stList=[], stIdx=0;
+  function studyBuild(){
+    stList=BANK.filter(q=>(stCh==='全部'||q.ch===stCh) && (stKind==='all'||q.k===stKind) && (stLv==='all'||q.d===stLv));
+    if(stRandom) stList=shuffled(stList);
+    stIdx=0; renderStudy();
+  }
+  function renderStudy(){
+    if(!stList.length){ $('#stStem').textContent='这一章还没题'; return; }
+    const q=stList[stIdx];
+    $('#stNums').textContent=`${stIdx+1}/${stList.length}`;
+    $('#stTag').innerHTML=escapeHtml(q.ch)+(q.k==='c'?'<span class="bd">选择</span>':
+      q.k==='x'?'<span class="bd x">拓展</span>':q.k==='j'?'<span class="bd">判断</span>':
+      q.k==='f'?'<span class="bd">填空</span>':q.k==='b'?'<span class="bd x">简答</span>':
+      q.k==='calc'?'<span class="bd">计算</span>':'');
+    $('#stStem').textContent=q.stem;
+    const box=$('#stOpts'); box.innerHTML='';
+    const ans=$('#stAns'), exp=$('#stExp');
+    exp.className='exp'; exp.innerHTML='';
+    if(q.k==='c'||q.k==='x'||q.k==='j'){
+      ans.className='ans'; ans.innerHTML='';
+      q.opts.forEach(o=>{
+        const b=document.createElement('div');
+        b.className='opt static'+(o.k===q.a?' right':' dim');
+        b.innerHTML=`<span class="k">${o.k}</span><span class="t"></span>`;
+        b.querySelector('.t').textContent=o.t;
+        box.appendChild(b);
+      });
+      ans.className='ans on';
+      ans.innerHTML=`<span class="al">答案</span>${escapeHtml(q.a)}${q.k==='j'?'（'+(q.a==='A'?'正确':'错误')+'）':''}`;
+    } else {
+      const t=q.a_text||'';
+      ans.className='ans on';
+      ans.innerHTML='<span class="al">参考答案</span>';
+      const d=document.createElement('div'); d.textContent=t; ans.appendChild(d);
+    }
+    if(q.e){ exp.className='exp on'; exp.innerHTML='<b>解析</b>'; exp.append(q.e); }
+    $('#stPrev').disabled = stIdx===0;
+    $('#stNext').textContent = stIdx===stList.length-1 ? '到底了' : '下一题';
+    $('#stNext').disabled = stIdx===stList.length-1;
+  }
+  $('#study').onclick=()=>{
+    $('#stKinds').innerHTML=`<button class="chip on" data-k="all">全部</button>`+
+      `<button class="chip" data-k="c">选择</button>`+
+      `<button class="chip" data-k="j">判断</button>`+
+      `<button class="chip" data-k="f">填空</button>`+
+      `<button class="chip" data-k="b">简答</button>`+
+      `<button class="chip" data-k="calc">计算</button>`;
+    stKind='all';
+    $('#stChs').innerHTML=`<button class="chip on" data-c="全部">全部</button>`+
+      chapters.map(c=>`<button class="chip" data-c="${escapeHtml(c)}">${escapeHtml(c.replace(/^第\d+章\s*/,''))}</button>`).join('');
+    stCh='全部'; studyBuild(); show('s-study');
+  };
+  $('#stChs').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    stCh=b.dataset.c;
+    $('#stChs').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    studyBuild();
+  });
+  $('#stKinds').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    stKind=b.dataset.k;
+    $('#stKinds').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    studyBuild();
+  });
+  $('#stRand').onclick=()=>{
+    stRandom=!stRandom;
+    $('#stRand').classList.toggle('on',stRandom);
+    $('#stRand').textContent=stRandom?'随机中':'随机';
+    studyBuild();
+  };
+  $('#stPrev').onclick=()=>{ if(stIdx>0){stIdx--;renderStudy();} };
+  $('#stNext').onclick=()=>{ if(stIdx<stList.length-1){stIdx++;renderStudy();} };
+  $('#stClose').onclick=()=>{show('s-start');refreshHome();};
+
+  /* ---------- 刷题记录 ---------- */
+  function renderRec(){
+    const st=getSeen(), done=Object.keys(st).length;
+    const ok=Object.values(st).filter(x=>x.ok).length;
+    $('#recDone').textContent=done;
+    $('#recRate').textContent=done?Math.round(ok/done*100)+'%':'—';
+    $('#recCh').innerHTML=chapters.map(ch=>{
+      const qs=BANK.filter(q=>q.ch===ch), sc=qs.filter(q=>st[q.id]).length;
+      const pct=qs.length?Math.round(sc/qs.length*100):0;
+      return `<div class="recrow" data-ch="${escapeHtml(ch)}"><span class="nm">${escapeHtml(ch)}</span>`+
+        `<span class="mini"><i style="width:${pct}%"></i></span><span class="num">${sc}/${qs.length}</span></div>`;
+    }).join('');
+    const list=BANK.filter(q=>st[q.id]);
+    $('#recList').innerHTML = list.length ? list.map(q=>{
+      const x=st[q.id];
+      return `<div class="seen" data-id="${q.id}"><span class="st ${x.ok?'ok':'no'}">${x.ok?'对':'错'}</span>`+
+        `<span class="tx">${escapeHtml(q.stem.slice(0,38))}<small>${escapeHtml(q.ch)} · 刷了 ${x.n} 次</small></span></div>`;
+    }).join('') : '<div class="empty">还没有刷过题。去刷一轮，这里就会长出记录。</div>';
+  }
+  $('#records').onclick=()=>{renderRec();show('s-rec')};
+  $('#recClose').onclick=()=>{show('s-start');refreshHome();};
+  $('#recHome').onclick=()=>{show('s-start');refreshHome();};
+  $('#recCh').addEventListener('click',e=>{
+    const r=e.target.closest('.recrow'); if(!r)return;
+    const ch=r.dataset.ch, st=getSeen();
+    const pool=BANK.filter(q=>q.ch===ch && st[q.id]);
+    if(!pool.length){alert('这一章还没刷过题。');return}
+    begin(pool);
+  });
+  $('#recList').addEventListener('click',e=>{
+    const r=e.target.closest('.seen'); if(!r)return;
+    const q=BANK.find(x=>x.id===r.dataset.id); if(q) begin([q]);
+  });
+  $('#redoAllWrong').onclick=()=>{
+    const ids=store.get('jvq_wrong',[]);
+    if(!ids.length){alert('没有错题。');return}
+    begin(ids.map(id=>BANK.find(q=>q.id===id)).filter(Boolean), true);
+  };
+  $('#clearSeen').onclick=()=>{
+    if(!confirm('清空后所有题回到「新题」池，错题本也会一起清空。\n\n确定吗？')) return;
+    store.set('jvq_seen',{}); store.set('jvq_wrong',[]);
+    refreshHome(); refreshWrongBtn(); renderRec();
+  };
+
+  /* ---------- 自选题目 ---------- */
+  const KIND_FILTERS=[['all','全部'],['c','选择'],['j','判断'],['f','填空'],['b','简答'],['calc','计算']];
+  $('#kinds').innerHTML=KIND_FILTERS.map(([k,l])=>`<button class="chip${k==='all'?' on':''}" data-k="${k}">${l}</button>`).join('');
+  $('#kinds').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b)return;
+    kindFilter=b.dataset.k;
+    $('#kinds').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));
+    renderPick();
+  });
+  function renderPick(){
+    const groups={};
+    BANK.forEach(q=>{
+      if(kindFilter!=='all' && q.k!==kindFilter) return;
+      if(lvFilter!=='all' && q.d!==lvFilter) return;
+      (groups[q.ch]=groups[q.ch]||[]).push(q);
+    });
+    let html='';
+    Object.keys(groups).forEach(ch=>{
+      html+=`<div class="pickhdr">${ch} · ${groups[ch].length}</div>`;
+      groups[ch].forEach(q=>{
+        const on=picked.has(q.id);
+        html+=`<div class="pick${on?' sel':''}" data-id="${q.id}"><span class="box"></span>
+          <span class="tx">${escapeHtml(q.stem.slice(0,46))}<small>${kindOf(q)}${q.stem.length>46?'…':''}</small></span></div>`;
+      });
+    });
+    $('#pickList').innerHTML=html;
+    $('#pickedN').textContent=`已选 ${picked.size}`;
+    $('#pickGo').textContent=`开始（${picked.size} 题）`;
+  }
+  $('#pickList').addEventListener('click',e=>{
+    const row=e.target.closest('.pick'); if(!row)return;
+    const id=row.dataset.id;
+    if(picked.has(id)) picked.delete(id); else picked.add(id);
+    row.classList.toggle('sel', picked.has(id));
+    $('#pickedN').textContent=`已选 ${picked.size}`;
+    $('#pickGo').textContent=`开始（${picked.size} 题）`;
+  });
+  $('#pickClear').onclick=()=>{picked.clear();renderPick();};
+  $('#pickClose').onclick=()=>show('s-start');
+  $('#pickGo').onclick=()=>{
+    if(!picked.size) return;
+    const pool=BANK.filter(q=>picked.has(q.id));
+    begin(pool);
+  };
+  $('#pick').onclick=()=>{renderPick();show('s-pick');};
+
+  /* ---------- 答题 ---------- */
+  function start(){
+    const seen=getSeen();
+    let pool=BANK.filter(q=>sel.has(q.ch) && (homeKind==='all' || q.k===homeKind) && (scope==='all' || !seen[q.id]) && (level==='all' || q.d===level));
+    if(!pool.length){
+      alert(scope==='new' ? '这些章节的新题已经刷完了。\n\n去「刷题记录」重刷，或把范围切到「全部题目」。' : '至少选一章');
+      return;
+    }
+    if(mode==='rand') pool=shuffled(pool);
+    if(count>0) pool=pool.slice(0,count);
+    begin(pool);
+  }
+  function begin(pool, wrongBook){
+    inWrongBook=!!wrongBook;
+    list=pool; idx=0; roundWrong=[]; okN=0; t0=Date.now();
+    show('s-quiz');
+    clearInterval(timer);
+    $('#clock').textContent='0:00';
+    timer=setInterval(()=>{$('#clock').textContent=fmtT(Math.floor((Date.now()-t0)/1000))},1000);
+    render();
+  }
+  function fmtT(s){return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`}
+
+  function render(){
+    const q=list[idx]; answered=false;
+    $('#tag').innerHTML=escapeHtml(q.ch) +
+      (q.k==='c'?'<span class="bd">选择</span>':q.k==='x'?'<span class="bd x">拓展</span>':q.k==='j'?'<span class="bd">判断</span>':
+       q.k==='f'?'<span class="bd">填空</span>':q.k==='b'?'<span class="bd x">简答</span>':q.k==='calc'?'<span class="bd">计算</span>':'');
+    $('#stem').textContent=q.stem;
+    $('#fb').className='fb'; $('#fb').textContent='';
+    $('#exp').className='exp'; $('#exp').innerHTML='';
+    $('#ans').className='ans'; $('#ans').innerHTML='';
+    $('#moodline').className='moodline'; $('#moodline').textContent='';
+    $('#next').disabled=true;
+    $('#next').textContent = idx===list.length-1 ? '看结果' : '下一题';
+    $('#fill').style.width = (idx/list.length*100)+'%';
+    $('#nums').textContent = `${idx+1}/${list.length}`;
+    const box=$('#opts'); box.innerHTML='';
+    if(isOpen(q)){
+      $('#skip').style.display='none';
+      const b=document.createElement('button');
+      b.className='btn ghost small'; b.type='button'; b.textContent='显示参考答案';
+      b.style.marginTop='4px';
+      b.onclick=()=>{ b.style.display='none'; showAnswer(q); };
+      box.appendChild(b);
+    } else {
+      $('#skip').style.display='';
+      q.opts.forEach(o=>{
+        const b=document.createElement('button');
+        b.className='opt'; b.type='button'; b.dataset.k=o.k;
+        b.innerHTML=`<span class="k">${o.k}</span><span class="t"></span>`;
+        b.querySelector('.t').textContent=o.t;
+        b.addEventListener('click',()=>choose(o.k));
+        box.appendChild(b);
+      });
+    }
+  }
+
+  function showAnswer(q){
+    const a=$('#ans');
+    a.className='ans on';
+    a.innerHTML='<span class="al">参考答案</span>';
+    const t=document.createElement('div'); t.textContent=q.a_text||q.ans||''; a.appendChild(t);
+    const row=document.createElement('div'); row.className='selfrow';
+    const ok=document.createElement('button'); ok.className='ok'; ok.textContent='记住了 ✓';
+    const no=document.createElement('button'); no.className='no'; no.textContent='没记住 ✗';
+    ok.onclick=()=>selfGrade(true);
+    no.onclick=()=>selfGrade(false);
+    row.appendChild(no); row.appendChild(ok); a.appendChild(row);
+  }
+
+  function selfGrade(right){
+    if(answered)return;
+    answered=true;
+    const q=list[idx];
+    if(right) okN++; else roundWrong.push({q, mine:'没记住'});
+    markSeen(q, right);
+    if(right && inWrongBook){
+      store.set('jvq_wrong', store.get('jvq_wrong',[]).filter(id=>id!==q.id));
+      refreshWrongBtn();
+    }
+    $('#ans').querySelector('.selfrow').remove();
+    const fb=$('#fb'); fb.className='fb on '+(right?'ok':'no');
+    fb.textContent = right ? '✓ 记为掌握' : '✗ 已加入错题本';
+    if(!right) say($('#moodline'), mood());
+    if(q.e){ const box=$('#exp'); box.className='exp on'; box.innerHTML='<b>解析</b>'; box.append(q.e); }
+    $('#next').disabled=false;
+    $('#fill').style.width=((idx+1)/list.length*100)+'%';
+  }
+
+  function choose(k){
+    if(answered)return;
+    answered=true;
+    const q=list[idx];
+    const right = k===q.a;
+    if(right) okN++; else roundWrong.push({q, mine:k});
+    markSeen(q, right);
+    if(right && inWrongBook){
+      store.set('jvq_wrong', store.get('jvq_wrong',[]).filter(id=>id!==q.id));
+      refreshWrongBtn();
+    }
+    [...$('#opts').children].forEach(b=>{
+      if(!b.dataset.k) return;
+      b.disabled=true;
+      if(b.dataset.k===q.a) b.classList.add('right');
+      else if(b.dataset.k===k) b.classList.add('wrong');
+      else b.classList.add('dim');
+    });
+    const fb=$('#fb');
+    fb.className='fb on '+(right?'ok':'no');
+    fb.textContent = right ? '✓ 答对了' : `✗ 正确答案是 ${q.a}`;
+    if(!right) say($('#moodline'), mood()); else if(Math.random()<0.25) say($('#moodline'), mood());
+    if(q.e){ const box=$('#exp'); box.className='exp on'; box.innerHTML='<b>解析</b>'; box.append(q.e); }
+    $('#skip').style.display='none';
+    $('#next').disabled=false;
+    $('#fill').style.width=((idx+1)/list.length*100)+'%';
+  }
+
+  function next(){
+    if(!answered) return;
+    if(idx<list.length-1){ idx++; render(); }
+    else finish();
+  }
+
+  function finish(){
+    clearInterval(timer);
+    const used=Math.floor((Date.now()-t0)/1000);
+    const total=list.length, pct=Math.round(okN/total*100);
+    $('#score').innerHTML=`${pct}<small>%</small>`;
+    $('#okN').textContent=okN; $('#noN').textContent=total-okN;
+    $('#timeN').textContent=fmtT(used); $('#rateN').textContent=`${okN}/${total}`;
+    $('#endSub').textContent = pct>=90?'你走得很快，快到没来得及看清堆里的每一个对象。'
+      : pct>=75?'差一点也是差，就像差一个 = 或 ==。'
+      : pct>=60?'知识像引用，指错了，后面就都不是原来的对象。'
+      : '别急，所有类都是从 Object 开始的。';
+    const old=store.get('jvq_wrong',[]);
+    store.set('jvq_wrong',[...new Set([...old,...roundWrong.map(x=>x.q.id)])]);
+    store.set('jvq_hist',[...store.get('jvq_hist',[]),{ok:okN,total,date:new Date().toLocaleDateString('zh-CN')}].slice(-20));
+    $('#wlist').innerHTML = roundWrong.length
+      ? `<div class="lbl">本轮错题 · ${roundWrong.length}</div>` + roundWrong.map(({q,mine})=>`
+        <div class="witem"><div class="q">${escapeHtml(q.stem)}</div>
+        <div class="a">${isOpen(q)?'标记：<i>没记住</i>':'你选了 <i>'+mine+'</i>'} · 正确 <b>${isOpen(q)?'见参考答案':q.a}</b> · ${escapeHtml(q.ch)}</div>
+        <div class="exp on"><b>解析</b>${escapeHtml(q.e||(q.a_text||''))}</div></div>`).join('')
+      : `<div class="empty">全对，这轮没有错题 🎉</div>`;
+    $('#redoWrong').style.display = roundWrong.length?'block':'none';
+    $('#redoWrong').textContent=`只刷本轮错题（${roundWrong.length}）`;
+    show('s-end');
+    refreshWrongBtn(); refreshHome();
+  }
+  function escapeHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+
+  function shareText(){
+    const last=store.get('jvq_hist',[]).slice(-1)[0];
+    const count=k=>BANK.filter(q=>q.k===k).length;
+    const head = last ? `我在「Java 基础 · 期末题库」里刷了 ${last.total} 道，对了 ${last.ok} 道。` : `Java SE 基础期末题库，${BANK.length} 道题，逐题带解析。`;
+    return `${head}\n\n${BANK.length} 道题：选择 ${count('c')} · 判断 ${count('j')} · 填空 ${count('f')} · 简答 ${count('b')} · 计算 ${count('calc')}，断网也能刷。\n${mood()}\n—— 忧郁的薄荷`;
+  }
+  async function doShare(){
+    const text=shareText();
+    if(navigator.share){
+      try{ await navigator.share({title:'Java 基础 · 期末题库', text}); return; }catch(e){}
+    }
+    try{
+      await navigator.clipboard.writeText(text);
+      alert('战绩已复制，去粘贴到群里吧。\n\n'+text);
+    }catch(e){
+      const ta=document.createElement('textarea'); ta.value=text;
+      ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); alert('战绩已复制。'); }catch(_){ alert(text); }
+      ta.remove();
+    }
+  }
+  $('#share').onclick=doShare;
+  $('#shareTip').onclick=doShare;
+
+  $('#go').onclick=start;
+  $('#next').onclick=next;
+  $('#skip').onclick=()=>{ if(answered) return; if(isOpen(list[idx])) return; answered=true; const q=list[idx];
+    roundWrong.push({q,mine:'未作答'}); choose._skip=true;
+    [...$('#opts').children].forEach(b=>{ if(!b.dataset.k) return; b.disabled=true; if(b.dataset.k===q.a) b.classList.add('right'); else b.classList.add('dim'); });
+    const fb=$('#fb'); fb.className='fb on no'; fb.textContent=`✗ 正确答案是 ${q.a}`;
+    if(q.e){ const box=$('#exp'); box.className='exp on'; box.innerHTML='<b>解析</b>'; box.append(q.e); }
+    $('#skip').style.display='none'; $('#next').disabled=false;
+    $('#fill').style.width=((idx+1)/list.length*100)+'%';
+  };
+  $('#quit').onclick=()=>{if(confirm('退出本轮？进度不保存。\n\n有些线程，走到一半就该结束。')){clearInterval(timer);show('s-start');refreshHome();}};
+  $('#home').onclick=()=>{show('s-start');refreshHome();refreshWrongBtn();};
+  $('#again').onclick=start;
+  $('#redoWrong').onclick=()=>{const l=roundWrong.map(x=>x.q); if(l.length) begin(l)};
+  $('#wrongbook').onclick=()=>{
+    const ids=store.get('jvq_wrong',[]);
+    if(!ids.length){alert('错题本是空的，像一个还没被 new 出来的对象。');return}
+    const pool=ids.map(id=>BANK.find(q=>q.id===id)).filter(Boolean);
+    if(!pool.length){store.set('jvq_wrong',[]);refreshWrongBtn();return}
+    begin(pool,true);
+  };
+  document.addEventListener('keydown',e=>{
+    if($('#s-study').classList.contains('on')){
+      if(e.key==='ArrowLeft') $('#stPrev').click();
+      if(e.key==='ArrowRight') $('#stNext').click();
+      return;
+    }
+    if(!$('#s-quiz').classList.contains('on'))return;
+    if(isOpen(list[idx])){ if(e.key==='Enter') next(); return; }
+    const k=e.key.toUpperCase();
+    if(k.length===1 && 'ABCD'.includes(k)) choose(k);
+    if(e.key==='Enter') next();
+  });
+})();
+
+</script>
+</body>
+</html>
