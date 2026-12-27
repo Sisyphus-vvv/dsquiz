@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f2ff">
+<meta name="description" content="Java 答案背题库：单选、判断、简答、编程，背题与自测，离线可用">
+<title>Java 答案背题库</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#eaf3ff; --bg2:#d5e8ff; --card:rgba(255,255,255,.91); --ghost:rgba(255,255,255,.72);
+  --fg:#172d47; --dim:#657f9d; --line:rgba(45,95,165,.16);
+  --acc:#2563eb; --acc2:#1d4ed8; --ansBg:rgba(37,99,235,.07); --optBg:rgba(255,255,255,.58);
+  --good:#1f8a5b; --goodbg:rgba(31,138,91,.10); --bad:#c54848; --badbg:rgba(197,72,72,.10);
+  --shadow:0 18px 40px rgba(30,75,150,.12), 0 2px 8px rgba(30,75,150,.06);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong","SimSun",serif;
+  --mc:#2563eb; --judge:#13876a; --short:#a96500; --prog:#7645cf;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#0d1a2c; --bg2:#091524; --card:rgba(20,34,54,.94); --ghost:rgba(28,45,70,.78);
+    --fg:#e6eefb; --dim:#8ea4c0; --line:rgba(125,160,215,.20);
+    --acc:#60a5fa; --acc2:#3b82f6; --ansBg:rgba(96,165,250,.10); --optBg:rgba(28,45,70,.62);
+    --good:#4ade80; --goodbg:rgba(74,222,128,.10); --bad:#f87171; --badbg:rgba(248,113,113,.10);
+    --shadow:0 18px 40px rgba(0,0,0,.30), 0 2px 8px rgba(0,0,0,.18);
+    --mc:#7cb0ff; --judge:#4bd3a7; --short:#f0b25b; --prog:#b896ff;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--fg);
+  font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;
+  overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{min-height:100dvh;
+  background:radial-gradient(80% 50% at 8% 0%, rgba(255,255,255,.85) 0%, transparent 60%),
+             linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);
+  background-attachment:fixed;}
+@media (prefers-color-scheme: dark){
+  body{background:radial-gradient(80% 50% at 8% 0%, rgba(80,130,220,.12) 0%, transparent 60%),
+             linear-gradient(160deg, var(--bg) 0%, var(--bg2) 100%);}
+}
+#app{max-width:680px;margin:0 auto;padding:16px 14px calc(24px + env(safe-area-inset-bottom));}
+.screen{display:none;animation:fade .24s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+h1{font-family:var(--serif);font-size:29px;line-height:1.3;font-weight:600;letter-spacing:3px;
+  text-align:center;margin:10px 0 6px;color:var(--fg);text-shadow:0 1px 0 rgba(255,255,255,.45)}
+@media (prefers-color-scheme: dark){h1{text-shadow:none}}
+.kicker{font-size:11px;letter-spacing:2px;color:var(--dim);text-align:center;margin:0 0 8px;font-weight:600}
+.sub{color:var(--dim);font-size:12.5px;margin:8px 0 0;text-align:center;line-height:1.9}
+.hero{padding:14px 4px 14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px 17px;box-shadow:var(--shadow)}
+.stats-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--dim)}
+.stats-head b{font-size:23px;color:var(--fg);font-family:var(--serif);font-weight:600}
+.bar{height:9px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0 9px}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#60a5fa,var(--acc2));transition:width .25s ease}
+.bar.thin{height:4px;margin:0 0 14px}
+.stats-foot{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--dim);flex-wrap:wrap}
+.label{font-size:12px;color:var(--dim);margin:20px 2px 9px;font-weight:600;letter-spacing:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--ghost);color:var(--fg);border-radius:999px;
+  padding:7px 13px;font:inherit;font-size:13px;cursor:pointer;transition:.18s;white-space:nowrap;touch-action:manipulation}
+.chip em{font-style:normal;font-size:11px;opacity:.55;margin-left:4px}
+.chip.on{background:var(--ansBg);border-color:rgba(37,99,235,.4);color:var(--acc);font-weight:700}
+.chip:active{transform:scale(.97)}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:100%;
+  border:1px solid transparent;border-radius:16px;padding:13px 16px;font:inherit;font-weight:700;
+  color:#f8fbff;background:linear-gradient(180deg,#3b82f6,#2563eb);cursor:pointer;letter-spacing:.5px;
+  box-shadow:0 10px 22px rgba(37,99,235,.20), inset 0 1px 0 rgba(255,255,255,.18);
+  transition:transform .15s,opacity .15s;touch-action:manipulation}
+.btn:active{transform:scale(.99)}
+.btn small{font-weight:400;font-size:11.5px;opacity:.9;letter-spacing:0}
+.btn.ghost{background:var(--ghost);color:var(--fg);border-color:var(--line);box-shadow:none}
+.btn:disabled{opacity:.38;cursor:default;transform:none;box-shadow:none}
+.btn.big{padding:15px 16px;margin-top:11px;font-size:16px}
+.btn.small{padding:12px 14px;font-size:14.5px;border-radius:14px}
+.btn.soft{background:var(--ghost);color:var(--fg);border-color:var(--line);box-shadow:none;padding:11px 12px;font-size:14px}
+.btn.soft.ok{color:var(--good);background:var(--goodbg);border-color:rgba(31,138,91,.35)}
+.btn.soft.no{color:var(--bad);background:var(--badbg);border-color:rgba(197,72,72,.35)}
+.btn.soft.ok.active{background:var(--good);color:#fff;border-color:transparent}
+.btn.soft.no.active{background:var(--bad);color:#fff;border-color:transparent}
+.quick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.quick-card{background:var(--ghost);border:1px solid var(--line);border-radius:16px;padding:11px 14px;
+  text-align:left;cursor:pointer;color:var(--fg);font:inherit;transition:.18s;touch-action:manipulation}
+.quick-card:active{transform:scale(.98)}
+.quick-card b{display:block;font-size:22px;font-weight:800;line-height:1.3;font-family:var(--serif)}
+.quick-card span{font-size:11.5px;color:var(--dim);display:block;line-height:1.5}
+.toggles{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;flex-wrap:wrap}
+.switch{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none}
+.switch input{accent-color:var(--acc);width:16px;height:16px;margin:0}
+.link{background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:3px;padding:5px 2px;touch-action:manipulation}
+.link.danger{color:var(--bad)}
+.source{margin-top:17px;font-size:12.5px;color:var(--dim);background:var(--ghost);
+  border:1px dashed var(--line);border-radius:14px;padding:10px 13px;line-height:1.75}
+.source summary{cursor:pointer;font-weight:600;color:var(--fg)}
+.source p{margin:7px 0 0}
+.home-danger{text-align:center;margin-top:8px}
+.topbar{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.iconbtn{flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);
+  background:var(--ghost);color:var(--fg);font-size:24px;line-height:1;cursor:pointer;
+  display:grid;place-items:center;padding:0 0 3px;touch-action:manipulation}
+.topbar .title{flex:1;text-align:center;font-family:var(--serif);font-size:18px;letter-spacing:1px;font-weight:600;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.counter{flex:0 0 auto;min-width:58px;text-align:right;font-size:12px;color:var(--dim);
+  font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px 17px 19px;
+  box-shadow:var(--shadow);min-height:300px;display:flex;flex-direction:column}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px;
+  font-size:11.5px;color:var(--dim)}
+.badge{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.5px;
+  padding:3px 10px;border-radius:999px;line-height:1.6}
+.badge.mc{background:rgba(37,99,235,.12);color:var(--mc)}
+.badge.judge{background:rgba(19,135,106,.12);color:var(--judge)}
+.badge.short{background:rgba(169,101,0,.12);color:var(--short)}
+.badge.prog{background:rgba(118,69,207,.12);color:var(--prog)}
+.q{font-size:18px;line-height:1.75;font-weight:600;color:var(--fg);white-space:pre-wrap;
+  overflow-wrap:anywhere;margin:2px 0 16px}
+.opts{display:flex;flex-direction:column;gap:9px;margin-top:2px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+  background:var(--optBg);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+  color:var(--fg);font:inherit;font-size:15px;line-height:1.55;cursor:pointer;
+  transition:.15s;touch-action:manipulation;appearance:none}
+.opt .letter{flex:0 0 24px;height:24px;border-radius:50%;display:grid;place-items:center;
+  font-weight:700;font-size:12.5px;background:var(--line);color:var(--dim);margin-top:1px}
+.opt .txt{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.opt.static{cursor:default}
+.opt.correct{border-color:rgba(31,138,91,.5);background:var(--goodbg)}
+.opt.correct .letter{background:var(--good);color:#fff}
+.opt.wrong{border-color:rgba(197,72,72,.5);background:var(--badbg)}
+.opt.wrong .letter{background:var(--bad);color:#fff}
+.opt:disabled{opacity:1}
+.answerbox{margin-top:15px;border-left:3px solid var(--acc);background:var(--ansBg);
+  border-radius:0 14px 14px 0;padding:11px 14px}
+.answer-label{font-size:10.5px;letter-spacing:1.5px;color:var(--dim);font-weight:700;margin-bottom:5px}
+.ans-line{display:flex;gap:8px;align-items:baseline;font-size:15.5px;line-height:1.7}
+.ans-letter{font-weight:800;color:var(--acc)}
+.ans-text{font-size:15px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+pre.code{margin:6px 0 0;padding:13px;border-radius:14px;background:#0f1f33;color:#dce9ff;
+  font:12.5px/1.65 "SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.feedback{margin-top:13px;border-radius:14px;padding:10px 14px;font-size:13.5px;font-weight:700}
+.feedback.ok{background:var(--goodbg);color:var(--good)}
+.feedback.bad{background:var(--badbg);color:var(--bad)}
+.selfgrade{display:flex;gap:9px;margin-top:13px}
+.selfgrade .btn{flex:1}
+.bottom-bar{position:sticky;bottom:0;z-index:30;display:flex;gap:9px;margin-top:14px;
+  padding:12px 0 calc(8px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg, transparent, var(--bg) 30%)}
+.bottom-bar .prev{flex:0 0 86px}
+.bottom-bar .main{flex:1}
+.end-row{text-align:center;padding:2px 0 12px}
+.scope-note{font-size:11.5px;color:var(--dim);text-align:center;margin-top:12px;line-height:1.7}
+.result-card{background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:24px 18px 20px;box-shadow:var(--shadow);text-align:center;margin-top:6px}
+.result-kicker{font-size:11.5px;letter-spacing:2px;color:var(--dim);font-weight:700}
+.big{font-family:var(--serif);font-size:54px;line-height:1.1;font-weight:600;color:var(--fg);margin:9px 0 3px}
+.big small{font-size:18px;color:var(--dim);margin-left:4px;letter-spacing:0}
+.result-sub{color:var(--dim);font-size:14px}
+.result-meta{display:flex;justify-content:center;gap:18px;margin-top:14px;color:var(--dim);
+  font-size:12.5px;flex-wrap:wrap}
+.res-wrong{margin-top:14px;background:var(--ghost);border:1px solid var(--line);border-radius:16px;padding:11px 14px}
+.res-wrong-label{font-size:11.5px;color:var(--dim);font-weight:700;letter-spacing:1px;margin-bottom:4px}
+.res-wrong-nums{font-size:13.5px;color:var(--bad);line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.res-wrong-none{font-size:13px;color:var(--good)}
+.result-actions{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.result-actions .btn{margin-top:0}
+.wrong-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.wrong-actions .btn{padding:12px;font-size:14px}
+.wrong-actions .full{grid-column:1 / -1}
+.wrong-empty{text-align:center;color:var(--dim);font-size:13px;padding:26px 10px;line-height:1.9}
+.list{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.list-item{background:var(--ghost);border:1px solid var(--line);border-radius:14px;padding:11px 13px;
+  text-align:left;color:var(--fg);font:inherit;cursor:pointer;touch-action:manipulation}
+.list-item:active{transform:scale(.99)}
+.li-head{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:var(--dim)}
+.li-q{font-size:13.5px;line-height:1.65;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note{font-size:12.5px;color:var(--dim);background:var(--ghost);border:1px dashed var(--line);
+  border-radius:14px;padding:10px 13px;line-height:1.75;margin:0 0 12px}
+.tabs{display:flex;gap:8px;margin:12px 0}
+.tabs button{flex:1;border:1px solid var(--line);background:var(--ghost);color:var(--dim);
+  border-radius:12px;padding:9px 8px;font:inherit;font-size:12.5px;cursor:pointer;touch-action:manipulation}
+.tabs button.on{background:var(--ansBg);border-color:rgba(37,99,235,.4);color:var(--acc);font-weight:700}
+.ref-count{font-size:12px;color:var(--dim);margin:4px 2px 9px}
+.ref-item{background:var(--ghost);border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:8px}
+.ref-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim)}
+.ref-ans{color:var(--acc);font-weight:800;font-size:12.5px}
+.ref-q{font-size:13.5px;line-height:1.65;margin-top:4px;overflow-wrap:anywhere}
+.ref-opts{font-size:11.5px;color:var(--dim);line-height:1.65;margin-top:4px;overflow-wrap:anywhere}
+.fill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fill-item{background:var(--ghost);border:1px solid var(--line);border-radius:11px;
+  padding:8px 10px;display:flex;gap:8px;align-items:baseline;min-width:0}
+.fill-no{flex:0 0 auto;font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums}
+.fill-a{font-size:13px;line-height:1.55;overflow-wrap:anywhere;min-width:0}
+.hidden{display:none !important}
+@media (max-width:360px){
+  h1{font-size:26px}
+  .q{font-size:17px}
+  .fill-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 首页 -->
+  <section id="home" class="screen on">
+    <div class="hero">
+      <div class="kicker">答案.docx · 背诵版</div>
+      <h1>Java 背题库</h1>
+      <p class="sub" id="homeSub"></p>
+    </div>
+
+    <div class="panel">
+      <div class="stats-head"><span id="scopeLabel">全部题目</span><b id="pct">0%</b></div>
+      <div class="bar"><i id="barFill"></i></div>
+      <div class="stats-foot"><span id="masteredText">已掌握 0 / 341</span><span id="wrongText">错题 0</span></div>
+    </div>
+
+    <div class="label">选择题型</div>
+    <div class="chips" id="sectionChips"></div>
+
+    <button class="btn big" id="startStudy">
+      <span id="studyTitle">开始背题</span>
+      <small>先想再看答案，适合快速过题</small>
+    </button>
+    <button class="btn ghost big" id="startTest">
+      <span>开始自测</span>
+      <small>选择判断当场判分，简答编程自评</small>
+    </button>
+
+    <div class="quick-row">
+      <button class="quick-card" id="openWrong"><b id="wrongBadge">0</b><span>错题本 · 重做 / 背错题</span></button>
+      <button class="quick-card" id="openRef"><b id="refBadge">132</b><span>答案速记 · 缺题干答案</span></button>
+    </div>
+
+    <div class="toggles">
+      <label class="switch"><input type="checkbox" id="shuffleToggle"><span>随机顺序</span></label>
+      <button class="link" id="resetData">清空掌握与错题记录</button>
+    </div>
+
+    <details class="source">
+      <summary>题库说明</summary>
+      <p id="sourceNote"></p>
+    </details>
+  </section>
+
+  <!-- 背题 / 自测 -->
+  <section id="play" class="screen">
+    <header class="topbar">
+      <button class="iconbtn" id="playBack" aria-label="返回">‹</button>
+      <div class="title" id="playTitle">背题</div>
+      <div class="counter" id="counter">1 / 341</div>
+    </header>
+    <div class="bar thin"><i id="playBar"></i></div>
+
+    <div class="card" id="card">
+      <div class="card-head">
+        <span class="badge" id="kindBadge">单选题</span>
+        <span id="noLabel">原题 1</span>
+      </div>
+      <div class="q" id="question"></div>
+      <div class="opts" id="options"></div>
+      <div class="answerbox" id="answerBox" hidden></div>
+    </div>
+
+    <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+    <div class="selfgrade" id="selfGrade" hidden></div>
+
+    <div class="bottom-bar">
+      <button class="btn ghost small prev" id="prevBtn">上一题</button>
+      <button class="btn small main" id="mainBtn">显示答案</button>
+    </div>
+    <div class="end-row"><button class="link" id="endBtn">结束本轮</button></div>
+  </section>
+
+  <!-- 本轮结果 -->
+  <section id="result" class="screen">
+    <header class="topbar">
+      <button class="iconbtn" id="resultBack" aria-label="返回首页">‹</button>
+      <div class="title">本轮结果</div>
+      <div class="counter"></div>
+    </header>
+    <div class="result-card">
+      <div class="result-kicker" id="resKicker">本轮自测</div>
+      <div class="big" id="resBig">0<small>%</small></div>
+      <div class="result-sub" id="resSub"></div>
+      <div class="result-meta" id="resMeta"></div>
+    </div>
+    <div class="res-wrong" id="resWrong"></div>
+    <div class="result-actions">
+      <button class="btn" id="resRetry">再测一轮</button>
+      <button class="btn ghost" id="resWrongBtn">只做本轮错题</button>
+      <button class="btn ghost" id="resHome">回到首页</button>
+    </div>
+  </section>
+
+  <!-- 错题本 -->
+  <section id="wrong" class="screen">
+    <header class="topbar">
+      <button class="iconbtn" id="wrongBack" aria-label="返回">‹</button>
+      <div class="title">错题本</div>
+      <div class="counter" id="wrongCount">0 题</div>
+    </header>
+    <div class="wrong-actions">
+      <button class="btn" id="wrongTest">重做错题</button>
+      <button class="btn ghost" id="wrongStudy">背错题</button>
+      <button class="link danger full" id="wrongClear">清空错题</button>
+    </div>
+    <div class="wrong-empty" id="wrongEmpty">还没有错题。<br>自测答错或背题标记「没记住」的题目会出现在这里。</div>
+    <div class="list" id="wrongList"></div>
+  </section>
+
+  <!-- 答案速记 -->
+  <section id="ref" class="screen">
+    <header class="topbar">
+      <button class="iconbtn" id="refBack" aria-label="返回">‹</button>
+      <div class="title">答案速记</div>
+      <div class="counter" id="refCount"></div>
+    </header>
+    <p class="note" id="refNote"></p>
+    <div class="tabs" id="refTabs">
+      <button data-tab="codeGap">选择题（缺代码）</button>
+      <button data-tab="fill">填空题答案</button>
+    </div>
+    <div id="refList"></div>
+  </section>
+
+</div>
+
+<script>
+const DATA = {"title":"Java 答案背题库","source":"聊天记录_20261227_174337.zip / 答案.docx","items":[{"id":"c1","no":1,"kind":"mc","q":"以下哪个方法用于获取字符串的子串","options":[["A","cut()"],["B","split()"],["C","substring()"],["D","substr()"]],"a":"C"},{"id":"c2","no":2,"kind":"mc","q":"以下关于静态方法的描述正确的是","options":[["A","属于对象"],["B","可直接访问实例变量"],["C","可通过类名调用"],["D","可直接调用实例方法"]],"a":"C"},{"id":"c3","no":3,"kind":"mc","q":"以下哪个修饰符的成员可被同一包的类和不同包的非子类访问","options":[["A","public"],["B","private"],["C","protected"],["D","default"]],"a":"A"},{"id":"c4","no":4,"kind":"mc","q":"构造方法可以被重载吗","options":[["A","必须与父类构造方法一致"],["B","不可以"],["C","只能重载一次"],["D","可以"]],"a":"D"},{"id":"c5","no":5,"kind":"mc","q":"用于强制类型转换的运算符是","options":[["A","{}"],["B","()"],["C","\u003c>"],["D","[]"]],"a":"B"},{"id":"c6","no":6,"kind":"mc","q":"多态的好处是","options":[["A","以上都对"],["B","简化代码"],["C","提高代码复用性"],["D","提高代码扩展性"]],"a":"A"},{"id":"c7","no":7,"kind":"mc","q":"以下哪个集合是有序可重复的","options":[["A","Set"],["B","List"],["C","Map"],["D","Queue"]],"a":"B"},{"id":"c8","no":8,"kind":"mc","q":"以下哪个变量声明是正确的","options":[["A","float 3.14;"],["B","double void"],["C","String $name"],["D","int 1a"]],"a":"C"},{"id":"c10","no":10,"kind":"mc","q":"用于声明常量的关键字是","options":[["A","const"],["B","static"],["C","final"],["D","define"]],"a":"C"},{"id":"c11","no":11,"kind":"mc","q":"以下关于Java泛型的描述错误的是","options":[["A","运行时保留类型信息"],["B","避免强制类型转换"],["C","编译时检查类型"],["D","提高代码复用性"]],"a":"A"},{"id":"c13","no":13,"kind":"mc","q":"多态的前提条件不包括","options":[["A","方法重载"],["B","重写"],["C","父类引用指向子类对象"],["D","继承"]],"a":"A"},{"id":"c14","no":14,"kind":"mc","q":"以下哪个关键字用于导入包中的类","options":[["A","import"],["B","include"],["C","package"],["D","require"]],"a":"A"},{"id":"c15","no":15,"kind":"mc","q":"以下哪个方法用于删除List中的元素","options":[["A","delete()"],["B","remove()"],["C","clear()"],["D","erase()"]],"a":"B"},{"id":"c16","no":16,"kind":"mc","q":"Java程序的后缀名是","options":[["A","jar"],["B","javac"],["C","java"],["D","class"]],"a":"C"},{"id":"c17","no":17,"kind":"mc","q":"以下哪个方法用于将字符串中的字符全部转为大写","options":[["A","convertUpper()"],["B","toUpper()"],["C","toUpperCase()"],["D","upperCase()"]],"a":"C"},{"id":"c18","no":18,"kind":"mc","q":"以下哪个方法可以将数组转为List","options":[["A","Array.asList()"],["B","Arrays.toList()"],["C","Collection.convert()"],["D","List.fromArray()"]],"a":"A"},{"id":"c20","no":20,"kind":"mc","q":"以下哪个方法用于删除Map中的指定键值对","options":[["A","clear()"],["B","delete()"],["C","erase()"],["D","remove()"]],"a":"D"},{"id":"c22","no":22,"kind":"mc","q":"以下哪个关键字用于终止switch语句","options":[["A","return"],["B","exit"],["C","break"],["D","continue"]],"a":"C"},{"id":"c25","no":25,"kind":"mc","q":"抽象类与接口的区别是","options":[["A","接口可包含静态方法（Java 8+）"],["B","抽象类可包含非抽象方法"],["C","以上都对"],["D","类可实现多个接口，但只能继承一个抽象类"]],"a":"C"},{"id":"c26","no":26,"kind":"mc","q":"以下哪个集合是线程不安全的","options":[["A","Vector"],["B","ConcurrentHashMap"],["C","Hashtable"],["D","ArrayList"]],"a":"D"},{"id":"c27","no":27,"kind":"mc","q":"以下哪个关键字可以阻止类被继承","options":[["A","private"],["B","abstract"],["C","final"],["D","static"]],"a":"C"},{"id":"c29","no":29,"kind":"mc","q":"Java编译命令的正确写法是","options":[["A","compile Test.java"],["B","java Test.java"],["C","run Test.java"],["D","javac Test.java"]],"a":"D"},{"id":"c30","no":30,"kind":"mc","q":"以下哪个异常是因算术运算错误引起的","options":[["A","NullPointerException"],["B","IndexOutOfBoundsException"],["C","ClassCastException"],["D","ArithmeticException"]],"a":"D"},{"id":"c31","no":31,"kind":"mc","q":"以下哪个不属于Java基本数据类型的是","options":[["A","String"],["B","char"],["C","int"],["D","double"]],"a":"A"},{"id":"c32","no":32,"kind":"mc","q":"集合的长度通过哪个方法获取","options":[["A","getSize()"],["B","size()"],["C","count()"],["D","length()"]],"a":"B"},{"id":"c33","no":33,"kind":"mc","q":"以下哪个方法用于判断字符串是否以指定前缀开始","options":[["A","startsWith()"],["B","beginWith()"],["C","startWith()"],["D","prefix()"]],"a":"A"},{"id":"c35","no":35,"kind":"mc","q":"以下关于泛型通配符的描述正确的是","options":[["A","? 表示任意类型"],["B","? extends T 表示只能是T的父类"],["C","通配符可用于类的声明"],["D","? super T 表示只能是T的子类"]],"a":"A"},{"id":"c36","no":36,"kind":"mc","q":"以下哪个是Object类的方法","options":[["A","size()"],["B","toString()"],["C","parseInt()"],["D","length()"]],"a":"B"},{"id":"c38","no":38,"kind":"mc","q":"以下关于try-with-resources的描述正确的是","options":[["A","必须搭配finally块使用"],["B","资源声明必须在try外部"],["C","只能处理IO异常"],["D","自动关闭实现AutoCloseable接口的资源"]],"a":"D"},{"id":"c39","no":39,"kind":"mc","q":"接口中定义的变量默认使用的修饰符组合是","options":[["A","final"],["B","static"],["C","public static final"],["D","public"]],"a":"C"},{"id":"c40","no":40,"kind":"mc","q":"以下关于final修饰变量的描述正确的是","options":[["A","引用不可变，对象内容可变"],["B","引用可指向新对象"],["C","引用和对象内容都不可变"],["D","基本类型变量值可修改"]],"a":"A"},{"id":"c42","no":42,"kind":"mc","q":"以下哪个方法用于向Map中添加键值对","options":[["A","put()"],["B","insert()"],["C","add()"],["D","set()"]],"a":"A"},{"id":"c43","no":43,"kind":"mc","q":"以下哪个关键字用于修饰抽象类","options":[["A","static"],["B","abstract"],["C","final"],["D","interface"]],"a":"B"},{"id":"c44","no":44,"kind":"mc","q":"以下哪个方法可以将整数转为字符串","options":[["A","String.valueOf()"],["B","A和B"],["C","int.toString()"],["D","Integer.toString()"]],"a":"B"},{"id":"c45","no":45,"kind":"mc","q":"获取键盘输入整数的方法是","options":[["A","nextLine()"],["B","nextInt()"],["C","next()"],["D","nextDouble()"]],"a":"B"},{"id":"c47","no":47,"kind":"mc","q":"以下哪个方法用于获取Map中所有键的集合","options":[["A","keys()"],["B","getKeys()"],["C","keySet"],["D","keySet()"]],"a":"D"},{"id":"c49","no":49,"kind":"mc","q":"以下哪个集合是栈结构","options":[["A","Queue"],["B","List"],["C","Map"],["D","Stack"]],"a":"D"},{"id":"c50","no":50,"kind":"mc","q":"以下关于构造方法的描述错误的是","options":[["A","定义有参构造后默认无参构造仍存在"],["B","不能return值"],["C","方法名与类名相同"],["D","无返回值类型"]],"a":"A"},{"id":"c51","no":51,"kind":"mc","q":"以下关于抽象类和接口的选择原则描述正确的是","options":[["A","接口不能包含方法实现，所以不常用"],["B","“is-a”关系用抽象类，“has-a”能力用接口"],["C","优先使用抽象类"],["D","抽象类可多继承，接口不行"]],"a":"B"},{"id":"c53","no":53,"kind":"mc","q":"以下哪个方法用于判断List是否为空","options":[["A","isBlank()"],["B","isNull()"],["C","hasElements()"],["D","isEmpty()"]],"a":"D"},{"id":"c54","no":54,"kind":"mc","q":"以下哪个修饰符的成员不能被继承","options":[["A","default"],["B","public"],["C","private"],["D","protected"]],"a":"C"},{"id":"c56","no":56,"kind":"mc","q":"以下关于重写的描述错误的是","options":[["A","参数列表必须相同"],["B","访问权限不能严于父类"],["C","返回值类型必须相同"],["D","方法名必须相同"]],"a":"C"},{"id":"c57","no":57,"kind":"mc","q":"以下哪个关键字用于声明类","options":[["A","interface"],["B","abstract"],["C","class"],["D","static"]],"a":"C"},{"id":"c58","no":58,"kind":"mc","q":"以下哪个关键字用于声明方法可能抛出的异常","options":[["A","try"],["B","throw"],["C","throws"],["D","catch"]],"a":"C"},{"id":"c59","no":59,"kind":"mc","q":"以下哪个异常是类型转换错误引起的","options":[["A","NullPointerException"],["B","IllegalArgumentException"],["C","ArithmeticException"],["D","ClassCastException"]],"a":"D"},{"id":"c60","no":60,"kind":"mc","q":"捕获异常的关键字是","options":[["A","throw"],["B","finally"],["C","try"],["D","catch"]],"a":"D"},{"id":"c61","no":61,"kind":"mc","q":"以下哪个方法用于将基本类型转为包装类","options":[["A","parse()"],["B","convert()"],["C","wrap()"],["D","valueOf()"]],"a":"D"},{"id":"c62","no":62,"kind":"mc","q":"以下哪个修饰符的成员只能被同一包的类访问","options":[["A","protected"],["B","public"],["C","default"],["D","private"]],"a":"C"},{"id":"c63","no":63,"kind":"mc","q":"以下哪个方法用于清空List中的所有元素","options":[["A","deleteAll()"],["B","clear()"],["C","erase()"],["D","removeAll()"]],"a":"B"},{"id":"c64","no":64,"kind":"mc","q":"构造方法的作用是","options":[["A","调用方法"],["B","初始化对象"],["C","继承父类"],["D","返回对象"]],"a":"B"},{"id":"c65","no":65,"kind":"mc","q":"声明包的关键字是","options":[["A","module"],["B","import"],["C","namespace"],["D","package"]],"a":"D"},{"id":"c66","no":66,"kind":"mc","q":"以下哪个修饰符的成员可被访问的范围是同一类、同一包、不同包的子类","options":[["A","public"],["B","default"],["C","private"],["D","protected"]],"a":"D"},{"id":"c67","no":67,"kind":"mc","q":"以下哪个集合不允许重复元素","options":[["A","LinkedList"],["B","Vector"],["C","ArrayList"],["D","HashSet"]],"a":"D"},{"id":"c68","no":68,"kind":"mc","q":"以下关于集合框架的描述正确的是","options":[["A","Collection是所有集合的父接口"],["B","Map继承自Collection"],["C","Queue不继承自Collection"],["D","List和Set继承自Collection"]],"a":"D"},{"id":"c69","no":69,"kind":"mc","q":"以下关于接口的描述错误的是","options":[["A","接口不能被实例化"],["B","接口可以继承多个接口"],["C","接口中的变量默认是可变的"],["D","接口中的方法默认是抽象的"]],"a":"C"},{"id":"c70","no":70,"kind":"mc","q":"运行Java字节码文件的命令是","options":[["A","execute"],["B","java"],["C","run"],["D","javac"]],"a":"B"},{"id":"c71","no":71,"kind":"mc","q":"以下哪个方法用于获取字符串的字节数组","options":[["A","convertToByte()"],["B","toByte()"],["C","byteArray()"],["D","getBytes()"]],"a":"D"},{"id":"c75","no":75,"kind":"mc","q":"以下哪个方法用于比较两个字符串的大小（按字典顺序）","options":[["A","equals()"],["B","compareTo()"],["C","compare()"],["D","equalsIgnoreCase()"]],"a":"B"},{"id":"c77","no":77,"kind":"mc","q":"以下哪个方法用于获取字符串的哈希码","options":[["A","getHash()"],["B","hash()"],["C","computeHash()"],["D","hashCode()"]],"a":"D"},{"id":"c79","no":79,"kind":"mc","q":"以下哪个异常是因空指针引起的","options":[["A","ArithmeticException"],["B","NullPointerException"],["C","ClassCastException"],["D","IndexOutOfBoundsException"]],"a":"B"},{"id":"c80","no":80,"kind":"mc","q":"将字符串转为整数的方法是","options":[["A","Integer.parseInt()"],["B","String.toInt()"],["C","String.parseInteger()"],["D","Integer.convert()"]],"a":"A"},{"id":"c81","no":81,"kind":"mc","q":"String类的concat()方法的作用是","options":[["A","比较字符串"],["B","截取字符串"],["C","转换大小写"],["D","拼接字符串"]],"a":"D"},{"id":"c82","no":82,"kind":"mc","q":"以下哪个方法用于排序数组","options":[["A","List.sort()"],["B","Array.sort()"],["C","Collections.sort()"],["D","Arrays.sort()"]],"a":"D"},{"id":"c83","no":83,"kind":"mc","q":"以下哪个集合的迭代器支持在迭代过程中修改集合","options":[["A","ArrayList的普通迭代器"],["B","CopyOnWriteArrayList的迭代器"],["C","TreeSet的普通迭代器"],["D","HashSet的普通迭代器"]],"a":"B"},{"id":"c84","no":84,"kind":"mc","q":"以下关于Java垃圾回收的描述错误的是","options":[["A","程序员不能直接调用垃圾回收器"],["B","垃圾回收一定在程序运行时执行"],["C","通过finalize()方法在回收前做清理"],["D","自动回收不再使用的对象"]],"a":"B"},{"id":"c85","no":85,"kind":"mc","q":"StringBuffer与String的区别是","options":[["A","StringBuffer是不可变的"],["B","StringBuffer效率更高（频繁修改时）"],["C","StringBuffer不能拼接字符串"],["D","String是可变的"]],"a":"B"},{"id":"c86","no":86,"kind":"mc","q":"以下哪个集合的底层数据结构是链表","options":[["A","ArrayList"],["B","LinkedList"],["C","TreeSet"],["D","HashSet"]],"a":"B"},{"id":"c88","no":88,"kind":"mc","q":"以下关于向上转型的描述正确的是","options":[["A","子类对象转为父类对象"],["B","需要强制转换"],["C","会丢失父类方法"],["D","父类对象转为子类对象"]],"a":"A"},{"id":"c89","no":89,"kind":"mc","q":"以下哪个方法可以将字符串转为字符数组","options":[["A","toChar()"],["B","toCharArray()"],["C","charArray()"],["D","convertToChar()"]],"a":"B"},{"id":"c90","no":90,"kind":"mc","q":"面向对象的三大特征不包括","options":[["A","封装"],["B","继承"],["C","多态"],["D","结构化"]],"a":"D"},{"id":"c91","no":91,"kind":"mc","q":"以下关于方法重载的描述错误的是","options":[["A","方法名必须相同"],["B","可在同一类中"],["C","返回值类型必须不同"],["D","参数列表必须不同"]],"a":"C"},{"id":"c92","no":92,"kind":"mc","q":"以下哪个是Java的引用数据类型","options":[["A","short"],["B","long"],["C","byte"],["D","array"]],"a":"D"},{"id":"c93","no":93,"kind":"mc","q":"以下关于final修饰类的描述正确的是","options":[["A","不可被继承"],["B","可被实例化多次"],["C","可被继承"],["D","可包含抽象方法"]],"a":"A"},{"id":"c94","no":94,"kind":"mc","q":"以下哪个异常是运行时异常","options":[["A","ClassNotFoundException"],["B","IOException"],["C","SQLException"],["D","NullPointerException"]],"a":"D"},{"id":"c98","no":98,"kind":"mc","q":"以下哪个变量的作用域最大","options":[["A","方法内的局部变量"],["B","if语句内的变量"],["C","类的成员变量"],["D","循环内的变量"]],"a":"C"},{"id":"c100","no":100,"kind":"mc","q":"抽象类的特点是","options":[["A","以上都不对"],["B","可实例化"],["C","必须包含抽象方法"],["D","不能有抽象方法"]],"a":"A"},{"id":"c101","no":101,"kind":"mc","q":"以下哪个方法用于判断Map是否包含指定键","options":[["A","containsKey()"],["B","includeKey()"],["C","checkKey()"],["D","hasKey()"]],"a":"A"},{"id":"c102","no":102,"kind":"mc","q":"String类的equals()方法用于比较","options":[["A","内容"],["B","类型"],["C","哈希码"],["D","地址"]],"a":"A"},{"id":"c104","no":104,"kind":"mc","q":"短路与运算符是","options":[["A","&&"],["B","&"]],"a":"A"},{"id":"c105","no":105,"kind":"mc","q":"以下哪个不是Object类的方法","options":[["A","length()"],["B","toString()"],["C","hashCode()"],["D","equals()"]],"a":"A"},{"id":"c107","no":107,"kind":"mc","q":"以下哪个不是Java关键字的是","options":[["A","class"],["B","void"],["C","package"],["D","function"]],"a":"D"},{"id":"c108","no":108,"kind":"mc","q":"以下哪个集合是线程安全的","options":[["A","Vector"],["B","HashSet"],["C","ArrayList"],["D","HashMap"]],"a":"A"},{"id":"c109","no":109,"kind":"mc","q":"用于创建键盘输入对象的类是","options":[["A","Input"],["B","SystemIn"],["C","Scanner"],["D","Keyboard"]],"a":"C"},{"id":"c110","no":110,"kind":"mc","q":"以下哪个不是Java的访问修饰符","options":[["A","friendly"],["B","protected"],["C","private"],["D","public"]],"a":"A"},{"id":"c111","no":111,"kind":"mc","q":"数组的长度通过什么获取","options":[["A","size"],["B","length"],["C","length()"],["D","size()"]],"a":"B"},{"id":"c113","no":113,"kind":"mc","q":"以下哪个关键字用于终止当前方法的执行","options":[["A","continue"],["B","return"],["C","break"],["D","exit"]],"a":"B"},{"id":"c114","no":114,"kind":"mc","q":"以下关于Java反射机制的描述错误的是","options":[["A","常用于框架开发"],["B","编译时检查类型安全"],["C","可动态获取类的信息"],["D","可调用类的私有方法"]],"a":"B"},{"id":"c115","no":115,"kind":"mc","q":"用于类继承的关键字是","options":[["A","derive"],["B","implements"],["C","inherit"],["D","extends"]],"a":"D"},{"id":"c116","no":116,"kind":"mc","q":"以下关于this的作用描述错误的是","options":[["A","区分实例变量和局部变量"],["B","this()必须在构造方法第一行"],["C","调用本类实例方法"],["D","调用父类实例方法"]],"a":"D"},{"id":"c117","no":117,"kind":"mc","q":"以下哪个方法用于将包装类转为基本类型","options":[["A","unbox()"],["B","toPrimitive()"],["C","convert()"],["D","xxxValue()（如intValue()）"]],"a":"D"},{"id":"c118","no":118,"kind":"mc","q":"以下哪个集合是基于数组实现的","options":[["A","ArrayList"],["B","HashSet"],["C","LinkedList"],["D","TreeSet"]],"a":"A"},{"id":"c119","no":119,"kind":"mc","q":"以下哪个修饰符修饰的成员可被同一类访问","options":[["A","default"],["B","private"],["C","public"],["D","protected"]],"a":"B"},{"id":"c120","no":120,"kind":"mc","q":"以下关于局部内部类的描述正确的是","options":[["A","可在方法外部实例化"],["B","可访问方法中的所有局部变量"],["C","定义在方法内部"],["D","可被public修饰"]],"a":"C"},{"id":"c121","no":121,"kind":"mc","q":"以下哪个关键字用于定义匿名内部类","options":[["A","inner"],["B","anonymous"],["C","class"],["D","new（跟随接口/父类）"]],"a":"D"},{"id":"c122","no":122,"kind":"mc","q":"以下哪个修饰符用于修饰包访问权限的成员","options":[["A","默认（不写）"],["B","protected"],["C","private"],["D","public"]],"a":"A"},{"id":"c123","no":123,"kind":"mc","q":"日期类java.util.Date中，获取当前时间的方式是","options":[["A","new Date()"],["B","System.getTime()"],["C","Date.getCurrentTime()"],["D","Date.now()"]],"a":"A"},{"id":"c124","no":124,"kind":"mc","q":"以下关于异常链的描述正确的是","options":[["A","只能包含一个异常"],["B","会丢失原始异常信息"],["C","将原始异常包装到新异常中传递"],["D","必须手动捕获所有异常"]],"a":"C"},{"id":"c125","no":125,"kind":"mc","q":"关于静态变量和实例变量描述正确的是","options":[["A","实例变量存于栈中"],["B","静态变量不随类加载"],["C","静态变量被所有对象共享"],["D","静态变量又称实例变量"]],"a":"C"},{"id":"c127","no":127,"kind":"mc","q":"以下哪个方法用于比较两个对象的内容是否相等","options":[["A","equals()"],["B","same()"],["C","=="],["D","compare()"]],"a":"A"},{"id":"c128","no":128,"kind":"mc","q":"以下哪个不是Java的注释方式","options":[["A","/* 文档注释 /"],["B","\u003c!--HTML注释-->"],["C","/ 多行注释 */"],["D","//单行注释"]],"a":"B"},{"id":"c129","no":129,"kind":"mc","q":"以下哪个集合的底层是哈希表+红黑树（JDK8+）","options":[["A","HashMap"],["B","HashSet"],["C","TreeMap"],["D","LinkedHashMap"]],"a":"A"},{"id":"c130","no":130,"kind":"mc","q":"以下哪个集合不允许重复元素且有序","options":[["A","ArrayList"],["B","LinkedList"],["C","TreeSet"],["D","HashSet"]],"a":"C"},{"id":"c131","no":131,"kind":"mc","q":"以下哪个不是Java的IO流分类方式","options":[["A","节点流和处理流"],["B","同步流和异步流"],["C","字节流和字符流"],["D","输入流和输出流"]],"a":"B"},{"id":"c132","no":132,"kind":"mc","q":"以下哪个方法用于替换字符串中的指定内容","options":[["A","replaceAll()"],["B","replaceFirst()"],["C","以上都对"],["D","replace()"]],"a":"C"},{"id":"c133","no":133,"kind":"mc","q":"以下关于this和super的描述正确的是","options":[["A","this()和super()可同时在构造方法第一行"],["B","this和super不能同时出现在构造方法中"],["C","this指代父类对象"],["D","super指代当前对象"]],"a":"B"},{"id":"c134","no":134,"kind":"mc","q":"以下哪个方法用于获取List中指定索引的元素","options":[["A","get()"],["B","getElement()"],["C","getIndex()"],["D","index()"]],"a":"A"},{"id":"c135","no":135,"kind":"mc","q":"以下关于Java多线程的描述错误的是","options":[["A","Thread类和Runnable接口都可实现多线程"],["B","多线程一定提高程序效率"],["C","start()方法用于启动线程"],["D","run()方法是线程执行体"]],"a":"B"},{"id":"c137","no":137,"kind":"mc","q":"以下哪个方法用于获取当前系统时间（毫秒数）","options":[["A","以上都对"],["B","Calendar.getTimeInMillis()"],["C","System.currentTimeMillis()"],["D","Date.getTime()"]],"a":"A"},{"id":"c138","no":138,"kind":"mc","q":"以下哪个数据类型的默认值是false","options":[["A","boolean"],["B","double"],["C","int"],["D","char"]],"a":"A"},{"id":"c139","no":139,"kind":"mc","q":"接口中可以包含的成员是","options":[["A","实例方法"],["B","构造方法"],["C","非静态变量"],["D","静态常量"]],"a":"D"},{"id":"c140","no":140,"kind":"mc","q":"以下哪个方法用于判断字符串是否为空","options":[["A","isEmpty()"],["B","hasLength()"],["C","isBlank()"],["D","isNull()"]],"a":"A"},{"id":"c141","no":141,"kind":"mc","q":"Math.random()的返回值范围是","options":[["A","[0, 1]"],["B","[0.0, 1.0)"],["C","(0.0, 1.0]"],["D","(0, 1)"]],"a":"B"},{"id":"c142","no":142,"kind":"mc","q":"以下哪个修饰符用于修饰静态成员","options":[["A","public"],["B","final"],["C","private"],["D","static"]],"a":"D"},{"id":"c143","no":143,"kind":"mc","q":"以下关于接口的描述正确的是","options":[["A","接口可包含非抽象方法（Java 8+）"],["B","接口可实例化"],["C","接口可继承类"],["D","接口中的变量默认是可变的"]],"a":"A"},{"id":"c145","no":145,"kind":"mc","q":"以下哪个方法用于将List转为数组","options":[["A","convertToArray()"],["B","array()"],["C","toArray()"],["D","list.toArray()"]],"a":"C"},{"id":"c147","no":147,"kind":"mc","q":"二维数组声明正确的是","options":[["A","int[] arr[]"],["B","int arr[][]"],["C","以上都对"],["D","int[][] arr"]],"a":"C"},{"id":"c148","no":148,"kind":"mc","q":"以下哪个集合是队列结构","options":[["A","HashSet"],["B","ArrayList"],["C","LinkedList（实现Queue接口）"],["D","TreeMap"]],"a":"C"},{"id":"c150","no":150,"kind":"mc","q":"以下哪个集合存储的元素是键值对","options":[["A","单个对象"],["B","集合"],["C","键值对"],["D","数组"]],"a":"C"},{"id":"c151","no":151,"kind":"mc","q":"父类引用调用子类重写方法的机制称为","options":[["A","动态绑定"],["B","重载"],["C","静态绑定"],["D","继承"]],"a":"A"},{"id":"c153","no":153,"kind":"mc","q":"手动抛出异常的关键字是","options":[["A","throws"],["B","throw"],["C","try"],["D","catch"]],"a":"B"},{"id":"c154","no":154,"kind":"mc","q":"以下哪个集合的底层数据结构是哈希表","options":[["A","ArrayList"],["B","TreeSet"],["C","HashSet"],["D","LinkedList"]],"a":"C"},{"id":"c155","no":155,"kind":"mc","q":"以下关于JavaBean的描述错误的是","options":[["A","必须有默认构造方法"],["B","属性通过getter/setter访问"],["C","类必须是公共的"],["D","不能包含方法"]],"a":"D"},{"id":"c156","no":156,"kind":"mc","q":"封装的主要目的是","options":[["A","实现多态"],["B","提高代码效率"],["C","隐藏实现细节"],["D","方便继承"]],"a":"C"},{"id":"c157","no":157,"kind":"mc","q":"多态的实现不包括","options":[["A","重写"],["B","继承"],["C","方法重载"],["D","父类引用指向子类对象"]],"a":"C"},{"id":"c158","no":158,"kind":"mc","q":"静态导入的关键字是","options":[["A","include"],["B","static import"],["C","import static"],["D","import"]],"a":"C"},{"id":"c159","no":159,"kind":"mc","q":"以下哪个异常是因数组索引越界引起的","options":[["A","ArithmeticException"],["B","ClassCastException"],["C","IndexOutOfBoundsException"],["D","NullPointerException"]],"a":"C"},{"id":"c161","no":161,"kind":"mc","q":"接口中的方法默认修饰符是","options":[["A","public"],["B","default"],["C","private"],["D","protected"]],"a":"A"},{"id":"c164","no":164,"kind":"mc","q":"无论是否发生异常都会执行的代码块是","options":[["A","try"],["B","finally"],["C","throw"],["D","catch"]],"a":"B"},{"id":"c165","no":165,"kind":"mc","q":"以下哪个关键字用于跳出本次循环继续下一次","options":[["A","return"],["B","continue"],["C","exit"],["D","break"]],"a":"B"},{"id":"c167","no":167,"kind":"mc","q":"以下哪个方法用于获取Map中指定键对应的值","options":[["A","getValue()"],["B","getElement()"],["C","getKey()"],["D","get()"]],"a":"D"},{"id":"c168","no":168,"kind":"mc","q":"方法重载的条件是","options":[["A","方法名相同，参数列表不同"],["B","方法名和参数列表都相同"],["C","参数列表相同，返回类型不同"],["D","方法名和返回类型都相同"]],"a":"A"},{"id":"c169","no":169,"kind":"mc","q":"以下哪个异常是检查型异常","options":[["A","IOException"],["B","RuntimeException"],["C","NullPointerException"],["D","ArithmeticException"]],"a":"A"},{"id":"c171","no":171,"kind":"mc","q":"以下哪个方法用于将字符串按指定分隔符拆分","options":[["A","split()"],["B","splitBy()"],["C","splitInto()"],["D","divide()"]],"a":"A"},{"id":"c172","no":172,"kind":"mc","q":"以下哪个方法用于判断两个字符串忽略大小写是否相等","options":[["A","equalCase()"],["B","ignoreEquals()"],["C","equalsIgnoreCase()"],["D","equalsIgnore()"]],"a":"C"},{"id":"c173","no":173,"kind":"mc","q":"一个类最多可以继承几个父类","options":[["A","3"],["B","1"],["C","2"],["D","多个"]],"a":"B"},{"id":"c174","no":174,"kind":"mc","q":"以下关于接口回调的描述正确的是","options":[["A","通过接口调用实现类的方法"],["B","只能用于单继承场景"],["C","接口作为方法参数，传递实现类对象"],["D","必须使用抽象类"]],"a":"C"},{"id":"c175","no":175,"kind":"mc","q":"以下关于throws和throw的区别描述正确的是","options":[["A","throws可抛出多个异常，throw只能抛出一个"],["B","throws声明方法可能抛出的异常，throw手动抛出异常对象"],["C","throws用于方法内部，throw用于方法声明"],["D","throws必须搭配try-catch使用"]],"a":"B"},{"id":"c176","no":176,"kind":"mc","q":"手动抛出异常的关键字是","options":[["A","throws"],["B","catch"],["C","try"],["D","throw"]],"a":"D"},{"id":"c177","no":177,"kind":"mc","q":"一维数组声明正确的是","options":[["A","int arr"],["B","array int[]"],["C","int arr[];"],["D","int[] arr"]],"a":"C"},{"id":"c178","no":178,"kind":"mc","q":"以下哪个方法用于替换字符串中第一个符合条件的子串","options":[["A","replaceOne()"],["B","replaceFirst()"],["C","replace()"],["D","replaceLast()"]],"a":"B"},{"id":"c180","no":180,"kind":"mc","q":"以下哪个修饰符不能用于修饰接口中的方法（Java 8之前）","options":[["A","默认（不写）"],["B","abstract"],["C","public"],["D","private"]],"a":"D"},{"id":"c181","no":181,"kind":"mc","q":"以下哪个方法用于判断数组是否包含指定元素","options":[["A","arr.contains()"],["B","Arrays.asList(arr).contains()"],["C","Collections.contains(arr)"],["D","Array.contains(arr)"]],"a":"B"},{"id":"c182","no":182,"kind":"mc","q":"以下哪个关键字用于实现接口","options":[["A","extends"],["B","implements"],["C","import"],["D","use"]],"a":"B"},{"id":"c183","no":183,"kind":"mc","q":"以下哪个关键字用于定义枚举类","options":[["A","enumeration"],["B","enumerate"],["C","enum"],["D","enumClass"]],"a":"C"},{"id":"c184","no":184,"kind":"mc","q":"静态方法中不能使用的关键字是","options":[["A","this"],["B","int"],["C","java"],["D","return"]],"a":"A"},{"id":"c186","no":186,"kind":"mc","q":"以下哪个集合是基于红黑树实现的","options":[["A","LinkedHashMap"],["B","HashSet"],["C","HashMap"],["D","TreeMap"]],"a":"D"},{"id":"c187","no":187,"kind":"mc","q":"静态内部类与非静态内部类的区别是","options":[["A","静态内部类不能访问外部类静态成员"],["B","非静态内部类需要外部类对象才能创建"],["C","非静态内部类可直接创建对象"],["D","静态内部类可直接访问外部类实例成员"]],"a":"B"},{"id":"c188","no":188,"kind":"mc","q":"以下关于异常处理的描述正确的是","options":[["A","try块可以有多个catch块"],["B","finally块必须存在"],["C","try块必须有catch块"],["D","catch块不能嵌套"]],"a":"A"},{"id":"c190","no":190,"kind":"mc","q":"接口的关键字是","options":[["A","abstract"],["B","interface"],["C","protocol"],["D","type"]],"a":"B"},{"id":"c191","no":191,"kind":"mc","q":"以下关于Lambda表达式的描述正确的是","options":[["A","可用于任何接口"],["B","简化函数式接口的实现"],["C","必须包含返回值"],["D","不能访问外部局部变量"]],"a":"B"},{"id":"c192","no":192,"kind":"mc","q":"以下哪个方法可以将字符串转为小写","options":[["A","lowerCase()"],["B","toLowerCase()"],["C","toLower()"],["D","convertLower()"]],"a":"B"},{"id":"c193","no":193,"kind":"mc","q":"以下哪个不是合法的标识符","options":[["A","_name"],["B","123num"],["C","MyClass"],["D","$age"]],"a":"B"},{"id":"c195","no":195,"kind":"mc","q":"以下哪个关键字用于声明抽象方法","options":[["A","static"],["B","abstract"],["C","interface"],["D","final"]],"a":"B"},{"id":"c196","no":196,"kind":"mc","q":"以下哪个不是Java的基本数据类型","options":[["A","boolean"],["B","float"],["C","Integer"],["D","long"]],"a":"C"},{"id":"c197","no":197,"kind":"mc","q":"以下关于String、StringBuffer、StringBuilder的描述正确的是","options":[["A","StringBuffer是不可变的"],["B","三者都继承自AbstractStringBuilder"],["C","StringBuilder是线程不安全的，效率高于StringBuffer"],["D","String的concat()方法效率高于StringBuilder的append()"]],"a":"C"},{"id":"c198","no":198,"kind":"mc","q":"增强for循环不能用于遍历","options":[["A","null（空集合）"],["B","List"],["C","数组"],["D","Map的key集"]],"a":"A"},{"id":"c199","no":199,"kind":"mc","q":"用于调用父类构造方法的关键字是","options":[["A","super"],["B","this"],["C","parent"],["D","base"]],"a":"A"},{"id":"j201","no":201,"kind":"judge","q":"BigDecimal可以精确表示浮点数。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j202","no":202,"kind":"judge","q":"运行时异常是Exception的子类，受检异常是RuntimeException的子类。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j203","no":203,"kind":"judge","q":"增强for循环适用于遍历集合和数组，但不能获取索引。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j204","no":204,"kind":"judge","q":"String的substring()方法会创建新的字符串对象。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j205","no":205,"kind":"judge","q":"局部内部类可以访问外部类的局部变量，前提是该变量被final修饰。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j206","no":206,"kind":"judge","q":"匿名内部类没有类名，不能定义构造方法。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j207","no":207,"kind":"judge","q":"接口中的方法可以有方法体，只要用static或default修饰。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j208","no":208,"kind":"judge","q":"被volatile修饰的变量可以保证线程安全。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j209","no":209,"kind":"judge","q":"接口中的静态方法可以被实现类继承。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j210","no":210,"kind":"judge","q":"基本数据类型的包装类都是final类。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j211","no":211,"kind":"judge","q":"接口可以继承多个接口。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j212","no":212,"kind":"judge","q":"一个类只能有一个直接父类。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j213","no":213,"kind":"judge","q":"接口中不可以定义静态方法。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j214","no":214,"kind":"judge","q":"FileInputStream用于读取字符流。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j215","no":215,"kind":"judge","q":"数组的length是方法，需要通过调用获取长度。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j216","no":216,"kind":"judge","q":"Java是解释型语言，不需要编译即可运行。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j217","no":217,"kind":"judge","q":"do-while循环可以转换为while循环。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j218","no":218,"kind":"judge","q":"接口可以继承类。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j219","no":219,"kind":"judge","q":"线程的sleep()方法和wait()方法功能相同。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j220","no":220,"kind":"judge","q":"String的trim()方法可以去除字符串两端的所有空白字符（包括空格、制表符等）。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j221","no":221,"kind":"judge","q":"Vector是线程安全的集合。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j222","no":222,"kind":"judge","q":"BufferedReader的readLine()方法会抛出IOException。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j223","no":223,"kind":"judge","q":"double类型的变量可以直接赋值给int类型的变量。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j224","no":224,"kind":"judge","q":"BufferedWriter的newLine()方法可以跨平台换行。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j225","no":225,"kind":"judge","q":"局部内部类不能有静态成员。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j226","no":226,"kind":"judge","q":"StringBuffer是线程不安全的。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j227","no":227,"kind":"judge","q":"异常处理中，try块中没有异常时，catch块会被跳过。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j228","no":228,"kind":"judge","q":"String类是final类，不能被继承。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j229","no":229,"kind":"judge","q":"HashMap在JDK 1.8中，当链表长度超过8时会转为红黑树。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j230","no":230,"kind":"judge","q":"多线程中，join()方法可以让当前线程等待另一个线程执行完毕。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j231","no":231,"kind":"judge","q":"char类型可以存储汉字。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j232","no":232,"kind":"judge","q":"String的startsWith()方法可以判断字符串是否以指定前缀开头。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j233","no":233,"kind":"judge","q":"成员变量如果不初始化，会有默认值。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j234","no":234,"kind":"judge","q":"异常处理中，finally块中的代码在return语句后执行。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j235","no":235,"kind":"judge","q":"HashMap允许键和值为null。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j236","no":236,"kind":"judge","q":"字符流的read()方法返回的是字符的ASCII码，字节流的read()方法返回的是字节值。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j237","no":237,"kind":"judge","q":"LinkedHashMap可以保证元素的插入顺序。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j238","no":238,"kind":"judge","q":"while循环和for循环可以相互转换。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j239","no":239,"kind":"judge","q":"抽象方法必须在抽象类中。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j240","no":240,"kind":"judge","q":"线程池的核心线程数是指线程池中长期存在的线程数量。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j241","no":241,"kind":"judge","q":"自定义异常必须继承Exception或其子类。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j242","no":242,"kind":"judge","q":"异常处理中，catch块的顺序可以随意排列。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j243","no":243,"kind":"judge","q":"接口中的成员变量默认是public static final的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j244","no":244,"kind":"judge","q":"数组作为方法参数时，传递的是引用。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j245","no":245,"kind":"judge","q":"long类型变量声明时，赋值可以不加后缀L/l。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j246","no":246,"kind":"judge","q":"局部变量必须初始化后才能使用。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j247","no":247,"kind":"judge","q":"字符串拼接中，使用+运算符效率比StringBuilder高。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j248","no":248,"kind":"judge","q":"int和Integer可以自动装箱和拆箱。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j249","no":249,"kind":"judge","q":"synchronized修饰的方法，其锁对象是this（非静态方法）或类对象（静态方法）。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j250","no":250,"kind":"judge","q":"线程的状态包括新建、就绪、运行、阻塞、死亡。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j251","no":251,"kind":"judge","q":"被final修饰的类可以被继承。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j252","no":252,"kind":"judge","q":"被transient修饰的变量不会被序列化。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j253","no":253,"kind":"judge","q":"多线程中，wait()方法必须在同步代码块或同步方法中调用。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j254","no":254,"kind":"judge","q":"float类型的精度比double类型高。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j255","no":255,"kind":"judge","q":"接口中的方法默认是public abstract的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j256","no":256,"kind":"judge","q":"StringBuilder的append()方法返回的是当前对象本身。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j257","no":257,"kind":"judge","q":"多态的实现需要继承、重写和向上转型。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j258","no":258,"kind":"judge","q":"缓冲流（如BufferedReader）可以提高读写效率。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j259","no":259,"kind":"judge","q":"多线程的同步代码块中，锁对象可以是任意对象。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j260","no":260,"kind":"judge","q":"TreeSet底层是基于TreeMap实现的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j261","no":261,"kind":"judge","q":"for循环可以嵌套while循环。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j262","no":262,"kind":"judge","q":"LinkedList的查询效率比ArrayList高。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j263","no":263,"kind":"judge","q":"线程的start()方法只能调用一次。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j264","no":264,"kind":"judge","q":"String的split()方法可以根据正则表达式拆分字符串。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j265","no":265,"kind":"judge","q":"用FileReader读取文件时，默认使用系统默认编码。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j266","no":266,"kind":"judge","q":"try块后可以直接跟finally块，不写catch块。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j267","no":267,"kind":"judge","q":"接口不能被实例化，但可以声明接口类型的变量。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j268","no":268,"kind":"judge","q":"抽象类中的非抽象方法可以被继承和重写。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j269","no":269,"kind":"judge","q":"匿名内部类可以实现多个接口。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j270","no":270,"kind":"judge","q":"float类型变量声明时，赋值需加后缀F/f。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j271","no":271,"kind":"judge","q":"序列化的类必须实现Serializable接口。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j272","no":272,"kind":"judge","q":"内部类可以访问外部类的所有成员，包括private修饰的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j273","no":273,"kind":"judge","q":"线程的run()方法可以直接调用，此时和普通方法一样，不会启动新线程。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j274","no":274,"kind":"judge","q":"子类构造方法中默认会调用父类的无参构造方法。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j275","no":275,"kind":"judge","q":"线程池可以控制线程的创建和销毁，提高效率。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j276","no":276,"kind":"judge","q":"静态方法中可以使用this关键字。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j277","no":277,"kind":"judge","q":"byte类型的取值范围是-128~128。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j278","no":278,"kind":"judge","q":"基本数据类型之间的转换，小范围类型可以自动转换为大范围类型。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j279","no":279,"kind":"judge","q":"一个类实现接口后，必须实现接口中的所有抽象方法（除非该类是抽象类）。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j280","no":280,"kind":"judge","q":"死锁是指两个或多个线程相互等待对方释放资源而陷入无限等待的状态。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j281","no":281,"kind":"judge","q":"if-else语句中，else可以单独使用。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j282","no":282,"kind":"judge","q":"break语句只能用于循环和switch语句中。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j283","no":283,"kind":"judge","q":"String的equalsIgnoreCase()方法可以忽略大小写比较字符串。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j284","no":284,"kind":"judge","q":"LinkedHashSet可以保证元素的插入顺序，且不允许重复。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j285","no":285,"kind":"judge","q":"do-while循环的循环条件在循环体执行前判断。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j286","no":286,"kind":"judge","q":"synchronized关键字可以修饰类。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j287","no":287,"kind":"judge","q":"String的replace()方法会修改原字符串。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j288","no":288,"kind":"judge","q":"序列化时，静态变量会被序列化。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j289","no":289,"kind":"judge","q":"HashSet的元素存储顺序是随机的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j290","no":290,"kind":"judge","q":"switch语句中case后的常量值可以重复。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j291","no":291,"kind":"judge","q":"线程的优先级范围是1~10。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j292","no":292,"kind":"judge","q":"被private修饰的成员只能在本类中访问。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j293","no":293,"kind":"judge","q":"while循环的循环体至少会执行一次。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j294","no":294,"kind":"judge","q":"静态内部类可以有静态成员。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j295","no":295,"kind":"judge","q":"异常处理中，finally块中的代码在程序退出时不会执行。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j296","no":296,"kind":"judge","q":"二维数组的每行长度可以不同。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j297","no":297,"kind":"judge","q":"字符流处理文本文件，字节流处理二进制文件。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j298","no":298,"kind":"judge","q":"自定义异常类可以有多个构造方法。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j299","no":299,"kind":"judge","q":"类的构造方法名必须与类名相同。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j300","no":300,"kind":"judge","q":"受检异常必须显式捕获或声明抛出。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j301","no":301,"kind":"judge","q":"接口中的方法不能被private修饰。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j302","no":302,"kind":"judge","q":"ArrayList的扩容机制是每次扩容为原来的1.5倍。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j303","no":303,"kind":"judge","q":"for-each循环可以遍历Map集合。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j304","no":304,"kind":"judge","q":"char类型在Java中占2个字节。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j305","no":305,"kind":"judge","q":"Runnable接口中的run()方法有返回值。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j306","no":306,"kind":"judge","q":"HashSet允许元素重复。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j307","no":307,"kind":"judge","q":"成员变量在堆内存中分配空间，局部变量在栈内存中分配。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j308","no":308,"kind":"judge","q":"局部内部类的作用域仅限于所在的方法。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j309","no":309,"kind":"judge","q":"无限循环可以通过break语句终止。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j310","no":310,"kind":"judge","q":"异常可以被捕获多次。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j311","no":311,"kind":"judge","q":"向下转型必须进行强制类型转换。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j312","no":312,"kind":"judge","q":"使用FileWriter写入数据时，默认是追加模式。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j313","no":313,"kind":"judge","q":"TreeMap中的键是有序的。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j314","no":314,"kind":"judge","q":"boolean类型可以参与算术运算。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j315","no":315,"kind":"judge","q":"构造方法可以被static修饰。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j316","no":316,"kind":"judge","q":"接口可以包含非抽象方法，需用default修饰。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j317","no":317,"kind":"judge","q":"throw关键字用于声明方法可能抛出的异常，throws用于抛出异常对象。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j318","no":318,"kind":"judge","q":"String类的equals()方法默认比较对象地址。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j319","no":319,"kind":"judge","q":"多线程中，sleep()方法会释放锁。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j320","no":320,"kind":"judge","q":"break语句可以跳出当前循环和所有嵌套循环。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j321","no":321,"kind":"judge","q":"一个类可以既是抽象类又是接口。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j322","no":322,"kind":"judge","q":"内部类可以被static修饰。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j323","no":323,"kind":"judge","q":"增强for循环（foreach）可以修改数组元素的值。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j324","no":324,"kind":"judge","q":"ObjectInputStream用于对象的反序列化。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j325","no":325,"kind":"judge","q":"循环嵌套中，内层循环的循环次数不影响外层循环。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j326","no":326,"kind":"judge","q":"字符串\"abc\"和new String(\"abc\")指向同一个对象。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j327","no":327,"kind":"judge","q":"静态代码块在类加载时执行，且只执行一次。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j328","no":328,"kind":"judge","q":"TreeSet中的元素是无序的。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"j329","no":329,"kind":"judge","q":"FileOutputStream写入数据时会覆盖文件原有内容（默认情况下）。","options":[["A","正确"],["B","错误"]],"a":"A"},{"id":"j330","no":330,"kind":"judge","q":"short类型变量可以直接赋值给byte类型变量。","options":[["A","正确"],["B","错误"]],"a":"B"},{"id":"s421","no":421,"kind":"short","q":"break和continue的区别","a":"break用于终止整个循环，跳出当前所在循环体，不再执行后续循环；continue用于结束本次循环，跳过本次循环中剩余的语句，直接进入下一次循环判断。break还可用于switch语句，continue不可以。"},{"id":"s422","no":422,"kind":"short","q":"super关键字的用法","a":"① 调用父类构造方法：super(参数)，必须写在子类构造方法第一行；② 访问父类的成员变量：super.变量名；③ 调用父类被重写的方法：super.方法名()。super代表当前对象中父类部分。"},{"id":"s423","no":423,"kind":"short","q":"String类的常用方法（至少5个）","a":"length()、charAt(int index)、substring(int begin, int end)、indexOf(String str)、equals(Object obj)、equalsIgnoreCase()、toUpperCase()、toLowerCase()、trim()、replace()、split()、startsWith()、concat()、contains()。"},{"id":"s424","no":424,"kind":"short","q":"ArrayList和LinkedList的区别","a":"ArrayList底层是数组，查询速度快、增删速度慢，支持随机访问；LinkedList底层是双向链表，增删速度快、查询速度慢，不支持随机访问，额外实现了Deque接口，可作队列/栈使用。"},{"id":"s425","no":425,"kind":"short","q":"成员变量和局部变量的区别","a":"① 定义位置：成员变量定义在类中方法外，局部变量定义在方法或代码块内；② 作用域：成员变量在整个类中有效，局部变量仅在所在方法/代码块中有效；③ 默认值：成员变量有默认值，局部变量没有默认值，必须先赋值后使用；④ 存储位置：成员变量随对象存在堆中，局部变量存在栈中；⑤ 修饰符：成员变量可用访问修饰符、static等修饰，局部变量只能用final修饰。"},{"id":"s426","no":426,"kind":"short","q":"构造方法的特点","a":"① 方法名与类名相同；② 没有返回值类型，也不写void；③ 不能通过对象调用，只能在创建对象时由new自动调用；④ 可以重载；⑤ 若未定义任何构造方法，系统提供默认无参构造方法；⑥ 可以使用访问修饰符。"},{"id":"s427","no":427,"kind":"short","q":"switch能否作用在byte上，能否作用在long上，能否作用在String上","a":"switch可以作用在byte（及其包装类Byte）、short、char、int及其包装类、枚举类型和String（JDK7起支持）上；不能作用在long、float、double、boolean上。"},{"id":"s428","no":428,"kind":"short","q":"构造方法的特性","a":"方法名与类名相同；无返回值类型；可重载；由new调用，不能手动调用；可被public/private/protected修饰；在创建对象时自动执行，用于初始化对象；子类构造方法默认调用父类无参构造方法。"},{"id":"s429","no":429,"kind":"short","q":"this和super的区别","a":"this代表当前对象的引用，super代表当前对象中父类部分的引用。this用于访问本类成员变量、方法、调用本类其他构造方法；super用于访问父类成员变量、方法、调用父类构造方法。this()和super()都必须放在构造方法第一行，且不能同时使用。"},{"id":"s430","no":430,"kind":"short","q":"Java集合框架顶层接口及作用","a":"① Collection：单列集合的根接口，其子接口有List（有序可重复）、Set（无序不可重复）、Queue（队列）；② Map：双列集合（键值对）的根接口，键唯一，值可重复；③ Iterator：迭代器接口，用于遍历集合；④ Comparable/Comparator：用于集合元素排序比较。"},{"id":"s431","no":431,"kind":"short","q":"super关键字用法","a":"super(参数)调用父类构造方法，须在子类构造方法首行；super.成员变量访问父类成员变量；super.方法名()调用父类被重写的方法。用于子类需要访问父类成员时。"},{"id":"s432","no":432,"kind":"short","q":"Java中的注释及符号","a":"① 单行注释：//；② 多行注释：/* ... /；③ 文档注释：/* ... */，可用于生成API文档。"},{"id":"s433","no":433,"kind":"short","q":"static关键字的用法","a":"① 修饰成员变量：静态变量，属于类，被所有对象共享；② 修饰方法：静态方法，可通过类名直接调用，不能使用this/super，不能访问实例成员；③ 修饰代码块：静态代码块，类加载时执行且只执行一次；④ 修饰内部类：静态内部类，可直接创建对象；⑤ 静态导入：import static。"},{"id":"s434","no":434,"kind":"short","q":"Java基本数据类型","a":"8种：byte（1字节）、short（2字节）、int（4字节）、long（8字节）、float（4字节）、double（8字节）、char（2字节）、boolean（1位）。"},{"id":"s435","no":435,"kind":"short","q":"Java中的循环及区别","a":"① for循环：适合循环次数已知的情况，结构紧凑；② while循环：先判断后执行，适合循环次数未知的情况；③ do-while循环：先执行后判断，循环体至少执行一次；④ 增强for循环（for-each）：用于遍历数组和集合，不能获取索引，不能修改元素；⑤ 循环中可用break终止、continue跳过。"},{"id":"s436","no":436,"kind":"short","q":"==和equals()的区别","a":"== 对于基本数据类型比较值是否相等，对于引用类型比较对象地址是否相同；equals()是Object类的方法，默认比较地址，但String、Integer等类重写了该方法比较内容，因此通常用于比较内容是否相等。"},{"id":"s437","no":437,"kind":"short","q":"面向对象中封装实现的步骤","a":"① 将类的属性私有化（用private修饰）；② 提供公共的getter/setter方法访问和修改属性；③ 在getter/setter方法中加入逻辑控制，保证数据合法性；④ 对外隐藏实现细节，只暴露必要的公共方法。"},{"id":"s439","no":439,"kind":"short","q":"this关键字的用法","a":"① 调用本类成员变量：this.变量名，用于区分同名局部变量；② 调用本类方法：this.方法名()；③ 调用本类其他构造方法：this(参数)，必须放在构造方法第一行；④ 作为方法返回值返回当前对象；⑤ 作为参数传递当前对象。"},{"id":"s440","no":440,"kind":"short","q":"JVM、JRE和JDK的关系","a":"JDK包含JRE，JRE包含JVM。JVM是Java虚拟机，负责执行字节码；JRE是Java运行环境，包含JVM和核心类库，用于运行Java程序；JDK是Java开发工具包，包含JRE及编译器（javac）、调试器等开发工具。关系：JDK ⊃ JRE ⊃ JVM。"},{"id":"s441","no":441,"kind":"short","q":"final关键字的用途","a":"① 修饰类：该类不能被继承；② 修饰方法：该方法不能被重写；③ 修饰变量：该变量为常量，只能赋值一次，不能修改；④ 修饰引用类型：引用不可变，但对象内容可变。"},{"id":"s442","no":442,"kind":"short","q":"Java中的接口及其特点","a":"接口是用interface关键字定义的一种特殊的抽象类型，用于定义一组规范。特点：① 不能被实例化；② 接口中的方法默认是public abstract的（Java 8后可含default/static方法，Java 9后可含private方法）；③ 成员变量默认是public static final的；④ 一个类可实现多个接口；⑤ 接口可继承多个接口；⑥ 接口不能被final修饰。"},{"id":"s443","no":443,"kind":"short","q":"Set集合的常用实现类及特点","a":"① HashSet：基于哈希表，无序，不允许重复，效率高；② LinkedHashSet：基于哈希表+双向链表，保持插入顺序，不允许重复；③ TreeSet：基于红黑树，可排序（自然顺序或自定义比较器），不允许重复。"},{"id":"s444","no":444,"kind":"short","q":"什么是方法重写","a":"方法重写（Override）是子类对父类中已有的方法进行重新实现，要求方法名、参数列表、返回类型（JDK5后可为协变返回类型）相同，访问权限不能严于父类，不能抛出比父类更宽泛的检查型异常，发生在父子类之间。"},{"id":"s445","no":445,"kind":"short","q":"Java中的异常体系结构","a":"根类为Throwable，其下有两个直接子类：① Error（错误）：如OutOfMemoryError、StackOverflowError，程序无法处理；② Exception（异常）：分为受检异常（如IOException、SQLException、ClassNotFoundException）和运行时异常（RuntimeException及其子类，如NullPointerException、ArithmeticException、IndexOutOfBoundsException、ClassCastException）。"},{"id":"s446","no":446,"kind":"short","q":"Java中的反射机制及其作用","a":"反射是指程序在运行状态下，可以动态获取任意类的信息（属性、方法、构造方法等）并调用其方法、访问其属性的机制，核心类有Class、Constructor、Method、Field。作用：实现框架的动态配置、通用代码编写、依赖注入等，但会影响性能，且降低类型安全。"},{"id":"s447","no":447,"kind":"short","q":"什么是方法重载","a":"方法重载（Overload）是在同一个类中，方法名相同但参数列表不同（参数个数、类型或顺序不同）的多个方法，与返回值类型和访问修饰符无关，通过调用时传入的参数决定执行哪个方法。"},{"id":"s449","no":449,"kind":"short","q":"Java面向对象中的多态及其实现条件","a":"多态是指同一个方法调用在不同对象上产生不同的行为结果。实现条件：① 继承（或实现接口）；② 方法重写；③ 父类引用指向子类对象。多态使程序具有良好的扩展性和可维护性（动态绑定）。"},{"id":"s450","no":450,"kind":"short","q":"Java异常处理的关键字及使用","a":"① try：包含可能发生异常的代码；② catch：捕获并处理异常，可有多个，按异常类型匹配；③ finally：无论是否发生异常都执行，用于释放资源；④ throw：手动抛出异常对象；⑤ throws：在方法声明中声明可能抛出的异常。"},{"id":"s451","no":451,"kind":"short","q":"什么是方法重写","a":"方法重写是指子类重新定义父类中具有相同名称、相同参数列表和相同返回类型的方法，用于覆盖父类的实现，访问权限不能缩小，不能抛出更宽泛的检查型异常。"},{"id":"s452","no":452,"kind":"short","q":"Java中的泛型及其作用","a":"泛型是JDK5引入的机制，允许在定义类、接口、方法时使用类型参数（如\u003cT>），在编译期进行类型检查。作用：① 提高代码安全性（编译期类型检查）；② 避免强制类型转换；③ 提高代码复用性；④ 消除运行期的类型转换异常。"},{"id":"s453","no":453,"kind":"short","q":"Java中的循环及各区别","a":"for（已知次数，结构紧凑）、while（先判断后执行）、do-while（至少执行一次）、增强for（遍历集合/数组，无索引）。循环体可配合break（终止循环）和continue（跳过本次）使用。"},{"id":"s454","no":454,"kind":"short","q":"接口和抽象类的区别","a":"① 接口中的方法默认是public abstract，抽象类可包含普通方法和抽象方法；② 接口中的变量默认是public static final，抽象类中可有普通变量；③ 接口不能有构造方法，抽象类可以有；④ 一个类可实现多个接口，但只能继承一个类（抽象类）；⑤ 接口是\"has-a\"能力，抽象类是\"is-a\"关系；⑥ 抽象类可以包含非抽象方法，接口（Java 8前）不能。"},{"id":"s455","no":455,"kind":"short","q":"静态方法和实例方法的区别","a":"① 静态方法用static修饰，属于类，通过类名调用；实例方法属于对象，通过对象调用；② 静态方法中不能使用this、super，不能直接访问实例成员；③ 静态方法不能直接被重写（但可隐藏），实例方法可被重写；④ 静态方法在类加载时即分配内存，实例方法随对象创建。"},{"id":"s456","no":456,"kind":"short","q":"&和&&的区别","a":"& 是逻辑与（非短路），无论左边条件真假都会执行右边；&& 是短路与，当左边为false时直接返回false，不再执行右边。&还可作为位运算符，&&不可以。实际开发中推荐使用&&以提高效率。"},{"id":"s457","no":457,"kind":"short","q":"类和对象的关系","a":"类是对象的抽象模板，是对具有相同属性和行为的事物的描述；对象是类的具体实例，是类的一个具体存在。一个类可以创建多个对象，每个对象拥有独立的成员变量。"},{"id":"s459","no":459,"kind":"short","q":"switch和if的区别","a":"① switch只能判断等值（byte、short、char、int、String、枚举），if可以做区间判断和复杂逻辑判断；② switch结构清晰，适合多个固定值的判断；if更灵活，适用范围更广；③ switch效率一般高于if-else if链；④ switch中case需配合break使用。"},{"id":"s460","no":460,"kind":"short","q":"List集合的常用实现类及特点","a":"① ArrayList：基于动态数组，查询快、增删慢，线程不安全，效率高；② LinkedList：基于双向链表，增删快、查询慢，实现了Deque接口，可作队列/栈；③ Vector：基于数组，线程安全，效率较低，扩容为原来的2倍。均为有序可重复集合。"},{"id":"p1","no":1,"kind":"prog","q":"交换两个变量","a":"public class Swap {\npublic static void main(String[] args) {\nint num1 = 22, num2 = 56;\nSystem.out.println(\"交换前：num1=\" + num1 + \", num2=\" + num2);\nint temp = num1;\nnum1 = num2;\nnum2 = temp;\nSystem.out.println(\"交换后：num1=\" + num1 + \", num2=\" + num2);\n}\n}"},{"id":"p2","no":2,"kind":"prog","q":"管理员类","a":"class Admin {\nString username;\nString password;\npublic Admin(String username, String password) {\nthis.username = username;\nthis.password = password;\n}\npublic void printInfo() {\nSystem.out.println(\"用户名：\" + username + \"，密码：\" + password);\n}\npublic static void main(String[] args) {\nnew Admin(\"admin\", \"123456\").printInfo();\n}\n}"},{"id":"p3","no":3,"kind":"prog","q":"存储并打印手机信息","a":"public class Phone {\npublic static void main(String[] args) {\nString brand = \"小米14\";\ndouble ram = 16.00;\nString cpu = \"高通骁龙8 Gen3\";\nint price = 6100;\nSystem.out.println(\"品牌：\" + brand);\nSystem.out.println(\"运行内存：\" + ram);\nSystem.out.println(\"处理器：\" + cpu);\nSystem.out.println(\"价格：\" + price);\n}\n}"},{"id":"p4","no":4,"kind":"prog","q":"求数组元素之和","a":"public class SumArray {\npublic static void main(String[] args) {\nint[] nums = {13, 83, 91, 6, 33};\nint sum = 0;\nfor (int n : nums) sum += n;\nSystem.out.println(\"数组元素之和：\" + sum);\n}\n}"},{"id":"p5","no":5,"kind":"prog","q":"输出 Hi,Java","a":"public class Hello {\npublic static void main(String[] args) {\nSystem.out.println(\"Hi,Java\");\n}\n}"},{"id":"p6","no":6,"kind":"prog","q":"根据存款买什么车","a":"import java.util.Scanner;\npublic class BuyCar {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nSystem.out.print(\"请输入存款（万）：\");\ndouble money = sc.nextDouble();\nif (money > 500) {\nSystem.out.println(\"买劳斯莱斯\");\n} else if (money > 100) {\nSystem.out.println(\"买兰博基尼\");\n} else if (money > 50) {\nSystem.out.println(\"买奥迪\");\n} else if (money > 10) {\nSystem.out.println(\"买奥拓\");\n} else {\nSystem.out.println(\"买飞鸽\");\n}\n}\n}"},{"id":"p7","no":7,"kind":"prog","q":"冒泡排序","a":"public class BubbleSort {\npublic static void main(String[] args) {\nint[] nums = {30, 10, 75, 42, 98};\nfor (int i = 0; i \u003c nums.length - 1; i++) {\nfor (int j = 0; j \u003c nums.length - 1 - i; j++) {\nif (nums[j] > nums[j + 1]) {\nint temp = nums[j];\nnums[j] = nums[j + 1];\nnums[j + 1] = temp;\n}\n}\n}\nfor (int n : nums) System.out.print(n + \" \");\n}\n}"},{"id":"p8","no":8,"kind":"prog","q":"张浩考试成绩判断","a":"import java.util.Scanner;\npublic class Score1 {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nSystem.out.print(\"请输入张浩的Java考试成绩：\");\nint score = sc.nextInt();\nif (score > 95) {\nSystem.out.println(\"老师奖励他一个256G优盘\");\n} else {\nSystem.out.println(\"老师让他进行编码\");\n}\n}\n}"},{"id":"p9","no":9,"kind":"prog","q":"根据成绩显示奖励","a":"import java.util.Scanner;\npublic class Score2 {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nSystem.out.print(\"请输入小明的考试成绩：\");\nint score = sc.nextInt();\nif (score == 100) {\nSystem.out.println(\"爸爸给他买辆自行车\");\n} else if (score >= 90) {\nSystem.out.println(\"妈妈给他买小天才\");\n} else if (score >= 60) {\nSystem.out.println(\"妈妈给他买本词典\");\n} else {\nSystem.out.println(\"什么都不买\");\n}\n}\n}"},{"id":"p10","no":10,"kind":"prog","q":"求数组最大值","a":"public class MaxArray {\npublic static void main(String[] args) {\nint[] nums = {170, 82, 10, 54, 25};\nint max = nums[0];\nfor (int n : nums) {\nif (n > max) max = n;\n}\nSystem.out.println(\"最大值：\" + max);\n}\n}"},{"id":"p11","no":11,"kind":"prog","q":"switch实现迷你运算器","a":"import java.util.Scanner;\npublic class Calculator {\npublic static void main(String[] args) {\nScanner sc = new Scanner(System.in);\nSystem.out.print(\"请输入第一个操作数：\");\ndouble a = sc.nextDouble();\nSystem.out.print(\"请输入运算符(+ - * /)：\");\nString op = sc.next();\nSystem.out.print(\"请输入第二个操作数：\");\ndouble b = sc.nextDouble();\nswitch (op) {\ncase \"+\": System.out.println(\"结果：\" + (a + b)); break;\ncase \"-\": System.out.println(\"结果：\" + (a - b)); break;\ncase \"*\": System.out.println(\"结果：\" + (a * b)); break;\ncase \"/\":\nif (b == 0) System.out.println(\"除数不能为0\");\nelse System.out.println(\"结果：\" + (a / b));\nbreak;\ndefault: System.out.println(\"运算符错误\");\n}\n}\n}"},{"id":"p12","no":12,"kind":"prog","q":"1-100之间不能被3整除的数之和","a":"public class SumNotDiv3 {\npublic static void main(String[] args) {\nint sum = 0;\nfor (int i = 1; i \u003c= 100; i++) {\nif (i % 3 != 0) sum += i;\n}\nSystem.out.println(\"和为：\" + sum);\n}\n}"},{"id":"p13","no":13,"kind":"prog","q":"计算1-10的和","a":"public class Sum1To10 {\npublic static void main(String[] args) {\nint sum = 0;\nfor (int i = 1; i \u003c= 10; i++) sum += i;\nSystem.out.println(\"1到10的和为：\" + sum);\n}\n}"},{"id":"p14","no":14,"kind":"prog","q":"求数组最小值","a":"public class MinArray {\npublic static void main(String[] args) {\nint[] nums = {11, 5, 120, 32, 14};\nint min = nums[0];\nfor (int n : nums) {\nif (n \u003c min) min = n;\n}\nSystem.out.println(\"最小值：\" + min);\n}\n}"},{"id":"p15","no":15,"kind":"prog","q":"求4位数的各位数字","a":"public class SplitNumber {\npublic static void main(String[] args) {\nint num = 8669;\nint qian = num / 1000;\nint bai = num / 100 % 10;\nint shi = num / 10 % 10;\nint ge = num % 10;\nSystem.out.println(\"千位：\" + qian);\nSystem.out.println(\"百位：\" + bai);\nSystem.out.println(\"十位：\" + shi);\nSystem.out.println(\"个位：\" + ge);\n}\n}"},{"id":"p16","no":16,"kind":"prog","q":"1000以内不能被7整除的整数之和","a":"public class SumNotDiv7 {\npublic static void main(String[] args) {\nint sum = 0;\nfor (int i = 1; i \u003c 1000; i++) {\nif (i % 7 != 0) sum += i;\n}\nSystem.out.println(\"和为：\" + sum);\n}\n}"},{"id":"p17","no":17,"kind":"prog","q":"1000以内不能被3整除的整数之和","a":"public class SumNotDiv3b {\npublic static void main(String[] args) {\nint sum = 0;\nfor (int i = 1; i \u003c 1000; i++) {\nif (i % 3 != 0) sum += i;\n}\nSystem.out.println(\"和为：\" + sum);\n}\n}"}],"ref":{"codeGap":[{"no":9,"q":"以下代码输出结果是","options":[["A","2"],["B","3"],["C","4"],["D","5"]],"a":"B"},{"no":12,"q":"以下代码输出结果是","options":[["A","12"],["B","13"],["C","23"],["D","123"]],"a":"B"},{"no":19,"q":"以下代码的运行结果是","options":[["A","B"],["B","BC"],["C","AC"],["D","A"]],"a":"B"},{"no":21,"q":"以下代码的运行结果是","options":[["A","B"],["B","B's method"],["C","a).methodB();"],["D","A"],["E","编译错误"]],"a":"A"},{"no":23,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","B"],["C","无输出"],["D","A"]],"a":"B"},{"no":24,"q":"以下代码输出结果是","options":[["A","0"],["B","5"],["C","编译错误"],["D","4"]],"a":"B"},{"no":28,"q":"以下代码的运行结果是","options":[["A","101"],["B","100"],["C","编译错误"],["D","102"]],"a":"D"},{"no":34,"q":"以下代码输出结果是","options":[["A","A"],["B","C"],["C","无输出"],["D","B"]],"a":"D"},{"no":37,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","10"],["C","运行错误"],["D","0"]],"a":"B"},{"no":41,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","运行错误，无输出"],["C","空指针异常"],["D","null"]],"a":"C"},{"no":46,"q":"以下代码的循环次数是","options":[["A","3"],["B","5"],["C","4"],["D","2"]],"a":"A"},{"no":48,"q":"以下代码输出结果是","options":[["A","5"],["B","6"],["C","4"],["D","7"]],"a":"C"},{"no":52,"q":"以下代码输出结果是","options":[["A","0123"],["B","011223"],["C","0123"],["D","010123"]],"a":"B"},{"no":55,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","true"],["C","false"],["D","运行错误"]],"a":"B"},{"no":72,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","Animal eat"],["C","运行错误"],["D","eat();"],["E","Dog eat"]],"a":"E"},{"no":73,"q":"以下代码输出结果是","options":[["A","2"],["B","4"],["C","1"],["D","编译错误"]],"a":"B"},{"no":74,"q":"以下代码输出结果是","options":[["A","5 7"],["B","6 7"],["C","6 6"],["D","5 6"]],"a":"A"},{"no":76,"q":"以下代码输出结果是","options":[["A","World"],["B","Hello World"],["C","Hello"],["D","编译错误"]],"a":"B"},{"no":78,"q":"以下代码输出结果是","options":[["A","false"],["B","true"],["C","4"],["D","3"]],"a":"C"},{"no":87,"q":"以下代码输出结果是","options":[["A","false"],["B","大于"],["C","true"],["D","小于"]],"a":"B"},{"no":95,"q":"以下代码输出结果是","options":[["A","1"],["B","3"],["C","0"],["D","编译错误"]],"a":"B"},{"no":96,"q":"以下代码输出结果是","options":[["A","A B"],["B","AA"],["C","BA"],["D","B"]],"a":"A"},{"no":97,"q":"以下代码输出结果是","options":[["A","1"],["B","2"],["C","0"],["D","3"]],"a":"B"},{"no":99,"q":"以下代码输出结果是","options":[["A","Parent"],["B","Child"],["C","Parent Child"],["D","Child Parent"]],"a":"C"},{"no":103,"q":"以下代码输出结果是","options":[["A","7 12"],["B","7 11"],["C","6 12"],["D","6 11"]],"a":"B"},{"no":106,"q":"以下代码会抛出什么异常","options":[["A","IndexOutOfBoundsException"],["B","ClassCastException"],["C","ArithmeticException"],["D","NullPointerException"]],"a":"D"},{"no":112,"q":"以下代码输出结果是","options":[["A","30"],["B","10"],["C","20"],["D","0"]],"a":"A"},{"no":126,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","返回null"],["C","运行错误，抛出NumberFormatException"],["D","返回12"]],"a":"C"},{"no":136,"q":"以下代码输出结果是","options":[["A","1"],["B","true"],["C","0"],["D","false"]],"a":"D"},{"no":144,"q":"以下代码输出结果是","options":[["A","J"],["B","v"],["C","null"],["D","Ja"]],"a":"B"},{"no":146,"q":"以下代码输出结果是","options":[["A","5"],["B","6"],["C","编译错误"],["D","4"]],"a":"A"},{"no":149,"q":"以下代码输出结果是","options":[["A","4"],["B","3"],["C","2"],["D","1"]],"a":"D"},{"no":152,"q":"以下代码输出结果是","options":[["A","123"],["B","无输出"],["C","1"],["D","12"]],"a":"C"},{"no":160,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","相同"],["C","不同"],["D","运行错误"]],"a":"B"},{"no":162,"q":"以下代码输出结果是","options":[["A","Hello"],["B","Hexxlx"],["C","Hxllo"],["D","Hexxo"]],"a":"B"},{"no":163,"q":"以下代码输出结果是","options":[["A","6"],["B","4"],["C","5"],["D","7"]],"a":"C"},{"no":166,"q":"以下代码输出结果是","options":[["A","bc"],["B","cde"],["C","abc"],["D","acd"]],"a":"A"},{"no":170,"q":"以下代码输出结果是","options":[["A","编译错误"],["B","0"],["C","null"],["D","运行错误"]],"a":"B"},{"no":179,"q":"以下代码输出结果是","options":[["A","运行错误"],["B","编译错误"],["C","false"],["D","true"]],"a":"C"},{"no":185,"q":"以下代码输出结果是","options":[["A","无输出"],["B","x>5"],["C","x>8"],["D","x>5 x>8"]],"a":"B"},{"no":189,"q":"以下代码输出结果是","options":[["A","false"],["B","true"],["C","运行错误"],["D","编译错误"]],"a":"B"},{"no":194,"q":"以下代码输出结果是","options":[["A","312"],["B","213"],["C","123"],["D","132"]],"a":"C"},{"no":200,"q":"以下代码输出结果是","options":[["A","012"],["B","死循环"],["C","02"],["D","0"]],"a":"B"}],"fill":[{"no":331,"a":"Float"},{"no":332,"a":"文档"},{"no":333,"a":"多（个）"},{"no":334,"a":"toString()"},{"no":335,"a":"Collection"},{"no":336,"a":"static"},{"no":337,"a":"数据类型 变量名 : 数组或集合"},{"no":338,"a":"小于（严于）"},{"no":339,"a":"finally"},{"no":340,"a":"join()"},{"no":342,"a":"参数列表"},{"no":343,"a":"toString()"},{"no":344,"a":"split()"},{"no":345,"a":"静态"},{"no":346,"a":"sleep()"},{"no":347,"a":"remove(int index)"},{"no":348,"a":"Double"},{"no":349,"a":"红黑树"},{"no":350,"a":"hashCode()"},{"no":351,"a":"implements"},{"no":352,"a":"break"},{"no":353,"a":"Object"},{"no":354,"a":"List"},{"no":355,"a":"return"},{"no":356,"a":"toUpperCase()"},{"no":357,"a":"java.lang"},{"no":358,"a":"concat()"},{"no":359,"a":"final"},{"no":360,"a":"?"},{"no":361,"a":"静态"},{"no":362,"a":"instanceof"},{"no":363,"a":"Runnable"},{"no":364,"a":"equals()"},{"no":365,"a":"Long"},{"no":366,"a":"Map"},{"no":367,"a":"默认（不写）"},{"no":368,"a":"final"},{"no":369,"a":"Hashtable（或ConcurrentHashMap）"},{"no":370,"a":"false"},{"no":371,"a":"无返回值"},{"no":372,"a":"catch"},{"no":373,"a":"同一"},{"no":374,"a":"TreeSet（或LinkedHashSet）"},{"no":375,"a":"throw"},{"no":376,"a":"static"},{"no":377,"a":"类"},{"no":378,"a":"没有"},{"no":379,"a":"重载"},{"no":380,"a":"逗号（,）"},{"no":381,"a":"运行（Runnable）"},{"no":382,"a":"substring()"},{"no":383,"a":"()"},{"no":384,"a":"Short"},{"no":385,"a":"Character"},{"no":386,"a":"default"},{"no":387,"a":"priority"},{"no":388,"a":"'\\u0000'~'\\uFFFF'（0~65535）"},{"no":389,"a":"Set"},{"no":390,"a":"extends"},{"no":391,"a":"数组（动态数组）"},{"no":392,"a":"0.0"},{"no":393,"a":"toLowerCase()"},{"no":394,"a":"Iterator"},{"no":395,"a":"start()"},{"no":396,"a":"javac"},{"no":397,"a":"append()"},{"no":398,"a":"new"},{"no":399,"a":"Byte"},{"no":400,"a":"默认（不写）"},{"no":401,"a":"Integer"},{"no":402,"a":"0"},{"no":403,"a":"类名"},{"no":404,"a":"重写"},{"no":405,"a":"double"},{"no":406,"a":"continue"},{"no":407,"a":"双向链表"},{"no":408,"a":"0"},{"no":409,"a":"private"},{"no":410,"a":"-128~127"},{"no":411,"a":"equals()"},{"no":412,"a":"new"},{"no":413,"a":"动态"},{"no":414,"a":"Boolean"},{"no":415,"a":"synchronized"},{"no":416,"a":"0.0f"},{"no":417,"a":"成员（final）"},{"no":418,"a":"0.75"},{"no":419,"a":"super(参数)"},{"no":420,"a":"charAt()"}]},"counts":{"mc":157,"judge":130,"short":37,"prog":17,"total":341,"codeGap":43,"fill":89}};
+const KIND = {mc:'单选题', judge:'判断题', short:'简答题', prog:'编程题'};
+const SECTIONS = [
+  {key:'all', label:'全部'},
+  {key:'mc', label:'单选'},
+  {key:'judge', label:'判断'},
+  {key:'short', label:'简答'},
+  {key:'prog', label:'编程'}
+];
+const SECTION_LABEL = {all:'全部题目', mc:'单选题', judge:'判断题', short:'简答题', prog:'编程题'};
+const KEY = 'javaAnsQuiz.v1';
+
+function $(sel){ return document.querySelector(sel); }
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  });
+}
+function shuffleInPlace(a){
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    const t=a[i]; a[i]=a[j]; a[j]=t;
+  }
+  return a;
+}
+
+let store = {mastered:{}, wrong:{}, shuffle:false};
+try {
+  const raw = localStorage.getItem(KEY);
+  if(raw){
+    const o = JSON.parse(raw);
+    if(o && typeof o === 'object'){
+      store.mastered = o.mastered || {};
+      store.wrong = o.wrong || {};
+      store.shuffle = !!o.shuffle;
+    }
+  }
+} catch(e){}
+function saveStore(){
+  try { localStorage.setItem(KEY, JSON.stringify(store)); } catch(e){}
+}
+
+const S = {
+  section:'all',
+  mode:'study',
+  items:[],
+  idx:0,
+  res:{},
+  back:'home',
+  label:'',
+  roundWrong:[],
+  refTab:'codeGap'
+};
+
+function itemsFor(key){
+  return key === 'all' ? DATA.items : DATA.items.filter(function(x){ return x.kind === key; });
+}
+function sectionCount(key){
+  return itemsFor(key).length;
+}
+function markStore(id, ok){
+  if(ok){
+    store.mastered[id] = true;
+    delete store.wrong[id];
+  } else {
+    delete store.mastered[id];
+    store.wrong[id] = true;
+  }
+  saveStore();
+}
+
+function goScreen(name){
+  document.querySelectorAll('.screen').forEach(function(el){
+    el.classList.toggle('on', el.id === name);
+  });
+  window.scrollTo(0,0);
+  if(name === 'home') renderHome();
+  if(name === 'wrong') renderWrong();
+  if(name === 'ref') renderRef();
+}
+
+function renderHome(){
+  const chips = $('#sectionChips');
+  chips.innerHTML = SECTIONS.map(function(s){
+    return '<button class="chip' + (s.key === S.section ? ' on' : '') + '" data-section="' +
+      s.key + '">' + s.label + '<em>' + sectionCount(s.key) + '</em></button>';
+  }).join('');
+
+  const list = itemsFor(S.section);
+  const mastered = list.filter(function(x){ return store.mastered[x.id]; }).length;
+  const pct = list.length ? Math.round(mastered / list.length * 100) : 0;
+  const wrongN = Object.keys(store.wrong).length;
+
+  $('#scopeLabel').textContent = SECTION_LABEL[S.section];
+  $('#pct').textContent = pct + '%';
+  $('#barFill').style.width = pct + '%';
+  $('#masteredText').textContent = '已掌握 ' + mastered + ' / ' + list.length;
+  $('#wrongText').textContent = '错题 ' + wrongN;
+  $('#wrongBadge').textContent = wrongN;
+  $('#wrongBadge').style.color = wrongN ? 'var(--bad)' : '';
+  $('#refBadge').textContent = DATA.counts.codeGap + DATA.counts.fill;
+  $('#studyTitle').textContent = S.section === 'all' ? '开始背题' : '背 ' + SECTION_LABEL[S.section];
+  $('#shuffleToggle').checked = !!store.shuffle;
+  $('#homeSub').textContent = DATA.counts.total + ' 道可背题 · 单选 ' + DATA.counts.mc +
+    ' / 判断 ' + DATA.counts.judge + ' / 简答 ' + DATA.counts.short + ' / 编程 ' + DATA.counts.prog;
+  $('#sourceNote').textContent = '数据来自《答案.docx》，答案未改动。可背题 ' + DATA.counts.total +
+    ' 道（单选 ' + DATA.counts.mc + '、判断 ' + DATA.counts.judge + '、简答 ' + DATA.counts.short +
+    '、编程 ' + DATA.counts.prog + '）。原文档另有 ' + DATA.counts.codeGap +
+    ' 道选择题缺少代码片段、' + DATA.counts.fill +
+    ' 条填空题只有答案没有题干，已放入「答案速记」。掌握与错题记录只保存在本机浏览器。';
+}
+
+function begin(mode, list, label, back){
+  if(!list || !list.length) return;
+  const arr = list.slice();
+  if(store.shuffle) shuffleInPlace(arr);
+  S.mode = mode;
+  S.items = arr;
+  S.idx = 0;
+  S.res = {};
+  S.roundWrong = [];
+  S.label = label || SECTION_LABEL[S.section];
+  S.back = back || 'home';
+  goScreen('play');
+  renderPlay();
+}
+
+function answerHTML(it){
+  if(it.kind === 'mc'){
+    const opt = it.options.find(function(o){ return o[0] === it.a; });
+    return '<div class="ans-line"><span class="ans-letter">' + it.a +
+      '</span><span class="ans-text">' + esc(opt ? opt[1] : '') + '</span></div>';
+  }
+  if(it.kind === 'judge'){
+    return '<div class="ans-text">' + (it.a === 'A' ? '正确' : '错误') + '</div>';
+  }
+  if(it.kind === 'short'){
+    return '<div class="ans-text">' + esc(it.a) + '</div>';
+  }
+  return '<pre class="code">' + esc(it.a) + '</pre>';
+}
+
+function renderPlay(){
+  if(!S.items.length) return;
+  const it = S.items[S.idx];
+  const r = S.res[it.id] || {};
+  const isTest = S.mode === 'test';
+  const auto = it.kind === 'mc' || it.kind === 'judge';
+  const revealed = !!r.revealed || (isTest && auto && !!r.answered);
+
+  $('#playTitle').textContent = (isTest ? '自测 · ' : '背题 · ') + S.label;
+  $('#counter').textContent = (S.idx + 1) + ' / ' + S.items.length;
+  $('#playBar').style.width = ((S.idx + 1) / S.items.length * 100) + '%';
+
+  const badge = $('#kindBadge');
+  badge.className = 'badge ' + it.kind;
+  badge.textContent = KIND[it.kind];
+  $('#noLabel').textContent = '原题 ' + it.no;
+  $('#question').textContent = it.q;
+
+  /* 选项 */
+  const opts = $('#options');
+  opts.innerHTML = '';
+  (it.options || []).forEach(function(o){
+    const k = o[0], t = o[1];
+    const interactive = isTest && !r.answered;
+    const el = document.createElement(interactive ? 'button' : 'div');
+    el.className = 'opt';
+    el.dataset.key = k;
+    if(interactive){
+      el.type = 'button';
+      el.addEventListener('click', function(){ selectOpt(k); });
+    } else {
+      el.classList.add('static');
+    }
+    if(revealed && k === it.a) el.classList.add('correct');
+    if(isTest && r.picked === k && k !== it.a) el.classList.add('wrong');
+    el.innerHTML = '<span class="letter">' + k + '</span><span class="txt"></span>';
+    el.querySelector('.txt').textContent = t;
+    opts.appendChild(el);
+  });
+
+  /* 答案区 */
+  const box = $('#answerBox');
+  let showAns = false;
+  if(isTest) showAns = auto ? !!r.answered : !!r.revealed;
+  else showAns = !!r.revealed;
+  if(showAns){
+    box.hidden = false;
+    box.innerHTML = '<div class="answer-label">' +
+      (isTest && auto ? '正确答案' : '参考答案') + '</div>' + answerHTML(it);
+  } else {
+    box.hidden = true;
+    box.innerHTML = '';
+  }
+
+  /* 自评 */
+  const sg = $('#selfGrade');
+  const showSelf = revealed && (!isTest || !auto);
+  if(showSelf){
+    sg.hidden = false;
+    const locked = isTest && r.answered;
+    sg.innerHTML =
+      '<button class="btn soft no' + (r.self === 'no' ? ' active' : '') + '" data-self="no"' +
+        (locked ? ' disabled' : '') + '>没记住</button>' +
+      '<button class="btn soft ok' + (r.self === 'ok' ? ' active' : '') + '" data-self="ok"' +
+        (locked ? ' disabled' : '') + '>记住了</button>';
+    sg.querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){ selfGrade(b.dataset.self === 'ok'); });
+    });
+  } else {
+    sg.hidden = true;
+    sg.innerHTML = '';
+  }
+
+  /* 反馈 */
+  const fb = $('#feedback');
+  if(isTest && auto && r.answered){
+    fb.hidden = false;
+    fb.className = 'feedback ' + (r.correct ? 'ok' : 'bad');
+    if(r.correct){
+      fb.textContent = '答对了';
+    } else {
+      let extra = '';
+      if(it.kind === 'mc'){
+        const opt = it.options.find(function(o){ return o[0] === it.a; });
+        extra = '（' + it.a + ' · ' + (opt ? opt[1] : '') + '）';
+      } else {
+        extra = '（' + (it.a === 'A' ? '正确' : '错误') + '）';
+      }
+      fb.textContent = '答错了，正确答案是 ' + it.a + extra;
+    }
+  } else if(isTest && !auto && r.answered){
+    fb.hidden = false;
+    fb.className = 'feedback ' + (r.correct ? 'ok' : 'bad');
+    fb.textContent = r.correct ? '已记为「记住了」' : '已加入错题本';
+  } else {
+    fb.hidden = true;
+    fb.textContent = '';
+  }
+
+  /* 底部按钮 */
+  const prev = $('#prevBtn');
+  prev.disabled = S.idx === 0;
+  const main = $('#mainBtn');
+  main.disabled = false;
+  main.className = 'btn small main';
+
+  if(!isTest){
+    if(!r.revealed) main.textContent = '显示答案';
+    else main.textContent = S.idx === S.items.length - 1 ? '查看结果' : '下一题';
+  } else if(auto){
+    if(!r.answered){
+      main.textContent = '请选择答案';
+      main.disabled = true;
+    } else {
+      main.textContent = S.idx === S.items.length - 1 ? '查看结果' : '下一题';
+    }
+  } else {
+    if(!r.revealed) main.textContent = '显示参考答案';
+    else if(!r.answered){
+      main.textContent = '请先自评';
+      main.disabled = true;
+    } else {
+      main.textContent = S.idx === S.items.length - 1 ? '查看结果' : '下一题';
+    }
+  }
+}
+
+function selectOpt(k){
+  if(S.mode !== 'test') return;
+  const it = S.items[S.idx];
+  if(it.kind !== 'mc' && it.kind !== 'judge') return;
+  const r = S.res[it.id] || {};
+  if(r.answered) return;
+  const correct = k === it.a;
+  r.picked = k;
+  r.answered = true;
+  r.correct = correct;
+  S.res[it.id] = r;
+  markStore(it.id, correct);
+  renderPlay();
+}
+
+function selfGrade(ok){
+  const it = S.items[S.idx];
+  const r = S.res[it.id] || {};
+  if(S.mode === 'test' && r.answered) return;
+  r.self = ok ? 'ok' : 'no';
+  r.revealed = true;
+  if(S.mode === 'test'){
+    r.answered = true;
+    r.correct = ok;
+  }
+  S.res[it.id] = r;
+  markStore(it.id, ok);
+  renderPlay();
+}
+
+function onMain(){
+  const it = S.items[S.idx];
+  const r = S.res[it.id] || {};
+  const auto = it.kind === 'mc' || it.kind === 'judge';
+  if(S.mode === 'study'){
+    if(!r.revealed){
+      r.revealed = true;
+      S.res[it.id] = r;
+      renderPlay();
+    } else {
+      nextItem();
+    }
+    return;
+  }
+  if(auto){
+    if(!r.answered) return;
+    nextItem();
+    return;
+  }
+  if(!r.revealed){
+    r.revealed = true;
+    S.res[it.id] = r;
+    renderPlay();
+    return;
+  }
+  if(!r.answered) return;
+  nextItem();
+}
+
+function prevItem(){
+  if(S.idx > 0){
+    S.idx--;
+    renderPlay();
+    window.scrollTo(0,0);
+  }
+}
+function nextItem(){
+  if(S.idx < S.items.length - 1){
+    S.idx++;
+    renderPlay();
+    window.scrollTo(0,0);
+  } else {
+    finish();
+  }
+}
+
+function finish(){
+  const total = S.items.length;
+  let answered = 0, correct = 0, skipped = 0, selfOk = 0, selfNo = 0;
+  const wrongItems = [];
+  S.items.forEach(function(it){
+    const r = S.res[it.id] || {};
+    const auto = it.kind === 'mc' || it.kind === 'judge';
+    if(S.mode === 'study'){
+      if(r.self){
+        answered++;
+        if(r.self === 'ok') selfOk++; else { selfNo++; wrongItems.push(it); }
+      }
+    } else {
+      if(r.answered){
+        answered++;
+        if(r.correct) correct++; else wrongItems.push(it);
+      } else {
+        skipped++;
+      }
+    }
+    void auto;
+  });
+  S.roundWrong = wrongItems;
+  S.lastTotal = total;
+
+  const big = $('#resBig');
+  if(S.mode === 'test'){
+    const pct = total ? Math.round(correct / total * 100) : 0;
+    big.innerHTML = pct + '<small>%</small>';
+    $('#resSub').textContent = '答对 ' + correct + ' / ' + total;
+    $('#resMeta').innerHTML = '<span>已答 ' + answered + '</span><span>错题 ' + wrongItems.length +
+      '</span><span>未答 ' + skipped + '</span>';
+    $('#resKicker').textContent = '本轮自测';
+    $('#resRetry').textContent = '再测一轮';
+  } else {
+    big.innerHTML = selfOk + '<small>题</small>';
+    $('#resSub').textContent = '本轮记住了 ' + selfOk + ' / ' + total;
+    $('#resMeta').innerHTML = '<span>已标记 ' + answered + '</span><span>没记住 ' + selfNo +
+      '</span><span>未标记 ' + (total - answered) + '</span>';
+    $('#resKicker').textContent = '本轮背题';
+    $('#resRetry').textContent = '再背一轮';
+  }
+
+  const rw = $('#resWrong');
+  if(wrongItems.length){
+    rw.innerHTML = '<div class="res-wrong-label">' + (S.mode === 'test' ? '本轮错题' : '没记住的题') +
+      '</div><div class="res-wrong-nums">' +
+      wrongItems.map(function(x){ return '第' + x.no + '题'; }).join('、') + '</div>';
+    $('#resWrongBtn').disabled = false;
+  } else {
+    let message = '本轮没有错题';
+    if(S.mode === 'test'){
+      if(answered === 0) message = '本轮还没有作答';
+      else if(skipped > 0) message = '已答题目中没有错题（未答 ' + skipped + ' 题）';
+    } else {
+      if(answered === 0) message = '本轮还没有标记';
+      else message = '本轮标记的题都记住了';
+    }
+    rw.innerHTML = '<div class="res-wrong-none">' + message + '</div>';
+    $('#resWrongBtn').disabled = true;
+  }
+  goScreen('result');
+}
+
+function renderWrong(){
+  const list = DATA.items.filter(function(it){ return store.wrong[it.id]; });
+  $('#wrongCount').textContent = list.length + ' 题';
+  $('#wrongEmpty').hidden = list.length > 0;
+  $('#wrongTest').disabled = !list.length;
+  $('#wrongStudy').disabled = !list.length;
+  $('#wrongClear').disabled = !list.length;
+  $('#wrongList').innerHTML = list.map(function(it){
+    return '<button class="list-item" data-id="' + it.id + '">' +
+      '<div class="li-head"><span class="badge ' + it.kind + '">' + KIND[it.kind] +
+      '</span><span>原题 ' + it.no + '</span></div>' +
+      '<div class="li-q">' + esc(it.q) + '</div></button>';
+  }).join('');
+}
+
+function renderRef(){
+  const tab = S.refTab;
+  const tabs = $('#refTabs');
+  tabs.querySelectorAll('button').forEach(function(b){
+    b.classList.toggle('on', b.dataset.tab === tab);
+  });
+  const list = tab === 'codeGap' ? DATA.ref.codeGap : DATA.ref.fill;
+  $('#refCount').textContent = list.length + ' 条';
+  if(tab === 'codeGap'){
+    $('#refNote').textContent = '原文档中有 ' + list.length +
+      ' 道选择题的代码片段缺失，无法自测。这里列出题干、选项和答案，供对照原卷记忆。';
+    $('#refList').innerHTML = list.map(function(it){
+      const opt = it.options.find(function(o){ return o[0] === it.a; });
+      const allOpts = it.options.map(function(o){ return o[0] + ' ' + o[1]; }).join('  ·  ');
+      return '<div class="ref-item"><div class="ref-head"><span>原题 ' + it.no +
+        '</span><span class="ref-ans">答案 ' + it.a + (opt ? ' · ' + esc(opt[1]) : '') +
+        '</span></div><div class="ref-q">' + esc(it.q) + '</div><div class="ref-opts">' +
+        esc(allOpts) + '</div></div>';
+    }).join('');
+  } else {
+    $('#refNote').textContent = '原文档填空题只给了答案，没有题干。这里按原题号列出 ' +
+      list.length + ' 条答案。';
+    $('#refList').innerHTML = '<div class="fill-grid">' + list.map(function(it){
+      return '<div class="fill-item"><span class="fill-no">' + it.no +
+        '</span><span class="fill-a">' + esc(it.a) + '</span></div>';
+    }).join('') + '</div>';
+  }
+}
+
+/* 事件绑定 */
+$('#sectionChips').addEventListener('click', function(e){
+  const b = e.target.closest('button[data-section]');
+  if(!b) return;
+  S.section = b.dataset.section;
+  renderHome();
+});
+$('#openWrong').addEventListener('click', function(){ goScreen('wrong'); });
+$('#openRef').addEventListener('click', function(){ goScreen('ref'); });
+$('#startStudy').addEventListener('click', function(){
+  begin('study', itemsFor(S.section), SECTION_LABEL[S.section], 'home');
+});
+$('#startTest').addEventListener('click', function(){
+  begin('test', itemsFor(S.section), SECTION_LABEL[S.section], 'home');
+});
+$('#shuffleToggle').addEventListener('change', function(e){
+  store.shuffle = e.target.checked;
+  saveStore();
+});
+$('#resetData').addEventListener('click', function(){
+  if(!confirm('清空全部掌握进度和错题记录？')) return;
+  store.mastered = {};
+  store.wrong = {};
+  saveStore();
+  renderHome();
+});
+
+$('#playBack').addEventListener('click', function(){
+  if(S.back === 'wrong') goScreen('wrong'); else goScreen('home');
+});
+$('#prevBtn').addEventListener('click', prevItem);
+$('#mainBtn').addEventListener('click', onMain);
+$('#endBtn').addEventListener('click', finish);
+
+$('#resultBack').addEventListener('click', function(){ goScreen('home'); });
+$('#resHome').addEventListener('click', function(){ goScreen('home'); });
+$('#resRetry').addEventListener('click', function(){
+  S.idx = 0;
+  S.res = {};
+  S.roundWrong = [];
+  goScreen('play');
+  renderPlay();
+});
+$('#resWrongBtn').addEventListener('click', function(){
+  if(!S.roundWrong.length) return;
+  begin('test', S.roundWrong, '本轮错题', S.back);
+});
+
+$('#wrongBack').addEventListener('click', function(){ goScreen('home'); });
+$('#wrongTest').addEventListener('click', function(){
+  const list = DATA.items.filter(function(it){ return store.wrong[it.id]; });
+  begin('test', list, '错题本', 'wrong');
+});
+$('#wrongStudy').addEventListener('click', function(){
+  const list = DATA.items.filter(function(it){ return store.wrong[it.id]; });
+  begin('study', list, '错题本', 'wrong');
+});
+$('#wrongClear').addEventListener('click', function(){
+  if(!confirm('清空错题本？掌握记录不受影响。')) return;
+  store.wrong = {};
+  saveStore();
+  renderWrong();
+});
+$('#wrongList').addEventListener('click', function(e){
+  const b = e.target.closest('[data-id]');
+  if(!b) return;
+  const it = DATA.items.find(function(x){ return x.id === b.dataset.id; });
+  if(it) begin('study', [it], '错题本', 'wrong');
+});
+
+$('#refBack').addEventListener('click', function(){ goScreen('home'); });
+$('#refTabs').addEventListener('click', function(e){
+  const b = e.target.closest('button[data-tab]');
+  if(!b) return;
+  S.refTab = b.dataset.tab;
+  renderRef();
+});
+
+/* 初始化 */
+renderHome();
+</script>
+</body>
+</html>
