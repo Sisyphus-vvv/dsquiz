@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e8f2ff">
 <meta name="description" content="程序设计Ⅱ（Java）题库 第二版：单选、判断、填空、简答、编程，背题与自测，离线可用">
-<title>程序设计Ⅱ（Java）题库 · 背题版（第二版）</title>
+<title>程序设计Ⅱ（Java）题库 · 背题版（第二版 v3）</title>
 <style>
 :root{
   color-scheme: light;
@@ -223,7 +223,7 @@ pre.code{margin:6px 0 0;padding:13px;border-radius:14px;background:#0f1f33;color
   <!-- 首页 -->
   <section id="home" class="screen on">
     <div class="hero">
-      <div class="kicker">程序设计Ⅱ（Java）· 第二版</div>
+      <div class="kicker">程序设计Ⅱ（Java）· 第二版 · v3</div>
       <h1>Java 背题库</h1>
       <p class="sub" id="homeSub"></p>
     </div>
@@ -367,6 +367,7 @@ const SECTIONS = [
 const SECTION_LABEL = {all:'全部题目', mc:'单选题', judge:'判断题', fill:'填空题', short:'简答题', prog:'编程题'};
 const KEY = 'javaAnsQuiz.v2';
 const SESSION_KEY = 'javaAnsQuiz.v2.session';
+const VERSION = 'v3';
 
 function $(sel){ return document.querySelector(sel); }
 function esc(s){
@@ -461,6 +462,19 @@ function testItemsFor(key){
   }
   return [];
 }
+function firstUnansweredIndexOf(ids, res){
+  for(let i = 0; i < ids.length; i++){
+    const r = (res || {})[ids[i]];
+    if(!r || !r.answered) return i;
+  }
+  return Math.max(0, ids.length - 1);
+}
+function resumeIndexFor(o){
+  if(!o) return 0;
+  const ids = o.items || [];
+  if(o.mode === 'test') return firstUnansweredIndexOf(ids, o.res);
+  return Math.max(0, Math.min(Number(o.idx) || 0, ids.length - 1));
+}
 function markSeen(id){
   if(!store.seen[id]){
     store.seen[id] = true;
@@ -498,7 +512,8 @@ function restoreSession(o){
   S.mode = o.mode === 'test' ? 'test' : 'study';
   S.section = SECTION_LABEL[o.section] ? o.section : 'all';
   S.items = list;
-  S.idx = Math.max(0, Math.min(Number(o.idx) || 0, list.length - 1));
+  S.idx = resumeIndexFor({mode:o.mode, items:list.map(function(x){ return x.id; }),
+    res:(o.res && typeof o.res === 'object') ? o.res : {}, idx:o.idx});
   S.res = (o.res && typeof o.res === 'object') ? o.res : {};
   S.label = o.label || SECTION_LABEL[S.section];
   S.back = o.back === 'wrong' ? 'wrong' : 'home';
@@ -530,24 +545,42 @@ function renderHome(){
   $('#wrongBadge').textContent = wrongN;
   $('#wrongBadge').style.color = wrongN ? 'var(--bad)' : '';
   $('#refBadge').textContent = DATA.counts.fill + DATA.ref.fixes.length;
-  $('#studyTitle').textContent = S.section === 'all' ? '开始背题' : '背 ' + SECTION_LABEL[S.section];
   $('#shuffleToggle').checked = !!store.shuffle;
   $('#homeSub').textContent = DATA.counts.total + ' 道题 · 单选 ' + DATA.counts.mc +
     ' / 判断 ' + DATA.counts.judge + ' / 填空 ' + DATA.counts.fill +
     ' / 简答 ' + DATA.counts.short + ' / 编程 ' + DATA.counts.prog;
   $('#sourceNote').textContent = DATA.note;
 
+  const saved = readSession();
+  const canResumeStudy = saved && saved.mode === 'study' && saved.section === S.section;
+  const canResumeTest = saved && saved.mode === 'test' && saved.section === S.section;
+
+  if(canResumeStudy){
+    $('#studyTitle').textContent = '继续背题';
+    $('#startStudy small').textContent = '从第 ' +
+      (resumeIndexFor(saved) + 1) + ' / ' + (saved.items || []).length + ' 题继续';
+  } else {
+    $('#studyTitle').textContent = S.section === 'all' ? '开始背题' : '背 ' + SECTION_LABEL[S.section];
+    $('#startStudy small').textContent = '直接显示答案和解析，适合快速过题';
+  }
+
   /* 自测只开放单选、判断 */
   const testList = testItemsFor(S.section);
   const testBtn = $('#startTest');
   testBtn.disabled = !testList.length;
-  $('#testTitle').textContent = testList.length ? '开始自测' : '该题型只支持背题';
-  testBtn.querySelector('small').textContent = testList.length
-    ? '只考单选/判断，提交即判分'
-    : '填空、简答、编程请在背题模式看答案解析';
+  if(!testList.length){
+    $('#testTitle').textContent = '该题型只支持背题';
+    testBtn.querySelector('small').textContent = '填空、简答、编程请在背题模式看答案解析';
+  } else if(canResumeTest){
+    $('#testTitle').textContent = '继续自测';
+    testBtn.querySelector('small').textContent = '从第 ' +
+      (resumeIndexFor(saved) + 1) + ' / ' + (saved.items || []).length + ' 题继续';
+  } else {
+    $('#testTitle').textContent = '开始自测';
+    testBtn.querySelector('small').textContent = '只考单选/判断，提交即判分';
+  }
 
   /* 继续上次 */
-  const saved = readSession();
   const card = $('#resumeCard');
   if(saved){
     card.hidden = false;
@@ -557,7 +590,7 @@ function renderHome(){
     });
     $('#resumeTitle').textContent = (saved.mode === 'test' ? '自测' : '背题') +
       ' · ' + (saved.label || '');
-    $('#resumeMeta').textContent = '第 ' + ((saved.idx || 0) + 1) + ' / ' +
+    $('#resumeMeta').textContent = '第 ' + (resumeIndexFor(saved) + 1) + ' / ' +
       (saved.items || []).length + ' 题' +
       (saved.mode === 'test' ? ' · 已答 ' + answeredN + ' 题' : '');
   } else {
@@ -622,7 +655,7 @@ function renderPlay(){
   const badge = $('#kindBadge');
   badge.className = 'badge ' + it.kind;
   badge.textContent = KIND[it.kind];
-  $('#noLabel').textContent = '原题 ' + it.no;
+  $('#noLabel').textContent = '原题 ' + it.no + ' · ' + VERSION;
   $('#question').innerHTML = esc(it.q).replace(/(＿+)/g, '<span class="blk">$1</span>');
 
   /* 选项 */
@@ -851,9 +884,13 @@ $('#sectionChips').addEventListener('click', function(e){
 $('#openWrong').addEventListener('click', function(){ goScreen('wrong'); });
 $('#openRef').addEventListener('click', function(){ goScreen('ref'); });
 $('#startStudy').addEventListener('click', function(){
+  const saved = readSession();
+  if(saved && saved.mode === 'study' && saved.section === S.section && restoreSession(saved)) return;
   begin('study', itemsFor(S.section), SECTION_LABEL[S.section], 'home');
 });
 $('#startTest').addEventListener('click', function(){
+  const saved = readSession();
+  if(saved && saved.mode === 'test' && saved.section === S.section && restoreSession(saved)) return;
   const list = testItemsFor(S.section);
   if(!list.length) return;
   begin('test', list, S.section === 'all' ? '单选+判断' : SECTION_LABEL[S.section], 'home');
